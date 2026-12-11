@@ -17,9 +17,26 @@
 - Tra cứu và kiểm tra dữ liệu sản phẩm, sản phẩm nóng: `pro-worker.js` gọi `/v1/products/*` hoặc `/v1/research/products`. Chưa có nguồn thay thế tương đương trong repo.
 - Phân tích AI, tư vấn và một số cấu hình: phụ thuộc xác thực và cấu hình do máy chủ cấp, hoặc các dịch vụ AI bên ngoài. Không được giả lập kết quả.
 - Bảng công cụ sản phẩm `tpt-product-tools.js` đã tách phần theo dõi, tính hoa hồng và thông tin đọc từ trang để dùng cục bộ. Số liệu và đánh giá sản phẩm cần máy chủ vẫn yêu cầu quyền.
-- Các màn hình `tpt-grid-insights.js`, `tpt-grid-products.js`, `tpt-search-insights.js`, `tpt-card-stats.js`, `tpt-hot-products.js`, `tpt-koc-finder.js`, `tpt-live-pin.js` và một số phần của Affiliate Hub vẫn có lớp giao diện Pro; không suy ra rằng mọi dữ liệu đằng sau chúng có sẵn cục bộ.
+- Các màn hình `tpt-search-insights.js`, `tpt-card-stats.js`, `tpt-hot-products.js`, `tpt-koc-finder.js`, `tpt-live-pin.js` và một số phần của Affiliate Hub vẫn có lớp giao diện Pro; không suy ra rằng mọi dữ liệu đằng sau chúng có sẵn cục bộ.
 - Xác thực, gói và chữ ký cấu hình trong `pro-worker.js` / `pro-keys.js` vẫn giữ nguyên. Một số cảnh báo nâng cấp Pro có thể còn xuất hiện trong giao diện dùng chung.
 
 ## Kiểm thử
 
 Chạy `node --test tests/*.test.js`. Các kiểm thử dùng mock, chưa thay thế việc cài extension và thử trên trình duyệt cùng tài khoản TikTok thực tế. Việc nâng giới hạn danh sách không bảo đảm TikTok cho phép quét và không vô hiệu hóa giới hạn, xác minh hoặc từ chối của TikTok.
+
+### Phân tích video cục bộ (bước triển khai thay thế)
+- Ba tab thời điểm đăng, hashtag/âm thanh và lượt xem theo lần đăng có thể dùng video đã tải khi không có Pro; tab Pro vẫn sử dụng dịch vụ gốc. Giao diện ghi rõ đây là phân tích cục bộ.
+- Thời điểm tính theo múi giờ thiết bị, dùng trung vị lượt xem; ô và nhóm hashtag/âm thanh cần ít nhất 3 video hợp lệ, bỏ video ghim. Tỷ lệ so sánh với trung vị của toàn bộ video hợp lệ, không chứng minh quan hệ nhân quả. Không tự tạo khuyến nghị giờ vàng.
+- Đây chưa phải thay thế toàn bộ dịch vụ: sản phẩm win hôm nay, dữ liệu thị trường và những chức năng phụ thuộc cơ sở dữ liệu/API từ xa vẫn chưa có nguồn dữ liệu tương đương. Chưa kiểm thử trong Chrome thật; các bài test dùng môi trường mô phỏng.
+
+### Khám phá sản phẩm từ dữ liệu đã quét
+- Trong Affiliate Hub → Sản phẩm → mục sản phẩm nóng, người không có Pro thấy danh sách sản phẩm xuất hiện trong video TikTok đăng 7 ngày gần đây của tối đa 200 lượt quét đã lưu. Sắp xếp theo số video duy nhất rồi tổng lượt xem video có số liệu; có chỉ rõ số video thiếu lượt xem.
+- Đây không phải bảng sản phẩm win toàn thị trường: không biết doanh số, đơn hàng, lợi nhuận hoặc sản phẩm đang tăng hôm nay nếu không có dữ liệu tương ứng. Phần sản phẩm win gốc ở những vị trí khác và dữ liệu API khác chưa được thay thế.
+- Nguồn là các tác vụ quét đã lưu, không tự quét TikTok và không vượt cơ chế xác minh. Chưa kiểm thử đầu cuối với trình duyệt và dữ liệu TikTok thực tế.
+
+### Kênh của tôi
+- Cho phép chọn một kênh đã theo dõi, xem các snapshot sẵn có và lưu mục tiêu cục bộ mà không yêu cầu Pro. Tính năng dùng lưu trữ advisor hiện có; các ràng buộc liên kết và giới hạn của worker vẫn giữ nguyên.
+- Khi không có Pro, phần chênh lệch do máy chủ tính không được yêu cầu; chỉ số thiếu vẫn hiển thị `—`. Bài test giao diện dùng DOM và worker giả lập, chưa chứng minh luồng lưu trong Chrome thật.
+
+### Kiểm tra trình duyệt bổ sung
+Đã thử các component phân tích grid, sản phẩm đã quét và chọn/lưu mục tiêu kênh trong Chromium headless với DOM thật, dữ liệu và cổng lưu giả lập; không có yêu cầu Pro trong các kịch bản đó. Chromium headless tại môi trường này không nạp được extension/service worker, vì vậy đây không phải kiểm thử extension đầu cuối hay xác minh trên TikTok thật.
