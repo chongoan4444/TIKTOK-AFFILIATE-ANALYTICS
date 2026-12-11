@@ -1,0 +1,2052 @@
+/* TikTok Pro Tools - v11 */
+:root {
+  --tpt-bg: rgba(255,255,255,0.95);
+  --tpt-bd: rgba(0,0,0,0.1);
+  --tpt-tx: #333;
+  /* Brand (ongchummo.vn) for the extension's own surfaces on the page: one
+     red, near-black cards with hairline borders. Feature themes override the
+     accent; the floating button and the main calls to action stay red. */
+  --tpt-accent: #ff4040;
+  --tpt-accent-rgb: 255 64 64;
+  --tpt-cta: #dc2626;
+  --tpt-cta-hover: #b91c1c;
+  --tpt-ink: #0e0e16;
+  --tpt-ink-2: #16161f;
+  --tpt-ink-line: rgba(255,255,255,.12);
+  --tpt-ink-edge: rgba(255,255,255,.18);
+  --tpt-ink-text: #e5e2e1;
+  --tpt-ink-muted: #a1a1aa;
+}
+
+/* Comment sticker enhancement */
+.tpt-comment-sticker { display:inline-flex;gap:8px;align-items:flex-end;margin:4px 6px 4px 0;vertical-align:middle; }
+.tpt-sticker-item { position:relative;display:inline-flex;width:92px;min-height:72px;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.06); }
+.tpt-sticker-item img { display:block;max-width:92px;max-height:92px;object-fit:contain;border-radius:10px; }
+/* Shown at once, without a fade, because a press counts only on buttons drawn
+   in full; they still fade out. */
+.tpt-sticker-actions { position:absolute;right:4px;bottom:4px;display:flex;gap:4px;opacity:0;transform:translateY(4px);transition:opacity .16s ease,transform .16s ease; }
+.tpt-sticker-item:hover .tpt-sticker-actions,.tpt-sticker-item:focus-within .tpt-sticker-actions { opacity:1;transform:none;transition:transform .16s ease; }
+.tpt-sticker-action { border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:4px 6px;background:rgba(8,9,13,.88);color:#fff;font:700 9px/1 ui-sans-serif,system-ui;cursor:pointer; }
+.tpt-sticker-action:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+
+#tpt-anon-story-badge {
+  position:fixed;top:74px;left:50%;z-index:2147483644;transform:translateX(-50%);
+  padding:7px 12px;border:1px solid rgba(255,190,82,.38);border-radius:999px;
+  background:rgba(16,13,7,.9);color:#ffd06a;box-shadow:0 8px 24px rgba(0,0,0,.35);
+  backdrop-filter:blur(14px);font:750 11px/1.2 ui-sans-serif,system-ui;pointer-events:none;
+}
+
+/* Theme tokens only affect extension-owned page overlays. */
+:root[data-tpt-theme="cute"] {
+  --tpt-accent:#ff4f8f;--tpt-accent2:#ff91bd;--tpt-accent-rgb:255 79 143;--tpt-bg:rgba(35,13,29,.97);
+  --tpt-bd:rgba(255,145,189,.16);--tpt-tx:#fff1f7;
+}
+:root[data-tpt-theme="ocean"] {
+  --tpt-accent:#3f8cff;--tpt-accent2:#25d8ff;--tpt-accent-rgb:63 140 255;--tpt-bg:rgba(7,25,39,.97);
+  --tpt-bd:rgba(37,216,255,.16);--tpt-tx:#edfaff;
+}
+:root[data-tpt-theme="sunny"] {
+  --tpt-accent:#ff9b24;--tpt-accent2:#ffc83d;--tpt-accent-rgb:255 155 36;--tpt-bg:rgba(35,26,8,.97);
+  --tpt-bd:rgba(255,200,61,.18);--tpt-tx:#fff8df;
+}
+:root[data-tpt-theme]:not([data-tpt-theme="default"]) .tpt-product-pill-icon { background:var(--tpt-accent); }
+:root[data-tpt-theme]:not([data-tpt-theme="default"]) .tpt-product-panel,
+:root[data-tpt-theme]:not([data-tpt-theme="default"]) #tpt-limit-warning > div {
+  border-color:var(--tpt-bd) !important;
+  background:var(--tpt-bg) !important;
+  color:var(--tpt-tx) !important;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .tpt-sticker-actions,.tpt-sticker-item:hover .tpt-sticker-actions,.tpt-sticker-item:focus-within .tpt-sticker-actions { transition:none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tpt-bg: rgba(8,8,12,0.97);
+    --tpt-bd: rgba(255,255,255,0.09);
+    --tpt-tx: #ccc;
+  }
+}
+
+/* The Shop player sits above everything TikTok left in the card. While it
+   shows, TikTok's creator name and caption go back above it (under the
+   product card), as a rule rather than an inline style because TikTok
+   redraws that block after the player is in place. */
+:is([data-e2e="recommend-list-item-container"], [class*="BasePlayerContainer"]):has(video[data-tpt-shop-injected="true"][style*="visibility: visible"])
+  :is([data-e2e="anchoring-description-layer"], [class*="DivMediaCardOverlayBottom"]) {
+  position:relative;
+  z-index:2147483050;
+}
+
+/* The round tools on that player's host go above it, the caption and its
+   "Tap for sound" badge (2147483120), which reaches them on a narrow player; an
+   open menu or the info panel goes above the product card (2147483100) and its
+   panel (2147483110) as well, so a press reaches what the user sees. They keep
+   their low inline layers on TikTok's own player, where raising them would float
+   them over its dialogs. !important outranks the inline z-index; a control the
+   rotate view has lifted (data-tpt-rot-z) keeps the higher value it was given. */
+:has(video[data-tpt-shop-injected="true"][style*="visibility: visible"])
+  > :is(.tpt-embed-dl, .tpt-subtitle-btn, .tpt-info-btn, .tpt-rotate-btn, .tpt-zoom-btn):not([data-tpt-rot-z]) {
+  z-index:2147483125 !important;
+}
+:has(video[data-tpt-shop-injected="true"][style*="visibility: visible"])
+  > :is(.tpt-embed-dl-menu, .tpt-subtitle-menu, .tpt-info-btn-panel):not([data-tpt-rot-z]) {
+  z-index:2147483130 !important;
+}
+
+/* Always-visible TikTok Shop product card */
+.tpt-product-btn {
+  border:1px solid var(--tpt-ink-line);
+  border-top-color:var(--tpt-ink-edge);
+  background:rgba(14,14,22,.94);
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+  font:700 13px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  transition:border-color .18s ease,background-color .18s ease,transform .12s ease;
+}
+.tpt-product-btn:hover {
+  border-color:rgb(var(--tpt-accent-rgb) / .55);
+  background:rgba(22,22,31,.96);
+}
+.tpt-product-btn:active { transform:scale(.985); }
+.tpt-product-btn:focus-visible { outline:3px solid var(--tpt-accent); outline-offset:3px; }
+.tpt-product-pill-icon {
+  width:58px;height:58px;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  border-radius:12px;background:var(--tpt-cta);
+}
+.tpt-product-pill-thumb {
+  width:100%;height:100%;display:block;object-fit:cover;background:#111;
+}
+.tpt-product-pill-thumb[hidden] { display:none; }
+.tpt-product-pill-copy { min-width:0;display:flex;flex-direction:column;gap:3px; }
+.tpt-product-pill-kicker {
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:rgba(255,255,255,.58);font-size:9.5px;font-weight:760;
+  letter-spacing:.075em;text-transform:uppercase;
+}
+.tpt-product-pill-name {
+  display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  color:#fff;font-size:13px;font-weight:760;letter-spacing:-.012em;line-height:1.25;
+}
+.tpt-product-pill-price {
+  display:block;color:#facc15;font-size:14px;font-weight:850;line-height:1.05;
+  font-variant-numeric:tabular-nums;
+}
+.tpt-product-pill-price[data-tpt-price-status="loading"] {
+  color:rgba(255,255,255,.68);font-size:11px;font-weight:700;text-shadow:none;
+}
+.tpt-product-pill-price[data-tpt-price-status="unavailable"] {
+  color:#facc15;font-size:11px;font-weight:780;text-shadow:none;
+}
+.tpt-product-pill-price[hidden] { display:none; }
+.tpt-product-panel { transform-origin:left bottom; }
+/* The panel's inline style draws a blurred glass card; the default theme
+   draws the brand card instead (feature themes override it the same way). */
+:root:not([data-tpt-theme]) .tpt-product-panel,
+:root[data-tpt-theme="default"] .tpt-product-panel {
+  border-color:var(--tpt-ink-line) !important;
+  border-top-color:var(--tpt-ink-edge) !important;
+  background:var(--tpt-ink) !important;
+  color:var(--tpt-ink-text) !important;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+
+.tpt-product-gallery-main {
+  width:100%;
+  max-height:300px;
+  object-fit:contain;
+  border-radius:12px;
+  display:block;
+  background:#0a0a0a;
+}
+.tpt-product-gallery-thumbs {
+  display:flex;
+  gap:7px;
+  margin-top:8px;
+  padding:2px 1px 5px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+.tpt-product-gallery-thumb {
+  flex:0 0 58px;
+  width:58px;
+  height:58px;
+  padding:2px;
+  overflow:hidden;
+  border:2px solid transparent;
+  border-radius:10px;
+  background:rgba(255,255,255,.08);
+  cursor:pointer;
+  transition:border-color .16s ease,transform .16s ease,background .16s ease;
+}
+.tpt-product-gallery-thumb:hover { background:rgba(255,255,255,.13); }
+.tpt-product-gallery-thumb.is-active { border-color:var(--tpt-accent);background:rgb(var(--tpt-accent-rgb) / .13); }
+.tpt-product-gallery-thumb:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-product-gallery-thumb img { width:100%;height:100%;display:block;object-fit:cover;border-radius:6px; }
+.tpt-product-download-images {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:14px;
+  padding:11px 12px;
+  border:1px solid var(--tpt-cta);
+  border-radius:12px;
+  background:var(--tpt-cta);
+  color:#fff;
+  font:800 13.5px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.tpt-product-download-images:hover { background:var(--tpt-cta-hover);border-color:var(--tpt-cta-hover); }
+.tpt-product-download-images:focus-visible { outline:2px solid #fff;outline-offset:2px; }
+.tpt-product-download-images:disabled { opacity:.68;cursor:progress;transform:none; }
+/* Save to a folder: the quieter twin of Download all, right under it. */
+.tpt-product-save-folder {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:8px;
+  padding:10px 12px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:12px;
+  background:rgba(255,255,255,.06);
+  color:inherit;
+  font:700 13px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  cursor:pointer;
+  transition:background .16s ease,border-color .16s ease;
+}
+.tpt-product-save-folder:hover { background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.34); }
+.tpt-product-save-folder:focus-visible { outline:2px solid #fff;outline-offset:2px; }
+.tpt-product-save-folder:disabled { opacity:.68;cursor:progress; }
+
+.tpt-product-qr-wrap {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  background: rgba(255,255,255,.055);
+}
+.tpt-product-qr {
+  display: block;
+  width: 84px;
+  height: 84px;
+  border-radius: 8px;
+  background: #fff;
+}
+.tpt-product-qr-wrap strong,
+.tpt-product-qr-wrap span { display: block; }
+.tpt-product-qr-wrap strong { color: #fff; font-size: 12.5px; line-height: 1.35; }
+.tpt-product-qr-wrap span { margin-top: 4px; color: rgba(255,255,255,.58); font-size: 10.5px; line-height: 1.45; }
+.tpt-product-close:focus-visible,.tpt-product-reload:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+@media (max-width:640px) {
+  .tpt-product-btn { left:12px!important;bottom:78px!important;max-width:calc(100% - 84px)!important; }
+}
+/* ─── Floating launcher (quick-open side panel) ─────────────────────────── */
+/* The brand mark: the red origami W of Sản Phẩm Win on a white tile, from
+   the packaged logo; the button's aria-label names it. */
+#tpt-fab {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  margin-bottom:var(--tpt-corner-lift,0px);
+  z-index:2147483645;
+  width:56px;
+  height:56px;
+  border:0;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  cursor:pointer;
+  background:#fff;
+  box-shadow:0 10px 24px rgba(0,0,0,.45);
+  transition:background-color .18s ease,transform .12s ease;
+  -webkit-appearance:none;
+  appearance:none;
+}
+#tpt-fab img { display:block;width:78%;height:78%;object-fit:contain;pointer-events:none;-webkit-user-drag:none; }
+#tpt-fab:hover { background:#f4f4f5; }
+#tpt-fab:active { transform:scale(.95); }
+#tpt-fab:focus-visible { outline:3px solid #fff;outline-offset:4px; }
+#tpt-fab.is-hiding { pointer-events:none;animation:tpt-fab-exit .16s ease-in forwards; }
+@keyframes tpt-fab-exit { to { opacity:0;transform:scale(.88); } }
+@media (prefers-reduced-motion:reduce) {
+  #tpt-fab { transition:none; }
+  #tpt-fab.is-hiding { animation:none;opacity:0; }
+}
+@media (max-width:640px) {
+  #tpt-fab { right:14px;bottom:84px;width:50px;height:50px;border-radius:14px; }
+}
+@media (forced-colors:active) {
+  #tpt-fab { border:2px solid ButtonText; }
+}
+/* TikTok profile/search grid sorter. Kept page-local and prefix-scoped so
+   TikTok's own generic select/button rules cannot leak into the toolbar.
+   Above the cards, below TikTok's sticky search tab bar (z-index 21), so the
+   bar stays on top while the results scroll under it. */
+.tpt-sorter-toolbar {
+  position:relative;z-index:19;grid-column:1 / -1;display:flex;align-items:center;
+  flex-wrap:wrap;gap:8px;box-sizing:border-box;width:100%;margin:0 0 12px;padding:10px 12px;
+  border:1px solid var(--tpt-ink-line);border-top-color:var(--tpt-ink-edge);border-radius:12px;
+  background:rgba(14,14,22,.96);box-shadow:0 8px 24px rgba(0,0,0,.28);
+  color:var(--tpt-ink-text);font:600 12px/1.35 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.tpt-sorter-toolbar[hidden] { display:none !important; }
+.tpt-sorter-select,.tpt-sorter-button {
+  min-height:34px;padding:7px 10px;border:1px solid rgba(255,255,255,.14);
+  border-radius:9px;background:rgba(255,255,255,.05);color:inherit;font:inherit;
+}
+.tpt-sorter-select { cursor:pointer; }
+.tpt-sorter-select option { background:var(--tpt-ink-2);color:var(--tpt-ink-text); }
+.tpt-sorter-button { cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease; }
+.tpt-sorter-button:hover { border-color:rgb(var(--tpt-accent-rgb) / .55);background:rgb(var(--tpt-accent-rgb) / .1); }
+.tpt-sorter-button:active { transform:translateY(1px); }
+.tpt-sorter-select:disabled { cursor:not-allowed;opacity:.56; }
+.tpt-sorter-button[aria-pressed="true"] { border-color:var(--tpt-accent);background:rgb(var(--tpt-accent-rgb) / .16); }
+.tpt-sorter-select:focus-visible,.tpt-sorter-button:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-sorter-status { margin-left:auto;color:var(--tpt-ink-muted);font-variant-numeric:tabular-nums; }
+/* Upload-date range: two native date fields; a press opens the calendar. */
+.tpt-sorter-dates { display:flex;align-items:center;flex-wrap:wrap;gap:6px; }
+.tpt-sorter-date {
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 4px 0 10px;
+  border:1px solid rgba(255,255,255,.14);border-radius:9px;background:rgba(255,255,255,.05);cursor:pointer;
+}
+.tpt-sorter-date > span { color:var(--tpt-ink-muted);white-space:nowrap; }
+.tpt-sorter-date-input {
+  position:relative;min-height:30px;padding:0 4px;border:0;background:transparent;color:inherit;font:inherit;
+  color-scheme:dark;cursor:pointer;
+}
+/* The calendar button covers the whole field, invisible: a press anywhere on
+   the field opens the browser's calendar without any script. */
+.tpt-sorter-date-input::-webkit-calendar-picker-indicator {
+  position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer;
+}
+.tpt-sorter-date-icon { font-size:13px;line-height:1;pointer-events:none; }
+.tpt-sorter-date:focus-within { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-sorter-date-input:focus { outline:none; }
+.tpt-sorter-date-clear {
+  min-width:34px;min-height:34px;padding:7px 9px;border:1px solid rgba(255,255,255,.14);border-radius:9px;
+  background:rgba(255,255,255,.05);color:inherit;font:inherit;cursor:pointer;
+}
+.tpt-sorter-date-clear:hover { border-color:rgb(var(--tpt-accent-rgb) / .55);background:rgb(var(--tpt-accent-rgb) / .1); }
+.tpt-sorter-date-clear:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-sorter-date-clear[hidden] { display:none !important; }
+[data-tpt-date-hidden] { display:none !important; }
+/* TikTok's verification notice: a full-width row under the controls. */
+.tpt-sorter-verify {
+  display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 10px;
+  border:1px dashed var(--tpt-accent);border-radius:9px;background:rgb(var(--tpt-accent-rgb) / .1);
+}
+.tpt-sorter-verify[hidden] { display:none !important; }
+.tpt-sorter-verify > span { flex:1 1 220px;min-width:0;overflow-wrap:anywhere; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-toolbar {
+  border-color:rgba(9,9,11,.12);background:rgba(255,255,255,.97);color:#18181b;
+  box-shadow:0 8px 24px rgba(9,9,11,.08);
+}
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-select,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-button {
+  border-color:rgba(9,9,11,.14);background:rgba(9,9,11,.03);
+}
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-button:hover { border-color:rgba(220,38,38,.5);background:rgba(220,38,38,.06); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-button[aria-pressed="true"] { border-color:#dc2626;background:rgba(220,38,38,.1); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-select:focus-visible,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-button:focus-visible { outline-color:#dc2626; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-status { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-verify { border-color:#dc2626;background:rgba(220,38,38,.06); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-select option { background:#fff;color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-date,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-date-clear { border-color:rgba(9,9,11,.14);background:rgba(9,9,11,.03); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-date > span { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-date-input { color-scheme:light; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-sorter-date:focus-within { outline-color:#dc2626; }
+@media (max-width:640px) {
+  .tpt-sorter-toolbar { gap:6px;padding:8px; }
+  .tpt-sorter-select,.tpt-sorter-button { flex:1 1 42%;min-width:0; }
+  .tpt-sorter-dates { flex:1 1 100%; }
+  .tpt-sorter-date { flex:1 1 40%;min-width:0; }
+  .tpt-sorter-date-input { min-width:0;width:100%; }
+  .tpt-sorter-date-clear { flex:0 0 auto; }
+  .tpt-sorter-status { flex:1 1 100%;margin-left:0;text-align:center; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tpt-sorter-button { transition:none; }
+}
+/* Channel health: a band under the figures in three columns (score and
+   gauge, part levels, tips and the AI button); the AI review below it. */
+.tpt-cs-columns { display:grid;grid-template-columns:minmax(0,1fr);gap:12px; }
+.tpt-cs-main { min-width:0; }
+.tpt-cs-health {
+  display:grid;grid-template-columns:minmax(200px,260px) minmax(220px,1fr) minmax(260px,1.5fr);gap:10px 22px;align-items:start;
+  min-width:0;padding:12px 14px;border:1px solid var(--tpt-ink-line);border-radius:12px;background:rgba(255,255,255,.035);color:#a1a1aa;
+}
+.tpt-cs-health.tpt-cs-health-waiting { display:block;padding:8px 14px; }
+.tpt-cs-health-waiting .tpt-cs-health-title { flex:0 1 auto; }
+.tpt-cs-health-waiting .tpt-cs-health-wait { flex:1 1 12em;min-width:0; }
+/* The health band and the winning products card fold to their title row. */
+.tpt-cs-health-bar,.tpt-showcase-win-bar { display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0; }
+.tpt-cs-health-bar .tpt-cs-health-title,.tpt-showcase-win-bar .tpt-showcase-win-title { flex:1 1 auto;min-width:0; }
+.tpt-cs-fold,.tpt-showcase-win-fold { flex:none;min-height:26px;padding:3px 9px;font-size:12px; }
+.tpt-cs-health .tpt-cs-fold { color:var(--tpt-ink-text); }
+.tpt-cs-health.tpt-cs-health-folded { display:block;padding:8px 14px; }
+.tpt-cs-health-folded .tpt-cs-health-score { font-size:16px; }
+.tpt-cs-health-folded .tpt-cs-health-title { flex:0 1 auto; }
+.tpt-cs-health-folded .tpt-cs-fold { margin-left:auto; }
+.tpt-showcase-win.tpt-showcase-win-folded { padding:8px 12px; }
+.tpt-cs-health-score-col,.tpt-cs-health-tips-col { display:grid;gap:7px;min-width:0; }
+.tpt-cs-health > .tpt-cs-health-parts { align-self:center; }
+.tpt-cs-health-good { color:#22c55e; }
+.tpt-cs-health-fair { color:#eab308; }
+.tpt-cs-health-weak { color:#f87171; }
+.tpt-cs-health-title { margin:0;color:var(--tpt-accent);font-weight:800;letter-spacing:.06em;text-transform:uppercase; }
+.tpt-cs-health-wait { margin:0;color:var(--tpt-ink-muted); }
+.tpt-cs-health-head { display:flex;align-items:baseline;justify-content:space-between;gap:8px; }
+.tpt-cs-health-score { color:var(--tpt-ink-text);font-size:22px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums; }
+.tpt-cs-health-status { padding:2px 10px;border:1px solid currentColor;border-radius:999px;font-weight:800; }
+/* The gauge: a red-to-green bar and a pointer at the score. */
+.tpt-cs-gauge { position:relative;padding-top:12px; }
+.tpt-cs-gauge-bar { display:block;height:10px;border-radius:999px;
+  background:linear-gradient(90deg,#ef4444 0%,#f97316 22%,#eab308 45%,#a3e635 70%,#22c55e 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); }
+.tpt-cs-gauge-pointer { position:absolute;top:0;width:0;height:0;transform:translateX(-50%);
+  border-left:7px solid transparent;border-right:7px solid transparent;border-top:11px solid currentColor;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:tptCsPointer .9s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes tptCsPointer { from { left:0; } }
+.tpt-cs-health-trend { margin:0;font-weight:700; }
+.tpt-cs-trend-up { color:#22c55e; }
+.tpt-cs-trend-steady { color:var(--tpt-ink-muted); }
+.tpt-cs-trend-down { color:#f87171; }
+.tpt-cs-health-parts { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin:0;padding:0;list-style:none;color:var(--tpt-ink-text); }
+.tpt-cs-health-parts li { display:flex;justify-content:space-between;gap:6px;min-width:0; }
+.tpt-cs-health-parts span { min-width:0;color:var(--tpt-ink-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.tpt-cs-health-parts li[data-level="low"] strong { color:#f87171; }
+.tpt-cs-health-parts li[data-level="medium"] strong { color:#eab308; }
+.tpt-cs-health-parts li[data-level="high"] strong { color:#22c55e; }
+.tpt-cs-health-subtitle { margin:2px 0 0;color:var(--tpt-ink-text);font-weight:800; }
+.tpt-cs-health-tips { display:grid;gap:4px;margin:0;padding:0;list-style:none;color:var(--tpt-ink-text); }
+.tpt-cs-health-tips li { position:relative;padding-left:14px;overflow-wrap:anywhere; }
+.tpt-cs-health-tips li::before { content:"›";position:absolute;left:2px;color:var(--tpt-accent);font-weight:800; }
+.tpt-cs-ai-button {
+  min-height:34px;margin-top:2px;padding:7px 12px;border:1px solid var(--tpt-cta);border-radius:9px;
+  background:var(--tpt-cta);color:#fff;font:inherit;font-weight:800;cursor:pointer;transition:background .18s ease;
+}
+.tpt-cs-ai-button:hover { border-color:var(--tpt-cta-hover);background:var(--tpt-cta-hover); }
+.tpt-cs-ai-button:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-cs-ai-button:disabled { opacity:.7;cursor:progress; }
+.tpt-cs-ai {
+  margin-top:12px;padding:12px;border:1px solid rgb(var(--tpt-accent-rgb) / .45);border-radius:12px;
+  background:rgb(var(--tpt-accent-rgb) / .06);overflow-wrap:anywhere;
+}
+.tpt-cs-ai p { margin:0; }
+.tpt-cs-ai-busy,.tpt-cs-ai-problem { display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px; }
+.tpt-cs-ai-busy p,.tpt-cs-ai-problem p { flex:1 1 260px;min-width:0; }
+.tpt-cs-ai-spinner { flex:0 0 auto;width:16px;height:16px;border:2px solid rgb(var(--tpt-accent-rgb) / .3);border-top-color:var(--tpt-accent);
+  border-radius:50%;animation:tptCsSpin .8s linear infinite; }
+@keyframes tptCsSpin { to { transform:rotate(360deg); } }
+.tpt-cs-ai-head { display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px; }
+.tpt-cs-ai-head strong { font-size:13px; }
+.tpt-cs-ai-provider { padding:0 8px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700;line-height:18px; }
+.tpt-cs-ai-tools { display:flex;gap:6px;margin-left:auto; }
+.tpt-cs-ai-verdict { font-size:14px;font-weight:800;line-height:1.35; }
+.tpt-cs-ai-summary { margin-top:4px !important;color:var(--tpt-ink-muted); }
+.tpt-cs-ai-text { white-space:pre-wrap; }
+.tpt-cs-ai-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px;margin-top:10px; }
+.tpt-cs-ai-col { min-width:0;padding:8px 10px;border-left:3px solid var(--tpt-ink-line);border-radius:4px;background:rgba(255,255,255,.03); }
+.tpt-cs-ai-good { border-left-color:#22c55e; }
+.tpt-cs-ai-bad { border-left-color:#f87171; }
+.tpt-cs-ai-do { border-left-color:var(--tpt-accent); }
+.tpt-cs-ai-col-title { margin-bottom:4px !important;font-weight:800; }
+.tpt-cs-ai-col ul,.tpt-cs-ai-col ol,.tpt-cs-ai-ideas ul { display:grid;gap:4px;margin:0;padding-left:18px; }
+.tpt-cs-ai-do li strong { display:block; }
+.tpt-cs-ai-do li span { color:var(--tpt-ink-muted); }
+.tpt-cs-ai-ideas { margin-top:10px; }
+.tpt-cs-ai-ideas ul { display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none; }
+.tpt-cs-ai-ideas li { padding:3px 10px;border:1px dashed rgb(var(--tpt-accent-rgb) / .55);border-radius:999px; }
+.tpt-cs-ai-note { margin-top:10px !important;color:var(--tpt-ink-muted);font-size:11px; }
+/* The AI channel expert (tpt-channel-ai.js) in the AI review's frame: the
+   button, the consent and confirm boxes, the wait and the analysis by section. */
+.tpt-cs-chai-lead,.tpt-cs-chai-hint,.tpt-cs-chai-runs,.tpt-cs-chai-relation,.tpt-cs-chai-saved,.tpt-cs-chai-sample,
+.tpt-cs-chai-note,.tpt-cs-chai-evidence { color:var(--tpt-ink-muted); }
+.tpt-cs-chai-lead { margin-bottom:8px !important; }
+.tpt-cs-chai-hint,.tpt-cs-chai-runs { margin-top:6px !important; }
+.tpt-cs-chai-saved,.tpt-cs-chai-note,.tpt-cs-chai-sample { margin-top:10px !important;font-size:11px; }
+.tpt-cs-chai-sample { margin-bottom:8px !important;font-weight:700; }
+.tpt-cs-chai-title { margin-bottom:4px !important;font-weight:800; }
+.tpt-cs-chai-list { display:grid;gap:4px;margin:0;padding-left:18px; }
+.tpt-cs-chai-consent { gap:6px;margin-bottom:10px; }
+.tpt-cs-chai-actions,.tpt-cs-chai-choices { display:flex;flex-wrap:wrap;align-items:center;gap:8px; }
+.tpt-cs-chai-actions { margin-top:10px; }
+.tpt-cs-chai-actions .tpt-cs-ai-button { margin-top:0; }
+/* A Pro account out of the month's analyses, while VIP is on sale: one line and the VIP button. */
+.tpt-cs-chai-plus { display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px; }
+.tpt-cs-chai-plus p { margin:0 !important;font-weight:700; }
+.tpt-cs-chai-choices .tpt-cs-button[aria-pressed="true"] { border-color:var(--tpt-accent);background:rgb(var(--tpt-accent-rgb) / .16);font-weight:800; }
+.tpt-cs-chai .tpt-cs-ai-button:disabled { cursor:default; }
+.tpt-cs-chai-relation { margin-bottom:6px !important;font-weight:700; }
+.tpt-cs-chai-overview { font-size:14px;font-weight:800;line-height:1.4;white-space:pre-wrap; }
+.tpt-cs-chai-stage { display:inline-block;margin-top:6px !important;padding:0 8px;border:1px solid var(--tpt-ink-line);border-radius:999px;
+  font-weight:700;line-height:20px; }
+.tpt-cs-chai-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px;margin-top:10px; }
+.tpt-cs-chai-col { min-width:0;padding:8px 10px;border-left:3px solid var(--tpt-ink-line);border-radius:4px;background:rgba(255,255,255,.03); }
+.tpt-cs-chai-good { border-left-color:#22c55e; }
+.tpt-cs-chai-bad { border-left-color:#f87171; }
+.tpt-cs-chai-col li strong,.tpt-cs-chai-evidence { display:block; }
+.tpt-cs-chai-block { margin-top:12px; }
+.tpt-cs-chai-content { display:grid;gap:6px;margin:0; }
+.tpt-cs-chai-content dt { font-weight:700; }
+.tpt-cs-chai-content dd { margin:0;color:var(--tpt-ink-muted); }
+.tpt-cs-chai-niches { display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0;padding:0;list-style:none; }
+.tpt-cs-chai-niches > li { display:grid;gap:4px;align-content:start;min-width:0;padding:8px 10px;border:1px solid var(--tpt-ink-line);border-radius:8px; }
+.tpt-cs-chai-risk { color:#fca5a5; }
+.tpt-cs-chai-products { font-weight:700; }
+/* The inline invite offer (TPTInvite.badge) in the extension's own surfaces. */
+.tpt-invite-badge {
+  display:inline-flex;align-items:center;min-height:28px;padding:4px 11px;border:1px solid #db2777;border-radius:999px;
+  background:rgba(219,39,119,.16);color:#f9a8d4;font:700 12px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;white-space:nowrap;
+}
+.tpt-invite-badge:hover { background:rgba(219,39,119,.28);color:#fff; }
+.tpt-invite-badge:focus-visible { outline:2px solid #f9a8d4;outline-offset:2px; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-invite-badge { color:#9d174d;background:rgba(219,39,119,.08); }
+.tpt-product-tools-head { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+.tpt-product-tools-offer-actions { display:flex;flex-wrap:wrap;align-items:center;gap:8px; }
+.tpt-product-tools-script { padding:8px 10px;border:1px solid rgba(254,44,85,.55);border-radius:9px;background:rgba(254,44,85,.14);color:inherit;font:inherit;font-weight:800;cursor:pointer; }
+.tpt-product-tools-script[hidden] { display:none; }
+/* KOC finder: a panel of account cards above TikTok's user search results. */
+.tpt-koc {
+  display:grid;gap:10px;box-sizing:border-box;width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid var(--tpt-ink-line);
+  border-top-color:var(--tpt-ink-edge);border-radius:14px;background:rgba(14,14,22,.96);color:var(--tpt-ink-text);
+  font:500 12.5px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;
+}
+.tpt-koc [hidden] { display:none !important; }
+.tpt-koc-head { display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px; }
+.tpt-koc-title { margin:0;font-size:15px;font-weight:800;color:var(--tpt-ink-text); }
+.tpt-koc-count,.tpt-koc-muted { margin:0;color:var(--tpt-ink-muted); }
+.tpt-koc-head .tpt-invite-badge { margin-left:auto; }
+.tpt-koc-lock { margin-left:auto;font-weight:800;color:var(--tpt-accent); }
+.tpt-koc-filters { display:flex;flex-wrap:wrap;align-items:center;gap:6px; }
+.tpt-koc-chip,.tpt-koc-button,.tpt-koc-select {
+  min-height:30px;padding:5px 11px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05);
+  color:inherit;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+}
+.tpt-koc-select { border-radius:9px; }
+.tpt-koc-select option { background:var(--tpt-ink-2);color:var(--tpt-ink-text); }
+.tpt-koc-chip[aria-pressed="true"] { border-color:var(--tpt-accent);background:rgb(var(--tpt-accent-rgb) / .18); }
+.tpt-koc-chip:focus-visible,.tpt-koc-button:focus-visible,.tpt-koc-select:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-koc-button:disabled { opacity:.65;cursor:default; }
+.tpt-koc-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px; }
+.tpt-koc-card { display:grid;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035); }
+.tpt-koc-who { display:flex;align-items:center;gap:10px;min-width:0; }
+.tpt-koc-avatar { flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgb(var(--tpt-accent-rgb) / .22);
+  color:#fff;font-size:16px;font-weight:800; }
+.tpt-koc-names { display:grid;min-width:0;flex:1; }
+.tpt-koc-names strong,.tpt-koc-names span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.tpt-koc-names span { color:var(--tpt-ink-muted); }
+.tpt-koc-tier { flex:none;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid currentColor; }
+.tpt-koc-tier-below { color:#a1a1aa; }
+.tpt-koc-tier-nano { color:#60a5fa; }
+.tpt-koc-tier-micro { color:#4ade80; }
+.tpt-koc-tier-mid { color:#facc15; }
+.tpt-koc-tier-macro { color:#f472b6; }
+.tpt-koc-body { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.tpt-koc-counts,.tpt-koc-stats,.tpt-koc-unknown { margin:0; }
+.tpt-koc-stats { margin-top:3px;font-weight:700; }
+.tpt-koc-unknown { margin-top:3px;color:var(--tpt-ink-muted);font-style:italic; }
+.tpt-koc-score { position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px; }
+.tpt-koc-score > * { grid-area:1 / 1; }
+.tpt-koc-score strong { font-size:14px;font-weight:800; }
+.tpt-koc-ring { width:48px;height:48px;transform:rotate(-90deg); }
+.tpt-koc-ring-track { fill:none;stroke:rgba(255,255,255,.12);stroke-width:5; }
+.tpt-koc-ring-fill { fill:none;stroke:var(--tpt-accent);stroke-width:5;stroke-linecap:round; }
+.tpt-koc-ring-good .tpt-koc-ring-fill { stroke:#22c55e; }
+.tpt-koc-ring-fair .tpt-koc-ring-fill { stroke:#eab308; }
+.tpt-koc-ring-weak .tpt-koc-ring-fill { stroke:#f87171; }
+.tpt-koc-actions { display:flex;flex-wrap:wrap;gap:6px; }
+.tpt-koc-notice { display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px dashed var(--tpt-accent); }
+.tpt-koc-locked { display:grid; }
+.tpt-koc-locked > * { grid-area:1 / 1;min-width:0; }
+.tpt-koc-sample { filter:blur(4px);opacity:.85;pointer-events:none;user-select:none; }
+.tpt-koc-offer { align-self:center;justify-self:center;display:grid;gap:8px;max-width:440px;padding:16px 18px;border-radius:14px;text-align:center;
+  background:rgba(14,14,22,.94);border:1px solid rgb(var(--tpt-accent-rgb) / .55); }
+.tpt-koc-offer strong { font-size:15px; }
+.tpt-koc-offer p { margin:0; }
+.tpt-koc-offer-actions { display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px; }
+.tpt-koc-primary { min-height:34px;padding:7px 16px;border:1px solid var(--tpt-cta);border-radius:9px;background:var(--tpt-cta);color:#fff;font:inherit;font-weight:800;cursor:pointer; }
+.tpt-koc-primary:hover { background:var(--tpt-cta-hover); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc { border-color:rgba(9,9,11,.12);background:rgba(255,255,255,.97);color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-title { color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-card { border-color:rgba(9,9,11,.1);background:rgba(9,9,11,.02); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-chip,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-button,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-select { border-color:rgba(9,9,11,.16);background:rgba(9,9,11,.03); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-count,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-muted,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-names span,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-unknown { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-avatar { color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-koc-offer { background:rgba(255,255,255,.96); }
+/* Pinned product card on TikTok LIVE pages (tpt-live-pin.js): the pinned
+   product first (largest image, name, price, one action), then the hot list
+   as compact ranked rows. Dark glass to sit on TikTok's dark LIVE page. */
+.tpt-live-pin {
+  --lp-bg:rgba(18,18,24,.92);--lp-line:rgba(255,255,255,.09);--lp-text:#f4f4f5;--lp-muted:rgba(244,244,245,.62);
+  --lp-accent:#fe2c55;--lp-price:#ff5c7a;--lp-hover:rgba(255,255,255,.06);
+  position:fixed;right:20px;bottom:150px;z-index:2147483643;width:300px;max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;
+  padding:12px;border-radius:16px;border:1px solid var(--lp-line);background:var(--lp-bg);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.45);
+  font:500 13px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--lp-text);
+  animation:tptLivePinIn .24s ease-out 1;scrollbar-width:thin;
+}
+.tpt-live-pin,.tpt-live-pin * { box-sizing:border-box; }
+.tpt-live-pin.is-folded { width:auto;padding:0;border-radius:999px;overflow:visible; }
+.tpt-live-pin button { font:inherit;color:inherit; }
+.tpt-live-pin-head { display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 10px; }
+.tpt-live-pin-title { display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase; }
+.tpt-live-pin-dot { width:8px;height:8px;flex:none;border-radius:50%;background:var(--lp-accent);box-shadow:0 0 0 0 rgba(254,44,85,.6);animation:tptLivePinPulse 1.8s ease-out infinite; }
+.tpt-live-pin-dot.is-idle { background:rgba(244,244,245,.35);animation:none; }
+.tpt-live-pin-time { padding:2px 7px;border-radius:999px;background:var(--lp-hover);color:var(--lp-muted);font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums; }
+.tpt-live-pin-tools { display:flex;gap:2px; }
+.tpt-live-pin-icon { width:28px;height:28px;border:0;border-radius:8px;background:none;font-size:17px;line-height:1;color:var(--lp-muted);cursor:pointer; }
+.tpt-live-pin-icon:hover { background:var(--lp-hover);color:var(--lp-text); }
+.tpt-live-pin-product { display:flex;gap:12px;align-items:flex-start; }
+.tpt-live-pin-image { width:84px;height:84px;flex:none;border-radius:12px;object-fit:cover;background:var(--lp-hover); }
+.tpt-live-pin-noimg { display:inline-flex;align-items:center;justify-content:center;font-size:22px;background:var(--lp-hover); }
+.tpt-live-pin-info { min-width:0;flex:1;display:flex;flex-direction:column;gap:4px; }
+.tpt-live-pin-name { display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:700;line-height:1.35;overflow-wrap:anywhere; }
+.tpt-live-pin-price { font-size:19px;font-weight:800;line-height:1.2;color:var(--lp-price);font-variant-numeric:tabular-nums; }
+.tpt-live-pin-open { display:flex;align-items:center;justify-content:center;height:36px;margin-top:10px;border-radius:10px;background:var(--lp-accent);color:#fff !important;font-weight:700;text-decoration:none; }
+.tpt-live-pin-open:hover { background:#ff4369; }
+.tpt-live-pin-empty { display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--lp-hover); }
+.tpt-live-pin-empty p { margin:0;color:var(--lp-muted);font-size:12.5px; }
+.tpt-live-pin-empty-icon { font-size:20px; }
+.tpt-live-pin-section { display:flex;align-items:center;gap:6px;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--lp-line);
+  color:var(--lp-muted);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase; }
+.tpt-live-pin-section::before { content:"🔥";letter-spacing:0; }
+.tpt-live-pin-count { margin-left:auto;padding:1px 7px;border-radius:999px;background:var(--lp-hover);font-size:11px;letter-spacing:0; }
+.tpt-live-pin-hot { margin:0;padding:0;list-style:none; }
+.tpt-live-pin-row { display:flex;align-items:center;gap:10px;padding:6px;margin:0 -6px;border-radius:10px;color:inherit !important;text-decoration:none; }
+.tpt-live-pin-row:hover { background:var(--lp-hover); }
+.tpt-live-pin-rank { width:20px;flex:none;text-align:center;color:var(--lp-muted);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums; }
+.tpt-live-pin-rank.is-top { color:var(--lp-accent); }
+.tpt-live-pin-thumb { width:40px;height:40px;flex:none;border-radius:8px;object-fit:cover;background:var(--lp-hover); }
+.tpt-live-pin-thumb.tpt-live-pin-noimg { font-size:15px; }
+.tpt-live-pin-row-text { min-width:0;flex:1;display:flex;flex-direction:column;gap:2px; }
+.tpt-live-pin-row-name { overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12.5px;font-weight:600; }
+.tpt-live-pin-row-price { color:var(--lp-price);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums; }
+.tpt-live-pin-skeleton { display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.16),rgba(255,255,255,.06));
+  background-size:200% 100%;animation:tptLivePinShimmer 1.2s linear infinite; }
+.tpt-live-pin-pill { display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:700; }
+.tpt-live-pin-pill-price { color:var(--lp-price);font-variant-numeric:tabular-nums; }
+.tpt-live-pin-meta { margin-top:1px;color:var(--lp-muted);font-size:11.5px;font-variant-numeric:tabular-nums; }
+.tpt-live-pin-more { display:block;width:100%;margin-top:6px;padding:7px 0;border:1px dashed var(--lp-line);border-radius:10px;background:none;
+  color:var(--lp-muted);font-size:12px;font-weight:700;cursor:pointer; }
+.tpt-live-pin-more:hover { background:var(--lp-hover);color:var(--lp-text); }
+/* Free: fixed sample products blurred under the Unlock Pro offer. The offer
+   sits beside the blurred layer, never inside it, so a real press counts. */
+.tpt-live-pin-locked-body { position:relative; }
+.tpt-live-pin-sample { filter:blur(5px);opacity:.75;pointer-events:none;user-select:none; }
+.tpt-live-pin-unlock { position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center;
+  background:linear-gradient(180deg,rgba(18,18,24,.35),rgba(18,18,24,.8)); }
+.tpt-live-pin-unlock-title { font-size:14px;font-weight:800; }
+.tpt-live-pin-unlock-text { margin:0;max-width:230px;color:var(--lp-muted);font-size:12px; }
+.tpt-live-pin-unlock-button { margin-top:4px;padding:9px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#fe2c55,#ff7a45);
+  color:#fff !important;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(254,44,85,.35); }
+.tpt-live-pin-unlock-button:hover { background:linear-gradient(135deg,#ff4369,#ff8c5c); }
+/* The day's lookups used: one line, and the VIP button for a Pro account while VIP is on sale. */
+.tpt-live-pin-limit { display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;padding:10px;border-radius:12px;background:var(--lp-hover); }
+.tpt-live-pin-limit p { flex:1 1 180px;margin:0;color:var(--lp-muted);font-size:12px; }
+.tpt-live-pin-limit-button { padding:7px 14px;border:0;border-radius:999px;background:linear-gradient(135deg,#fe2c55,#ff7a45);
+  color:#fff !important;font-weight:800;font-size:12px;cursor:pointer; }
+.tpt-live-pin-limit-button:hover { background:linear-gradient(135deg,#ff4369,#ff8c5c); }
+.tpt-live-pin button:focus-visible,.tpt-live-pin a:focus-visible { outline:2px solid #ff8fa3;outline-offset:2px; }
+@keyframes tptLivePinIn { from { transform:translateY(8px);opacity:0; } to { transform:none;opacity:1; } }
+@keyframes tptLivePinPulse { 0% { box-shadow:0 0 0 0 rgba(254,44,85,.55); } 70%,100% { box-shadow:0 0 0 7px rgba(254,44,85,0); } }
+@keyframes tptLivePinShimmer { from { background-position:200% 0; } to { background-position:-200% 0; } }
+@media (prefers-reduced-motion:reduce) { .tpt-live-pin,.tpt-live-pin-dot,.tpt-live-pin-skeleton { animation:none; } }
+/* Invite chip beside the MMO button: bounces once when it appears. */
+.tpt-invite-chip {
+  position:fixed;right:88px;bottom:28px;margin-bottom:var(--tpt-corner-lift,0px);z-index:2147483644;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
+  border:1px solid rgba(236,72,153,.7);background:rgba(24,16,32,.96);box-shadow:0 8px 24px rgba(0,0,0,.35);
+  font:600 13px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;animation:tptInviteBounce .9s cubic-bezier(.3,1.6,.5,1) 1;
+}
+.tpt-invite-chip button { border:0;background:none;color:inherit;font:inherit;cursor:pointer; }
+.tpt-invite-chip-open { padding:7px 10px;border-radius:999px;background:#db2777;font-weight:800; }
+.tpt-invite-chip-open:hover { background:#be185d; }
+.tpt-invite-chip-close { width:28px;height:28px;border-radius:50%;font-size:16px;line-height:1; }
+.tpt-invite-chip-never { display:none;padding:4px 8px;font-size:11px;font-weight:500;color:rgba(255,255,255,.8) !important;text-decoration:underline; }
+.tpt-invite-chip:hover .tpt-invite-chip-never,.tpt-invite-chip:focus-within .tpt-invite-chip-never { display:inline-block; }
+.tpt-invite-chip button:focus-visible { outline:2px solid #f9a8d4;outline-offset:2px; }
+@keyframes tptInviteBounce { 0% { transform:translateY(24px);opacity:0; } 60% { transform:translateY(-6px);opacity:1; } 100% { transform:none; } }
+@media (prefers-reduced-motion:reduce) { .tpt-invite-chip { animation:none; } }
+/* After a few seconds the chip folds into the MMO button; under reduced motion
+   it leaves without moving. */
+.tpt-invite-chip.is-folding { pointer-events:none;opacity:0;transform:translateX(40px) scale(.2);transform-origin:right center;transition:opacity .3s ease-in,transform .3s ease-in; }
+@media (prefers-reduced-motion:reduce) { .tpt-invite-chip.is-folding { transform:none;transition:none; } }
+/* "🔥 Hot products" button stacked above the MMO button (placed from its box
+   when it is on the page), and in that corner when the MMO button is off. A
+   flat ink pill, so the MMO button stays the one red control in the corner. It
+   slides in once, never fades (a press must land on an opaque control) and
+   never loops; "–" shrinks it to a dot for good, and under 640 px it is the dot
+   from the start, so it covers no card text. The dot has no "–". */
+.tpt-hot-fab {
+  position:fixed;right:20px;bottom:88px;margin-bottom:var(--tpt-corner-lift,0px);z-index:2147483643;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
+  border:1px solid var(--tpt-ink-edge);background:var(--tpt-ink-2);box-shadow:0 8px 22px rgba(0,0,0,.4);
+  font:800 13px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;animation:tptHotFabIn .45s cubic-bezier(.3,1.4,.5,1) 1;
+}
+.tpt-hot-fab button { margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer; }
+.tpt-hot-fab-open { display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px 7px 12px;border-radius:999px;white-space:nowrap; }
+.tpt-hot-fab-open:hover { background:rgba(255,255,255,.12); }
+.tpt-hot-fab-fold { width:26px;height:26px;border-radius:50%;font-size:15px;line-height:1;background:rgba(255,255,255,.08)!important; }
+.tpt-hot-fab-fold:hover { background:rgba(255,255,255,.18)!important; }
+.tpt-hot-fab button:focus-visible { outline:2px solid #fff;outline-offset:2px; }
+.tpt-hot-fab-mini { padding:0; }
+.tpt-hot-fab-mini .tpt-hot-fab-label { display:none; }
+.tpt-hot-fab-mini .tpt-hot-fab-open { width:42px;height:42px;padding:0;font-size:20px; }
+.tpt-hot-fab .tpt-hot-fab-fold[hidden] { display:none!important; }
+@keyframes tptHotFabIn { from { transform:translateY(18px) scale(.92); } to { transform:none; } }
+@media (prefers-reduced-motion:reduce) { .tpt-hot-fab { animation:none; } }
+@media (max-width:640px) {
+  .tpt-hot-fab { right:14px;bottom:144px;padding:0; }
+  .tpt-hot-fab .tpt-hot-fab-label { display:none; }
+  .tpt-hot-fab .tpt-hot-fab-open { width:42px;height:42px;padding:0;font-size:20px; }
+  .tpt-hot-fab .tpt-hot-fab-fold { position:absolute;top:-8px;right:-8px;display:none;width:20px;height:20px;font-size:12px;background:#18181b!important;border:1px solid rgba(255,255,255,.4); }
+  .tpt-hot-fab:hover .tpt-hot-fab-fold,.tpt-hot-fab:focus-within .tpt-hot-fab-fold { display:block; }
+}
+@media (forced-colors:active) { .tpt-hot-fab { border:2px solid ButtonText; } }
+/* "📋 Product content" button on a TikTok Shop product page, stacked above the
+   hot products button (placed from its box, else from the MMO button's). A flat
+   ink pill like it, sliding in once. Its card opens above it and lists the
+   product's texts, which can be selected there even where TikTok's page turns
+   selection off; under "Copy all" a quieter button saves the product's images.
+   Under 640 px the pill is the icon alone. */
+.tpt-pc {
+  position:fixed;right:20px;bottom:140px;margin-bottom:var(--tpt-corner-lift,0px);z-index:2147483644;
+  font:800 13px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;text-align:left;
+}
+.tpt-pc button { margin:0;border:0;color:inherit;font:inherit;cursor:pointer; }
+.tpt-pc button:focus-visible { outline:2px solid #fff;outline-offset:2px; }
+.tpt-pc .tpt-pc-open {
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border:1px solid var(--tpt-ink-edge);border-radius:999px;
+  background:var(--tpt-ink-2);box-shadow:0 8px 22px rgba(0,0,0,.4);white-space:nowrap;animation:tptHotFabIn .45s cubic-bezier(.3,1.4,.5,1) 1;
+}
+.tpt-pc .tpt-pc-open:hover,.tpt-pc .tpt-pc-open[aria-expanded="true"] { background:#262633; }
+.tpt-pc .tpt-pc-card {
+  position:absolute;right:0;bottom:calc(100% + 10px);display:flex;flex-direction:column;gap:10px;box-sizing:border-box;width:min(400px,calc(100vw - 28px));padding:14px;
+  border:1px solid var(--tpt-ink-edge);border-radius:16px;background:var(--tpt-ink);box-shadow:0 12px 32px rgba(0,0,0,.5);
+  font-weight:500;font-size:13px;line-height:1.5;color:var(--tpt-ink-text);
+}
+.tpt-pc .tpt-pc-head { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.tpt-pc .tpt-pc-title { font-size:15px;font-weight:800;color:#fff; }
+.tpt-pc .tpt-pc-close { flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);font-size:18px;line-height:1; }
+.tpt-pc .tpt-pc-close:hover { background:rgba(255,255,255,.18); }
+.tpt-pc .tpt-pc-all { flex:none;padding:10px 12px;border-radius:10px;background:var(--tpt-cta);color:#fff;font-size:13px;font-weight:800; }
+.tpt-pc .tpt-pc-all:hover { background:var(--tpt-cta-hover); }
+.tpt-pc .tpt-pc-images {
+  flex:none;padding:10px 12px;border:1px solid var(--tpt-ink-edge);border-radius:10px;background:var(--tpt-ink-2);color:#fff;font-size:13px;font-weight:800;
+}
+.tpt-pc .tpt-pc-images:hover { background:#262633; }
+.tpt-pc .tpt-pc-images:disabled { background:var(--tpt-ink-2);opacity:.7;cursor:default; }
+.tpt-pc .tpt-pc-body {
+  display:flex;flex:1 1 auto;flex-direction:column;gap:10px;min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:2px;
+  -webkit-user-select:text;user-select:text;cursor:text;
+}
+.tpt-pc .tpt-pc-part { padding:10px;border:1px solid var(--tpt-ink-line);border-radius:12px;background:var(--tpt-ink-2); }
+.tpt-pc .tpt-pc-part-head { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px; }
+.tpt-pc .tpt-pc-part h3 { margin:0;font:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--tpt-ink-muted); }
+.tpt-pc .tpt-pc-copy {
+  flex:none;padding:4px 10px;border:1px solid var(--tpt-ink-edge);border-radius:999px;background:none;font-size:12px;font-weight:700;
+  -webkit-user-select:none;user-select:none;
+}
+.tpt-pc .tpt-pc-copy:hover { background:rgba(255,255,255,.12); }
+.tpt-pc .tpt-pc-part p { margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere; }
+.tpt-pc .tpt-pc-part p:last-child { margin-bottom:0; }
+.tpt-pc .tpt-pc-part dl { display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 10px;margin:0; }
+.tpt-pc .tpt-pc-part dt { color:var(--tpt-ink-muted);overflow-wrap:anywhere; }
+.tpt-pc .tpt-pc-part dd { margin:0;overflow-wrap:anywhere; }
+.tpt-pc .tpt-pc-status { margin:0;font-size:12px;color:var(--tpt-ink-muted); }
+.tpt-pc .tpt-pc-status:empty { display:none; }
+.tpt-pc .tpt-pc-clip { position:fixed;left:-9999px;top:0;width:1px;height:1px;-webkit-user-select:text;user-select:text; }
+@media (prefers-reduced-motion:reduce) { .tpt-pc .tpt-pc-open { animation:none; } }
+@media (max-width:640px) {
+  .tpt-pc { right:14px;bottom:196px; }
+  .tpt-pc .tpt-pc-label { display:none; }
+  .tpt-pc .tpt-pc-open { width:42px;height:42px;padding:0;font-size:20px; }
+}
+@media (forced-colors:active) { .tpt-pc .tpt-pc-open,.tpt-pc .tpt-pc-card { border:2px solid ButtonText; } }
+/* Channel summary strip above a profile's Videos grid. A full grid row that
+   looks like the sorter toolbar; it sits before the toolbar, outside TikTok's
+   own boxes, and its popovers stay inside the strip's stacking context. */
+.tpt-channel-summary {
+  position:relative;z-index:31;grid-column:1 / -1;box-sizing:border-box;width:100%;margin:0 0 12px;padding:10px 12px;
+  border:1px solid var(--tpt-ink-line);border-top-color:var(--tpt-ink-edge);border-radius:12px;
+  background:rgba(14,14,22,.96);box-shadow:0 8px 24px rgba(0,0,0,.28);
+  color:var(--tpt-ink-text);font:500 12px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;
+}
+.tpt-channel-summary [hidden] { display:none !important; }
+.tpt-cs-head { display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0; }
+.tpt-cs-eyebrow { font-weight:700;letter-spacing:.06em;color:var(--tpt-accent); }
+.tpt-cs-handle { font-weight:700;overflow-wrap:anywhere; }
+.tpt-cs-brief { min-width:0;color:var(--tpt-ink-muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere; }
+.tpt-cs-actions { display:flex;flex-wrap:wrap;gap:8px;margin-left:auto; }
+.tpt-cs-button {
+  min-height:30px;padding:5px 10px;border:1px solid rgba(255,255,255,.14);border-radius:9px;
+  background:rgba(255,255,255,.05);color:inherit;font:inherit;font-weight:600;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease;
+}
+.tpt-cs-button:hover { border-color:rgb(var(--tpt-accent-rgb) / .55);background:rgb(var(--tpt-accent-rgb) / .1); }
+.tpt-cs-button[aria-expanded="true"].tpt-cs-disclosure { border-color:var(--tpt-accent); }
+.tpt-cs-button:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-cs-body { margin-top:8px; }
+.tpt-cs-kpis { display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;margin:0; }
+.tpt-cs-kpi { min-width:0; }
+.tpt-cs-kpi dt { margin:0;color:var(--tpt-ink-muted);font-weight:500;overflow-wrap:anywhere; }
+.tpt-cs-kpi dd { margin:0;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere; }
+.tpt-cs-info { margin-left:4px;cursor:help; }
+.tpt-cs-sr { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap; }
+.tpt-cs-signals { display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px; }
+.tpt-cs-koc { font-weight:700; }
+.tpt-cs-disclose { position:relative; }
+.tpt-cs-popover {
+  position:absolute;z-index:2;top:calc(100% + 4px);left:0;box-sizing:border-box;min-width:200px;max-width:min(320px,80vw);
+  padding:8px 10px;border:1px solid var(--tpt-ink-edge);border-radius:9px;background:rgba(14,14,22,.98);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.tpt-cs-popover ul { margin:0;padding-left:16px; }
+/* "More" in the head: its items in a column, opening to the left so it stays inside the strip. */
+.tpt-cs-menu { left:auto;right:0;display:grid;gap:6px;min-width:180px; }
+.tpt-cs-menu > * { width:100%;text-align:left; }
+.tpt-cs-toggle { min-width:30px;padding:5px 8px; }
+.tpt-cs-popover p { margin:6px 0 0;color:var(--tpt-ink-muted); }
+.tpt-cs-spark { display:inline-flex;flex:1 1 192px;align-items:center;max-width:240px;min-width:0; }
+.tpt-cs-spark svg { width:100%; }
+.tpt-cs-median { stroke:var(--tpt-ink-muted);stroke-width:1;stroke-dasharray:3 3; }
+.tpt-cs-scope,.tpt-cs-note { margin:8px 0 0;color:var(--tpt-ink-muted);overflow-wrap:anywhere; }
+.tpt-cs-noterow { display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0; }
+.tpt-cs-noterow[hidden] { display:none; }
+.tpt-cs-noterow .tpt-cs-note { margin:0;flex:1 1 220px; }
+/* "Load more videos" is the one step that unblocks the figures: the note and
+   the button sit in a red-tinted callout, the button a filled call to action
+   until it is pressed, then a Stop button with a loader. */
+.tpt-cs-noterow:has(> .tpt-cs-more:not([hidden])) {
+  padding:8px 10px;border:1px solid rgb(var(--tpt-accent-rgb) / .45);border-radius:10px;
+  background:rgb(var(--tpt-accent-rgb) / .1);
+}
+.tpt-cs-noterow:has(> .tpt-cs-more:not([hidden])) .tpt-cs-note { color:inherit;font-weight:600; }
+.tpt-cs-button.tpt-cs-more {
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 14px;
+  border-color:var(--tpt-cta);background:var(--tpt-cta);color:#fff;font-weight:800;
+}
+.tpt-cs-button.tpt-cs-more::before { content:"\2193";font-size:15px;line-height:1; }
+.tpt-cs-button.tpt-cs-more:hover { border-color:var(--tpt-cta-hover);background:var(--tpt-cta-hover); }
+.tpt-cs-button.tpt-cs-more[aria-pressed="true"] {
+  border-color:var(--tpt-cta);background:transparent;color:inherit;
+}
+.tpt-cs-button.tpt-cs-more[aria-pressed="true"]::before {
+  content:"";width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;
+  animation:tptCsSpin .8s linear infinite;
+}
+.tpt-cs-button[aria-pressed="true"].tpt-cs-follow { border-color:var(--tpt-accent);font-weight:700; }
+.tpt-cs-button:disabled { opacity:.6;cursor:default; }
+/* The channel report: the strip's one red-edged action. */
+.tpt-cs-button.tpt-cs-report { border-color:rgb(var(--tpt-accent-rgb) / .55);font-weight:700; }
+.tpt-cs-consent { display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;overflow-wrap:anywhere; }
+.tpt-cs-track { margin:8px 0 0;color:var(--tpt-ink-muted);overflow-wrap:anywhere; }
+.tpt-cs-digest { margin:10px 0 0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere; }
+/* Free account: a blurred sample, clipped to its first rows, beside the offer
+   card, so the channel's first row of videos stays in the first screen. The
+   lock badge and the sample note share the sample's one clipped grid cell, so
+   nothing overflows. */
+.tpt-cs-teaser { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start;margin-top:4px; }
+.tpt-cs-teaser-sample { display:grid;grid-template-rows:minmax(0,124px);overflow:hidden; }
+.tpt-cs-teaser-sample > * { grid-area:1 / 1;min-width:0; }
+.tpt-cs-teaser-preview { padding:4px 0;filter:blur(3.5px);opacity:.9;pointer-events:none;user-select:none; }
+.tpt-cs-teaser-over { display:grid;justify-items:center;align-content:center;gap:6px;padding:8px;text-align:center;pointer-events:none; }
+.tpt-cs-teaser-lock {
+  padding:4px 12px;border:1px solid rgb(var(--tpt-accent-rgb) / .5);border-radius:999px;
+  background:rgba(14,14,22,.85);font-weight:800;letter-spacing:.02em;
+}
+.tpt-cs-teaser-card {
+  box-sizing:border-box;padding:10px 14px;
+  border:1px solid rgb(var(--tpt-accent-rgb) / .45);border-radius:12px;background:rgb(var(--tpt-accent-rgb) / .06);
+}
+.tpt-cs-teaser-title { margin:0;font-size:15px;font-weight:800;line-height:1.3;overflow-wrap:anywhere; }
+.tpt-cs-teaser-lead { margin:4px 0 0;color:var(--tpt-ink-muted); }
+/* The unlock button with the Pro points' disclosure beside it; opened, the
+   disclosure takes its own line under the button. */
+.tpt-cs-teaser-actions { display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px; }
+.tpt-cs-teaser-unlock { min-height:32px;padding:5px 16px;font-size:13px; }
+.tpt-cs-teaser-more { flex:1 1 auto;min-width:0; }
+.tpt-cs-teaser-more > summary { display:list-item;width:max-content;max-width:100%;color:var(--tpt-ink-muted);font-weight:700;cursor:pointer;overflow-wrap:anywhere; }
+.tpt-cs-teaser-more > summary:hover { color:var(--tpt-ink-text); }
+.tpt-cs-teaser-more > summary:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px;border-radius:4px; }
+.tpt-cs-teaser-points { display:grid;gap:4px;margin:6px 0 0;padding:0;list-style:none; }
+.tpt-cs-teaser-points li { position:relative;padding-left:18px;overflow-wrap:anywhere; }
+.tpt-cs-teaser-points li::before { content:"✓";position:absolute;left:0;color:var(--tpt-accent);font-weight:800; }
+.tpt-cs-teaser-note { margin:0;padding:2px 8px;border-radius:6px;background:rgba(14,14,22,.85);color:var(--tpt-ink-muted);font-size:11px; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary {
+  border-color:rgba(9,9,11,.12);background:rgba(255,255,255,.97);color:#18181b;box-shadow:0 8px 24px rgba(9,9,11,.08);
+}
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-eyebrow { color:#dc2626; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-button { border-color:rgba(9,9,11,.14);background:rgba(9,9,11,.03); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-button:hover { border-color:rgba(220,38,38,.5);background:rgba(220,38,38,.06); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-button:focus-visible { outline-color:#dc2626; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-button.tpt-cs-more { border-color:var(--tpt-cta);background:var(--tpt-cta);color:#fff; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-button.tpt-cs-more:hover { border-color:var(--tpt-cta-hover);background:var(--tpt-cta-hover); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-button.tpt-cs-more[aria-pressed="true"] { background:transparent;color:inherit; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-noterow:has(> .tpt-cs-more:not([hidden])) { border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.06); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-popover { border-color:rgba(9,9,11,.14);background:#fff;box-shadow:0 8px 24px rgba(9,9,11,.12); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-kpi dt,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-brief,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-scope,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-note,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-track,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-popover p,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-teaser-lead,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-teaser-more > summary,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-teaser-note { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-teaser-card { border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.04); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-teaser-lock { border-color:rgba(220,38,38,.45);background:rgba(255,255,255,.92); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-teaser-note { background:rgba(255,255,255,.92); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-teaser-points li::before { color:#dc2626; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-teaser-more > summary:hover { color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health { border-color:rgba(9,9,11,.12);background:rgba(9,9,11,.025); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health-good { color:#16a34a; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health-fair { color:#ca8a04; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health-weak { color:#dc2626; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health-title { color:#dc2626; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health .tpt-cs-fold { color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health-score,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health-parts,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health-subtitle,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health-tips { color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health-parts span,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-health-wait,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-ai-summary,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-ai-do li span,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-ai-note { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-ai { border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.04); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-ai-col { background:rgba(9,9,11,.03); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-ai-provider { background:rgba(9,9,11,.08); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-lead,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-hint,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-runs,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-relation,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-saved,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-sample,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-note,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-evidence,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-content dd { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-risk { color:#b91c1c; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-col { background:rgba(9,9,11,.03); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-stage,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-chai-niches > li { border-color:rgba(9,9,11,.14); }
+@media (max-width:900px) {
+  .tpt-cs-health { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .tpt-cs-health-tips-col { grid-column:1 / -1; }
+}
+@media (max-width:560px) {
+  .tpt-cs-health { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:640px) {
+  .tpt-channel-summary { padding:8px; }
+  .tpt-cs-teaser { grid-template-columns:minmax(0,1fr); }
+  .tpt-cs-teaser-sample { grid-template-rows:minmax(0,120px); }
+  .tpt-cs-teaser-card { padding:12px; }
+  .tpt-cs-teaser-actions > * { flex:1 1 100%;justify-content:center; }
+  .tpt-cs-actions { flex:1 1 100%;margin-left:0; }
+  .tpt-cs-actions > * { flex:1 1 auto; }
+  .tpt-cs-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tpt-cs-spark { flex:1 1 100%;max-width:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tpt-cs-button,.tpt-cs-ai-button { transition:none; }
+  .tpt-cs-button.tpt-cs-more[aria-pressed="true"]::before { animation:none; }
+  .tpt-cs-gauge-pointer { animation:none; }
+}
+/* Niche saturation panel above TikTok's search results. A full grid row like
+   the sorter toolbar, before it; verdict and signal states are words, the
+   colour only repeats them. Over the toolbar, under TikTok's sticky search tab
+   bar (z-index 21). */
+.tpt-search-insights {
+  position:relative;z-index:20;grid-column:1 / -1;box-sizing:border-box;width:100%;margin:0 0 12px;padding:10px 12px;
+  border:1px solid var(--tpt-ink-line);border-top-color:var(--tpt-ink-edge);border-radius:12px;background:rgba(14,14,22,.96);
+  color:var(--tpt-ink-text);font:500 12px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;
+}
+.tpt-search-insights [hidden] { display:none !important; }
+.tpt-si-head { display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0; }
+.tpt-si-title { margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tpt-accent); }
+.tpt-si-state { display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;color:var(--tpt-ink-muted);overflow-wrap:anywhere; }
+.tpt-si-badge { padding:1px 8px;border:1px solid var(--tpt-ink-edge);border-radius:999px;color:var(--tpt-ink-text);font-weight:700; }
+.tpt-si-badge[data-verdict="saturated"] { border-color:var(--tpt-accent); }
+.tpt-si-badge[data-verdict="competitive"] { border-style:dashed; }
+.tpt-si-actions { display:flex;flex-wrap:wrap;gap:8px;margin-left:auto; }
+.tpt-si-button {
+  min-height:30px;padding:5px 10px;border:1px solid rgba(255,255,255,.14);border-radius:9px;
+  background:rgba(255,255,255,.05);color:inherit;font:inherit;font-weight:600;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease;
+}
+.tpt-si-button:hover { border-color:rgb(var(--tpt-accent-rgb) / .55);background:rgb(var(--tpt-accent-rgb) / .1); }
+.tpt-si-button:focus-visible,.tpt-si-product-title:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-si-body { margin-top:8px; }
+.tpt-si-notice,.tpt-si-insufficient,.tpt-si-scope { margin:0 0 8px;color:var(--tpt-ink-muted);overflow-wrap:anywhere; }
+.tpt-si-notice { padding:6px 8px;border:1px dashed var(--tpt-ink-edge);border-radius:8px;color:var(--tpt-ink-text); }
+.tpt-si-kpis { display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px;margin:0 0 10px; }
+.tpt-si-kpi { min-width:0; }
+.tpt-si-kpi dt { margin:0;color:var(--tpt-ink-muted);font-weight:500;overflow-wrap:anywhere; }
+.tpt-si-kpi dd { margin:0;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere; }
+.tpt-si-verdict { margin:0 0 4px;font-weight:700; }
+.tpt-si-products,.tpt-si-hashtags { margin:0 0 10px;padding-left:18px; }
+.tpt-si-subtitle { margin:0 0 4px;font-size:12px;font-weight:700; }
+.tpt-si-product { margin:0 0 4px;overflow-wrap:anywhere; }
+.tpt-si-product-title {
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:inherit;font-weight:600;
+}
+a.tpt-si-product-title { text-decoration:underline;text-underline-offset:2px; }
+.tpt-si-product-meta { color:var(--tpt-ink-muted);font-variant-numeric:tabular-nums; }
+.tpt-si-hashtags { display:flex;flex-wrap:wrap;gap:4px 12px;padding-left:0;list-style:none; }
+.tpt-si-hashtag { font-variant-numeric:tabular-nums;overflow-wrap:anywhere; }
+.tpt-si-sr { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-search-insights {
+  border-color:rgba(9,9,11,.12);background:rgba(255,255,255,.97);color:#18181b;
+}
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-title { color:#dc2626; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-badge { border-color:rgba(9,9,11,.2);color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-badge[data-verdict="saturated"] { border-color:#dc2626; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-button { border-color:rgba(9,9,11,.14);background:rgba(9,9,11,.03); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-button:hover { border-color:rgba(220,38,38,.5);background:rgba(220,38,38,.06); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-button:focus-visible,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-product-title:focus-visible { outline-color:#dc2626; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-notice { border-color:rgba(9,9,11,.2);color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-state,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-kpi dt,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-insufficient,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-scope,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-si-product-meta { color:#52525b; }
+@media (max-width:480px) {
+  .tpt-search-insights { padding:8px; }
+  .tpt-si-actions { flex:1 1 100%;margin-left:0; }
+  .tpt-si-actions > * { flex:1 1 auto; }
+  .tpt-si-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (forced-colors:active) {
+  .tpt-search-insights,.tpt-si-badge,.tpt-si-notice,.tpt-si-button { border:1px solid CanvasText; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tpt-si-button { transition:none; }
+}
+/* A grid card the extension decorates when TikTok left it unpositioned. The
+   marker is set only on a static card, so this never moves TikTok's own boxes. */
+[data-tpt-grid-host="1"] { position:relative !important; }
+/* Card stats overlay on TikTok grid cards. It sits on the thumbnail, so it
+   looks the same in TikTok's light and dark themes, and never takes pointer
+   input: clicks and hover previews reach TikTok's own link underneath. */
+.tpt-card-stats {
+  position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;container-type:size;
+  color:#fff;font:600 11px/1.25 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:0;text-align:left;
+}
+.tpt-card-stats-list {
+  display:flex;flex-direction:column;box-sizing:border-box;height:calc(100% - 60px);margin:30px 6px;
+  align-items:flex-start;gap:3px;overflow:hidden;
+}
+.tpt-card-stat {
+  display:inline-flex;align-items:center;box-sizing:border-box;max-width:100%;padding:2px 6px 2px 4px;
+  border-radius:999px;background:rgba(0,0,0,.74);white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+/* Row icons are background images on a pseudo-element: no DOM node, nothing
+   for screen readers or a page-wide query to visit, and no paint layer (a CSS
+   mask would add one per icon, and Chrome walks every layer when it
+   hit-tests the page). Drawn in each theme's --tpt-accent. */
+.tpt-card-stat::before {
+  content:"";flex:none;width:12px;height:12px;background:center/contain no-repeat;
+}
+.tpt-card-stat[data-stat="collect"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4040' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V4.5a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); }
+.tpt-card-stat[data-stat="share"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4040' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 5l7 6-7 6 M20 11H10a6 6 0 0 0-6 6v1'/%3E%3C/svg%3E"); }
+.tpt-card-stat[data-stat="digg"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4040' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19.5S4.5 15 4.5 9.5A4 4 0 0 1 12 7.2a4 4 0 0 1 7.5 2.3C19.5 15 12 19.5 12 19.5z'/%3E%3C/svg%3E"); }
+.tpt-card-stat[data-stat="comment"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4040' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5.5h15v10h-9L6 19v-3.5H4.5z'/%3E%3C/svg%3E"); }
+.tpt-card-stat[data-stat="date"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4040' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5h15v13h-15z M4.5 10.5h15 M8.5 4v4 M15.5 4v4'/%3E%3C/svg%3E"); }
+.tpt-card-stat[data-stat="time"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4040' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z M12 7.5V12l3 2'/%3E%3C/svg%3E"); }
+.tpt-card-stat[data-stat="play"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4040' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 5.5l10 6.5-10 6.5z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="cute"] .tpt-card-stat[data-stat="collect"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f8f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V4.5a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="cute"] .tpt-card-stat[data-stat="share"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f8f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 5l7 6-7 6 M20 11H10a6 6 0 0 0-6 6v1'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="cute"] .tpt-card-stat[data-stat="digg"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f8f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19.5S4.5 15 4.5 9.5A4 4 0 0 1 12 7.2a4 4 0 0 1 7.5 2.3C19.5 15 12 19.5 12 19.5z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="cute"] .tpt-card-stat[data-stat="comment"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f8f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5.5h15v10h-9L6 19v-3.5H4.5z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="cute"] .tpt-card-stat[data-stat="date"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f8f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5h15v13h-15z M4.5 10.5h15 M8.5 4v4 M15.5 4v4'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="cute"] .tpt-card-stat[data-stat="time"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f8f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z M12 7.5V12l3 2'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="cute"] .tpt-card-stat[data-stat="play"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f8f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 5.5l10 6.5-10 6.5z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="ocean"] .tpt-card-stat[data-stat="collect"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f8cff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V4.5a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="ocean"] .tpt-card-stat[data-stat="share"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f8cff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 5l7 6-7 6 M20 11H10a6 6 0 0 0-6 6v1'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="ocean"] .tpt-card-stat[data-stat="digg"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f8cff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19.5S4.5 15 4.5 9.5A4 4 0 0 1 12 7.2a4 4 0 0 1 7.5 2.3C19.5 15 12 19.5 12 19.5z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="ocean"] .tpt-card-stat[data-stat="comment"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f8cff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5.5h15v10h-9L6 19v-3.5H4.5z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="ocean"] .tpt-card-stat[data-stat="date"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f8cff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5h15v13h-15z M4.5 10.5h15 M8.5 4v4 M15.5 4v4'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="ocean"] .tpt-card-stat[data-stat="time"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f8cff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z M12 7.5V12l3 2'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="ocean"] .tpt-card-stat[data-stat="play"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f8cff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 5.5l10 6.5-10 6.5z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="sunny"] .tpt-card-stat[data-stat="collect"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9b24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V4.5a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="sunny"] .tpt-card-stat[data-stat="share"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9b24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 5l7 6-7 6 M20 11H10a6 6 0 0 0-6 6v1'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="sunny"] .tpt-card-stat[data-stat="digg"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9b24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19.5S4.5 15 4.5 9.5A4 4 0 0 1 12 7.2a4 4 0 0 1 7.5 2.3C19.5 15 12 19.5 12 19.5z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="sunny"] .tpt-card-stat[data-stat="comment"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9b24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5.5h15v10h-9L6 19v-3.5H4.5z'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="sunny"] .tpt-card-stat[data-stat="date"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9b24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5h15v13h-15z M4.5 10.5h15 M8.5 4v4 M15.5 4v4'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="sunny"] .tpt-card-stat[data-stat="time"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9b24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z M12 7.5V12l3 2'/%3E%3C/svg%3E"); }
+:root[data-tpt-theme="sunny"] .tpt-card-stat[data-stat="play"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9b24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 5.5l10 6.5-10 6.5z'/%3E%3C/svg%3E"); }
+/* Spacing as margins, not a row gap, so the zero-width label adds none. */
+.tpt-card-stat-value,.tpt-card-stat-rate,.tpt-card-stat-velocity { margin-left:4px; }
+.tpt-card-stat-value { overflow:hidden;text-overflow:ellipsis; }
+/* A share of views is context, not a verdict: a neutral pill, none for a zero count. */
+.tpt-card-stat-rate {
+  flex:none;padding:0 4px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-size:10px;line-height:13px;
+}
+.tpt-card-stat-rate:empty { display:none; }
+/* The list and the duration are in flow, not positioned: each positioned box
+   is a paint layer, and Chrome walks every layer of the page when it hit-tests
+   (it does so after each DOM change), so three per card cost a Load more on
+   2,000 cards tens of milliseconds. The list keeps the box it had (30 px from
+   the top and bottom, 6 px from the sides); the duration's negative top margin
+   (its line height plus padding plus the 6 px gap) puts it 6 px above the
+   bottom right corner, where it was. */
+.tpt-card-stats-duration {
+  display:table;margin:calc(-1.25em - 10px) 6px 0 auto;padding:2px 6px;border-radius:6px;
+  background:rgba(0,0,0,.74);font-variant-numeric:tabular-nums;line-height:1.25;
+}
+.tpt-card-stats-duration[hidden] { display:none; }
+/* Screen-reader text inside the overlay: a zero-width in-flow box, not a
+   positioned one. A positioned box per label gave each card some fifteen
+   paint layers, and laying out and hit-testing 2,000 overlays walked them
+   all. overflow:clip clips without making the box a scroll container. */
+.tpt-card-stats-label,.tpt-card-stat-velocity > .tpt-ui-sr {
+  position:static;display:inline-block;width:1px;height:1px;margin:0 -1px 0 0;padding:0;overflow:clip;border:0;
+  clip:auto;clip-path:none;color:transparent;forced-color-adjust:none;white-space:nowrap;vertical-align:top;
+}
+/* Every row shows on every card, hovered or not. All seven need about 200 px
+   of card height (Explore cards are 169 x 226), so shorter cards fold the
+   upload age and keep the upload time, which carries the date. The folded row
+   keeps its text in the accessibility tree: zero height, clipped, and a
+   negative margin that cancels the list's row gap. */
+@container (max-height:211px) {
+  .tpt-card-stats .tpt-card-stat[data-stat="date"] { height:0;min-height:0;margin-top:-3px;padding-block:0;border-width:0;overflow:clip; }
+}
+@container (max-width:149px) {
+  .tpt-card-stat-rate { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tpt-card-stats,.tpt-card-stats * { transition:none;animation:none; }
+}
+@media (forced-colors:active) {
+  .tpt-card-stat,.tpt-card-stats-duration,.tpt-card-stat-rate { border:1px solid CanvasText; }
+}
+/* Card signals and highlight frames, inside the same overlay: badges in the
+   top band left of the download buttons, the average views per hour or day on
+   the views row, a one-line note while the card is hovered or focused, and the
+   frame (.tpt-ui-frame, first child). None of it takes pointer input or adds
+   height; colour is never the only signal. The overlay follows the thumbnail's
+   rounded corners so the frame does too. */
+.tpt-card-stats { border-radius:inherit; }
+/* Two badges show, one under 220 px (below). tpt-card-stats.js gives the
+   badges past the second the kit's .tpt-ui-sr, so every badge stays readable
+   by screen readers. */
+.tpt-card-signals {
+  position:absolute;top:6px;right:6px;left:6px;display:flex;align-items:center;gap:4px;min-width:0;pointer-events:none;
+}
+/* The download buttons (.tpt-card-actions) show only while the card is
+   hovered or focused, or always on touch screens; only then do the badges
+   leave room for them. */
+:hover > .tpt-card-stats .tpt-card-signals,:focus-within > .tpt-card-stats .tpt-card-signals { right:104px; }
+@media (hover:none) {
+  .tpt-card-signals { right:104px; }
+}
+.tpt-card-signals > .tpt-ui-badge { flex:0 1 auto; }
+.tpt-card-signals .tpt-ui-badge,.tpt-card-signals .tpt-ui-badge * { pointer-events:none; }
+/* The views count keeps its width; the velocity chip beside it gives way. */
+.tpt-card-stat[data-stat="play"] .tpt-card-stat-value { flex:none; }
+.tpt-card-stat-velocity {
+  flex:0 1 auto;min-width:0;overflow:hidden;padding:0 4px;border:1px solid rgba(255,255,255,.6);border-radius:999px;
+  font-size:10px;line-height:13px;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;
+}
+.tpt-card-signal-note {
+  position:absolute;right:64px;bottom:6px;left:6px;display:none;padding:2px 6px;border-radius:6px;
+  background:rgba(0,0,0,.82);overflow:hidden;font-size:10px;line-height:14px;white-space:nowrap;
+  text-overflow:ellipsis;pointer-events:none;
+}
+@container (min-width:180px) {
+  :hover > .tpt-card-stats .tpt-card-signal-note:not(:empty),
+  :focus-within > .tpt-card-stats .tpt-card-signal-note:not(:empty) { display:block; }
+}
+@container (max-width:219px) {
+  .tpt-card-signals > .tpt-ui-badge:nth-child(2) {
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;border:0;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
+}
+@container (max-width:149px) {
+  .tpt-card-signals .tpt-ui-badge-text { display:none; }
+  .tpt-card-signals .tpt-ui-badge-short { display:inline; }
+  .tpt-card-stat-velocity { display:none; }
+}
+@media (forced-colors:active) {
+  .tpt-card-stat-velocity,.tpt-card-signal-note { border:1px solid CanvasText; }
+}
+/* The legend dialog's body (a .tpt-ui-dialog): sample marks with their rules. */
+.tpt-card-legend {
+  display:flex;flex:1 1 auto;flex-direction:column;gap:10px;min-height:0;overflow:auto;overscroll-behavior:contain;
+  font-size:12px;line-height:1.45;
+}
+.tpt-card-legend-list { display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 12px;margin:0; }
+.tpt-card-legend-list dt { display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:132px;margin:0; }
+.tpt-card-legend-list dd { margin:0;overflow-wrap:anywhere; }
+.tpt-card-legend-swatch { position:relative;display:inline-block;flex:none;width:28px;height:20px;border-radius:4px;background:#3f3f46; }
+.tpt-card-legend-chip {
+  display:inline-block;padding:0 6px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(0,0,0,.74);
+  color:#fff;font-size:10px;font-weight:600;line-height:15px;white-space:nowrap;
+}
+.tpt-card-legend p { margin:0; }
+.tpt-card-legend-state { font-weight:700; }
+.tpt-card-legend-warning { padding:8px 10px;border:1px dashed var(--tpt-accent);border-radius:8px; }
+/* "Unlock Pro" under a locked Pro state, in the legend, the analytics line and the insight tabs. */
+.tpt-pro-unlock {
+  align-self:flex-start;min-height:30px;padding:5px 12px;border:1px solid var(--tpt-cta);border-radius:8px;
+  background:var(--tpt-cta);color:#fff;font:inherit;font-weight:700;cursor:pointer;
+}
+.tpt-pro-unlock:hover { border-color:var(--tpt-cta-hover);background:var(--tpt-cta-hover); }
+.tpt-pro-unlock:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-pro-unlock[hidden] { display:none !important; }
+.tpt-card-legend-source { color:var(--tpt-ink-muted); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-card-legend-source { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-card-legend-warning { border-color:#dc2626; }
+@media (max-width:420px) {
+  .tpt-card-legend-list { grid-template-columns:minmax(0,1fr); }
+  .tpt-card-legend-list dt { max-width:none; }
+}
+@media (forced-colors:active) {
+  .tpt-card-legend-chip,.tpt-card-legend-swatch { border:1px solid CanvasText; }
+  .tpt-card-legend-warning { border-color:CanvasText; }
+}
+/* Quick download buttons on TikTok grid cards. Hidden until the card is
+   hovered or holds keyboard focus, kept visible while a job for the card is
+   pending, and always shown where there is no hover (touch screens). They
+   appear at once, without a fade: a click is accepted only while they are
+   fully drawn. */
+.tpt-card-actions {
+  position:absolute;top:6px;right:6px;z-index:4;display:flex;gap:4px;
+  opacity:0;pointer-events:none;
+}
+:hover > .tpt-card-actions,:focus-within > .tpt-card-actions,.tpt-card-actions[data-busy="1"] { opacity:1;pointer-events:auto; }
+@media (hover:none) {
+  .tpt-card-actions { opacity:1;pointer-events:auto; }
+}
+.tpt-card-action {
+  display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0;padding:0;
+  border:1px solid rgba(255,255,255,.24);border-radius:50%;background:rgba(0,0,0,.74);color:#fff;
+  font:inherit;line-height:1;cursor:pointer;
+}
+.tpt-card-action:hover { border-color:var(--tpt-accent);background:rgba(0,0,0,.88); }
+.tpt-card-action:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-card-action[aria-disabled="true"] { cursor:progress;opacity:.6; }
+/* Icons as on the stats rows: a button adds no icon node and no paint
+   layer; drawn in the button's white. */
+.tpt-card-action::before {
+  content:"";width:15px;height:15px;background:center/contain no-repeat;pointer-events:none;
+}
+.tpt-card-action[data-kind="sound"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17.5V6.5l10-2v11 M9 17.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0z M19 15.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0z'/%3E%3C/svg%3E"); }
+.tpt-card-action[data-kind="cover"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5.5h15v13h-15z M4.5 15.5l4.5-4.5 4 4 2.5-2.5 4 4 M15.5 8.5h.01'/%3E%3C/svg%3E"); }
+.tpt-card-action[data-kind="photos"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 8.5h11v10h-11z M5 15.5v-10h11.5 M8.5 16l3-3 2.5 2.5 1.5-1.5 4 4'/%3E%3C/svg%3E"); }
+.tpt-card-action[data-kind="video"]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4.5v10 M8 11l4 4 4-4 M5 19.5h14'/%3E%3C/svg%3E"); }
+.tpt-card-actions-status {
+  position:fixed;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;border:0;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+}
+@media (forced-colors:active) {
+  .tpt-card-action { border-color:ButtonText; }
+}
+/* Grid analytics dialog and the UI kit's dialogs (tpt-ui.js, .tpt-ui-dialog*).
+   They follow TikTok's light or dark page theme, like the grid toolbar. The
+   panel is a <dialog> opened with showModal(), so it sits in the top layer
+   above TikTok's popovers, and its ::backdrop dims the page; the owned root
+   draws nothing and only passes on the text colour and font. */
+.tpt-grid-analytics,.tpt-ui-dialog {
+  display:contents;
+  color:var(--tpt-ink-text);font:13px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;
+}
+html[data-tpt-scroll-lock="1"],html[data-tpt-scroll-lock="1"] body { overflow:hidden !important; }
+.tpt-grid-analytics-dialog,.tpt-ui-dialog-dialog {
+  display:flex;flex-direction:column;gap:10px;padding:16px;
+  border:1px solid var(--tpt-ink-line);border-top-color:var(--tpt-ink-edge);border-radius:14px;background:var(--tpt-ink);color:inherit;
+  box-shadow:0 24px 64px rgba(0,0,0,.5);overflow:hidden;
+}
+/* The analytics table scrolls inside its own wrapper; other dialogs scroll whole. */
+.tpt-ui-dialog-dialog { overflow:auto;overscroll-behavior:contain; }
+.tpt-grid-analytics-dialog:not([open]),.tpt-ui-dialog-dialog:not([open]) { display:none; }
+/* Replaces the user-agent dialog box: fixed and centred in the viewport, as tall
+   as its content. */
+.tpt-grid-analytics-dialog:modal,.tpt-ui-dialog-dialog:modal { position:fixed;inset:0;margin:auto;height:fit-content; }
+/* The analytics panel keeps the geometry its earlier full-screen shell had on
+   TikTok, whose global reset makes every box border-box: the border box at most
+   1240 px wide and 24 px from the viewport edges (8 px on narrow screens). */
+.tpt-grid-analytics-dialog:modal {
+  box-sizing:border-box;width:min(1240px,calc(100% - 48px));max-width:none;max-height:calc(100% - 48px);
+}
+/* Kit dialogs fit their content, up to 560 px wide, 24 px from every edge. */
+.tpt-ui-dialog-dialog:modal {
+  box-sizing:border-box;width:fit-content;max-width:min(560px,calc(100% - 48px));max-height:calc(100% - 48px);
+}
+.tpt-grid-analytics-dialog::backdrop,.tpt-ui-dialog-dialog::backdrop { background:rgba(0,0,0,.66); }
+.tpt-grid-analytics-dialog:focus,.tpt-ui-dialog-dialog:focus { outline:none; }
+.tpt-grid-analytics-header,.tpt-ui-dialog-header { display:flex;align-items:center;gap:12px; }
+.tpt-grid-analytics-title,.tpt-ui-dialog-title {
+  flex:1;margin:0;font-size:15px;font-weight:800;line-height:1.35;letter-spacing:.01em;text-transform:uppercase;color:#fff;
+}
+.tpt-grid-analytics-close,.tpt-ui-dialog-close,.tpt-grid-analytics-button,.tpt-grid-analytics-chip,.tpt-grid-analytics-quick,.tpt-grid-analytics-sort {
+  border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(255,255,255,.07);color:inherit;font:inherit;cursor:pointer;
+}
+.tpt-grid-analytics-close,.tpt-ui-dialog-close { flex:none;width:34px;height:34px;font-size:20px;line-height:1; }
+.tpt-grid-analytics-controls { display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px; }
+.tpt-grid-analytics-field { display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--tpt-ink-muted); }
+.tpt-grid-analytics-field input {
+  min-height:32px;padding:5px 8px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:#000;color:var(--tpt-ink-text);font:inherit;
+}
+.tpt-grid-analytics-field.caption input { width:min(260px,70vw); }
+.tpt-grid-analytics-button { min-height:32px;padding:5px 12px; }
+.tpt-grid-analytics-button.primary { border-color:var(--tpt-cta);background:var(--tpt-cta);color:#fff;font-weight:700; }
+.tpt-grid-analytics-button.primary:hover:not(:disabled) { border-color:var(--tpt-cta-hover);background:var(--tpt-cta-hover); }
+.tpt-grid-analytics-button:disabled { cursor:not-allowed;opacity:.5; }
+.tpt-grid-analytics-hashtags { display:flex;align-items:center;gap:8px; }
+.tpt-grid-analytics-hashtags-label { flex:none;font-size:12px;color:var(--tpt-ink-muted); }
+.tpt-grid-analytics-hashtags-label[hidden] { display:none; }
+.tpt-grid-analytics-chips { display:flex;gap:6px;overflow-x:auto;padding-bottom:2px; }
+.tpt-grid-analytics-chip,.tpt-grid-analytics-quick { flex:none;padding:3px 9px;border-radius:999px;white-space:nowrap; }
+.tpt-grid-analytics-chip span { margin-left:5px;opacity:.7;font-variant-numeric:tabular-nums; }
+.tpt-grid-analytics-chip[aria-pressed="true"],.tpt-grid-analytics-quick[aria-pressed="true"] { border-color:var(--tpt-accent);background:rgb(var(--tpt-accent-rgb) / .18); }
+.tpt-grid-analytics-quick { font-variant-numeric:tabular-nums; }
+.tpt-grid-analytics-quick:disabled { cursor:not-allowed;opacity:.45; }
+.tpt-grid-analytics-quick-row .tpt-grid-analytics-chips { flex-wrap:wrap;overflow:visible; }
+.tpt-grid-analytics-summary { display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;color:var(--tpt-ink-muted);font-variant-numeric:tabular-nums; }
+.tpt-grid-analytics-summary .count { color:inherit;font-weight:700; }
+.tpt-grid-analytics-summary span:empty { display:none; }
+.tpt-grid-analytics-summary { align-items:center; }
+.tpt-grid-analytics-summary .average { display:flex;flex-wrap:wrap;gap:8px; }
+.tpt-grid-analytics-summary .tile { display:inline-flex;flex-direction:column;min-width:96px;padding:6px 10px;border:1px solid var(--tpt-ink-line);border-radius:10px;background:rgba(255,255,255,.03);cursor:help; }
+.tpt-grid-analytics-summary .tile .value { color:var(--tpt-ink-text);font-size:16px;font-weight:800;line-height:1.2; }
+.tpt-grid-analytics-summary .tile .label { color:var(--tpt-ink-muted);font-size:11px;white-space:nowrap; }
+.tpt-grid-analytics-summary .tile[data-stat="median"] { border-color:rgb(var(--tpt-accent-rgb) / .5); }
+.tpt-grid-analytics-summary .basis { flex:1 1 100%;font-size:12px; }
+/* The batch bar: selection count, select and clear, each action with its
+   control, a live status line and Cancel while a run is going. */
+.tpt-grid-analytics-batch { display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px; }
+.tpt-grid-analytics-selected,.tpt-grid-analytics-progress { font-variant-numeric:tabular-nums; }
+.tpt-grid-analytics-selected { font-weight:700; }
+.tpt-grid-analytics-progress { color:var(--tpt-ink-muted); }
+.tpt-grid-analytics-progress:empty { display:none; }
+.tpt-grid-analytics-batch [hidden] { display:none; }
+.tpt-grid-analytics-collection { display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--tpt-ink-muted); }
+.tpt-grid-analytics-collection select {
+  min-height:32px;max-width:180px;padding:4px 8px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:#000;color:var(--tpt-ink-text);font:inherit;
+}
+.tpt-grid-analytics-collection select:disabled { opacity:.5; }
+.tpt-grid-analytics-table { flex:1;min-height:120px;overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:10px; }
+/* Rows are grid rows rather than table layout: appending a batch then lays
+   out only new rows, and rows off screen skip rendering. */
+.tpt-grid-analytics-table table,.tpt-grid-analytics-table thead,.tpt-grid-analytics-table tbody { display:block; }
+.tpt-grid-analytics-table table { min-width:var(--tpt-grid-min,1740px);font-variant-numeric:tabular-nums; }
+.tpt-grid-analytics-table.selectable table { min-width:var(--tpt-grid-min,1780px); }
+.tpt-grid-analytics-table thead { position:sticky;top:0;z-index:1; }
+/* Pro: #, video, caption, upload date, duration, views, views/h, standout,
+   likes, comments, shares, saves, Shop, ad, rising, unusual, products, sold,
+   creators, sound;
+   tables with batch actions start with the select column. Free: #, video,
+   caption, upload date, duration, views, likes, comments, shares, saves. */
+.tpt-grid-analytics-table tr {
+  display:grid;grid-template-columns:var(--tpt-grid-cols,48px 136px minmax(180px,2fr) 168px 76px repeat(8,minmax(88px,1fr)) 64px 72px 88px 88px minmax(140px,1fr) minmax(88px,1fr) minmax(124px,1fr) minmax(120px,1fr));
+}
+.tpt-grid-analytics-table.selectable tr {
+  grid-template-columns:var(--tpt-grid-cols,40px 48px 136px minmax(180px,2fr) 168px 76px repeat(8,minmax(88px,1fr)) 64px 72px 88px 88px minmax(140px,1fr) minmax(88px,1fr) minmax(124px,1fr) minmax(120px,1fr));
+}
+.tpt-grid-analytics-table.free table { min-width:var(--tpt-grid-min,1000px); }
+.tpt-grid-analytics-table.free tr { grid-template-columns:var(--tpt-grid-cols,48px 136px minmax(180px,2fr) 168px 76px repeat(6,minmax(88px,1fr))); }
+/* Every row stays rendered, so every cell stays in the accessibility tree
+   (content-visibility would drop off-screen rows from it). Containment keeps
+   a change inside one row from laying out the others. */
+.tpt-grid-analytics-table tbody tr { contain:layout style paint; }
+.tpt-grid-analytics-table th,.tpt-grid-analytics-table td { min-width:0;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left; }
+.tpt-grid-analytics-table th { background:var(--tpt-ink-2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.tpt-grid-analytics-table .num { text-align:right;white-space:nowrap; }
+.tpt-grid-analytics-table .when { white-space:nowrap; }
+.tpt-grid-analytics-table .select { display:flex;align-items:center;justify-content:center; }
+.tpt-grid-analytics-table .select input { width:16px;height:16px;margin:0;accent-color:var(--tpt-accent);cursor:pointer; }
+.tpt-grid-analytics-table .flag { white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.tpt-grid-analytics-clamp {
+  display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;
+}
+.tpt-grid-analytics-table .rate { display:block;font-size:11px;color:#4ade80; }
+/* The creators cell: the range or what is happening, and the quick count on TikTok under it. */
+.tpt-grid-analytics-table .market { white-space:nowrap; }
+.tpt-grid-analytics-count { display:block;margin-top:4px;padding:1px 8px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:transparent;color:var(--tpt-ink-text);font:inherit;font-size:11px;cursor:pointer; }
+.tpt-grid-analytics-count:hover { border-color:var(--tpt-accent); }
+.tpt-grid-analytics-count:first-child { margin-top:0; }
+.tpt-grid-analytics-check { border-color:var(--tpt-accent);font-weight:650; }
+/* Other plans: a blurred made-up sample under the lock; the header says Super VIP adds it. */
+.tpt-grid-analytics-table td.locked { filter:blur(4px);opacity:.7;user-select:none;pointer-events:none; }
+.tpt-grid-analytics-table th.locked::after { content:' 🔒'; }
+.tpt-grid-analytics-table a { color:#ff6b6b;text-decoration:none; }
+.tpt-grid-analytics-table a:hover { text-decoration:underline; }
+.tpt-grid-analytics-table a:not([href]) { color:var(--tpt-ink-muted);text-decoration:none; }
+.tpt-grid-analytics-sounduses { display:block;color:var(--tpt-ink-muted);font-size:11px;font-variant-numeric:tabular-nums; }
+.tpt-grid-analytics-sounduses:empty { display:none; }
+.tpt-grid-analytics-soundnote { flex-basis:100%;color:var(--tpt-ink-muted);font-size:12px; }
+.tpt-grid-analytics-soundnote:empty { display:none; }
+.tpt-grid-analytics-caption {
+  display:-webkit-box;max-width:360px;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;
+}
+.tpt-grid-analytics-sort { max-width:100%;padding:2px 6px;overflow:hidden;border-color:transparent;background:transparent;font-weight:700;text-overflow:ellipsis;white-space:nowrap; }
+th[aria-sort="ascending"] .tpt-grid-analytics-sort::after { content:" \2191"; }
+th[aria-sort="descending"] .tpt-grid-analytics-sort::after { content:" \2193"; }
+.tpt-grid-analytics-empty { margin:0;padding:18px;color:var(--tpt-ink-muted); }
+/* The Products tab: the products of the shown videos, Super VIP numbers or their blurred sample. */
+.tpt-grid-products { display:flex;flex-direction:column;gap:10px; }
+.tpt-grid-products-lead,.tpt-grid-products-empty { margin:0;color:var(--tpt-ink-muted); }
+.tpt-grid-products-gate { display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1px dashed rgba(245,179,1,.6);border-radius:10px;background:rgba(245,179,1,.07); }
+.tpt-grid-products-gate p { flex:1 1 280px;margin:0; }
+.tpt-grid-products-table { overflow:auto;max-height:52vh;border:1px solid rgba(255,255,255,.1);border-radius:10px; }
+.tpt-grid-products-table table { width:100%;min-width:860px;border-collapse:collapse;font-variant-numeric:tabular-nums; }
+.tpt-grid-products-table th,.tpt-grid-products-table td { padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top; }
+.tpt-grid-products-table thead th { position:sticky;top:0;z-index:1;background:var(--tpt-ink-2);font-weight:700;white-space:nowrap; }
+.tpt-grid-products-table .num { text-align:right;white-space:nowrap; }
+.tpt-grid-products-table .name { max-width:340px; }
+.tpt-grid-products-table .name a { color:#ff6b6b;text-decoration:none;display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical; }
+.tpt-grid-products-table th.vip { color:#f5b301; }
+.tpt-grid-products-badge { margin-left:4px;padding:0 4px;border-radius:4px;background:#f5b301;color:#18181b;font-size:9px;font-weight:800;vertical-align:middle; }
+.tpt-grid-products-table td.sample { filter:blur(4px);user-select:none; }
+.tpt-grid-products-check td { background:rgba(245,179,1,.05); }
+/* Columns the user hid in the column chooser leave the grid. */
+.tpt-grid-analytics-table[data-hide~="index"] [data-col="index"],
+.tpt-grid-analytics-table[data-hide~="caption"] [data-col="caption"],
+.tpt-grid-analytics-table[data-hide~="createTime"] [data-col="createTime"],
+.tpt-grid-analytics-table[data-hide~="duration"] [data-col="duration"],
+.tpt-grid-analytics-table[data-hide~="play"] [data-col="play"],
+.tpt-grid-analytics-table[data-hide~="er"] [data-col="er"],
+.tpt-grid-analytics-table[data-hide~="velocity"] [data-col="velocity"],
+.tpt-grid-analytics-table[data-hide~="standout"] [data-col="standout"],
+.tpt-grid-analytics-table[data-hide~="digg"] [data-col="digg"],
+.tpt-grid-analytics-table[data-hide~="comment"] [data-col="comment"],
+.tpt-grid-analytics-table[data-hide~="share"] [data-col="share"],
+.tpt-grid-analytics-table[data-hide~="collect"] [data-col="collect"],
+.tpt-grid-analytics-table[data-hide~="shop"] [data-col="shop"],
+.tpt-grid-analytics-table[data-hide~="ad"] [data-col="ad"],
+.tpt-grid-analytics-table[data-hide~="rising"] [data-col="rising"],
+.tpt-grid-analytics-table[data-hide~="unusual"] [data-col="unusual"],
+.tpt-grid-analytics-table[data-hide~="products"] [data-col="products"],
+.tpt-grid-analytics-table[data-hide~="sold"] [data-col="sold"],
+.tpt-grid-analytics-table[data-hide~="creators"] [data-col="creators"],
+.tpt-grid-analytics-table[data-hide~="soundLink"] [data-col="soundLink"] { display:none; }
+.tpt-grid-analytics-colwrap { position:relative; }
+.tpt-grid-analytics-colmenu { position:absolute;top:calc(100% + 6px);right:0;z-index:5;display:flex;flex-direction:column;gap:8px;width:240px;max-height:360px;overflow:auto;padding:10px;
+  border:1px solid var(--tpt-ink-line);border-radius:10px;background:var(--tpt-ink-2);box-shadow:0 12px 30px rgba(0,0,0,.45); }
+.tpt-grid-analytics-collist { display:flex;flex-direction:column;gap:4px; }
+.tpt-grid-analytics-colitem { display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer; }
+.tpt-grid-analytics-colitem input { accent-color:var(--tpt-accent); }
+.tpt-grid-analytics-colitem input:disabled + * , .tpt-grid-analytics-colitem:has(input:disabled) { opacity:.55;cursor:default; }
+/* Parts that only Pro shows are hidden with the hidden attribute. */
+.tpt-grid-analytics [hidden] { display:none !important; }
+.tpt-grid-analytics-pro { display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;padding:8px 10px;
+  border:1px dashed rgba(255,255,255,.22);border-radius:10px;color:var(--tpt-ink-muted); }
+.tpt-grid-analytics-pro > span { flex:1 1 260px;min-width:0;overflow-wrap:anywhere; }
+.tpt-grid-analytics-empty[hidden] { display:none; }
+.tpt-grid-analytics :focus-visible,.tpt-ui-dialog :focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-dialog { color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-title,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-dialog-title { color:#09090b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-dialog,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-dialog-dialog {
+  border-color:rgba(9,9,11,.12);background:#fff;box-shadow:0 24px 64px rgba(9,9,11,.2);
+}
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-dialog-close,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-close,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-button,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-chip,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-quick { border-color:rgba(9,9,11,.16);background:rgba(9,9,11,.04); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-button.primary { border-color:#dc2626;background:#dc2626;color:#fff; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-chip[aria-pressed="true"],
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-quick[aria-pressed="true"] { border-color:#dc2626;background:rgba(220,38,38,.1); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-field,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-hashtags-label,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-summary,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-progress,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-collection,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-empty { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-field input,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-collection select { border-color:rgba(9,9,11,.2);background:#fff;color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-table .select input { accent-color:#dc2626; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-table { border-color:rgba(9,9,11,.12); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-table th,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-table td { border-bottom-color:rgba(9,9,11,.08); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-table th { background:#f4f4f5; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-table a { color:#b91c1c; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-table .rate { color:#15803d; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics :focus-visible,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-dialog :focus-visible { outline-color:#dc2626; }
+@media (max-width:640px) {
+  .tpt-grid-analytics-dialog,.tpt-ui-dialog-dialog { padding:12px; }
+  .tpt-grid-analytics-dialog:modal { width:calc(100% - 16px);max-height:calc(100% - 16px); }
+  .tpt-ui-dialog-dialog:modal { max-width:calc(100% - 16px);max-height:calc(100% - 16px); }
+}
+@media (forced-colors:active) {
+  .tpt-grid-analytics-dialog,.tpt-ui-dialog-dialog { border:1px solid CanvasText; }
+}
+/* Analytics tabs (tpt-grid-insights.js). The tab list sits under the filters;
+   the Videos panel keeps the table scrolling inside the dialog, and each
+   insight panel scrolls on its own. Toggles say their state with a check mark
+   as well as colour, and a row shown from the upload-date chart gets an edge. */
+.tpt-grid-analytics .tpt-ui-tabs { display:flex;flex:1;flex-direction:column;gap:10px;min-height:0; }
+.tpt-grid-analytics .tpt-ui-tablist { flex:none; }
+.tpt-grid-analytics .tpt-ui-tabpanel:not([hidden]) { display:flex;flex:1;flex-direction:column;gap:10px;min-height:0; }
+.tpt-grid-insights { display:flex;flex:1;flex-direction:column;gap:10px;min-height:0;overflow:auto;overscroll-behavior:contain; }
+.tpt-grid-insights-head { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px; }
+.tpt-grid-insights-title { margin:0;font-size:13px;font-weight:700;line-height:1.35; }
+.tpt-grid-insights-body,.tpt-grid-insights-column { display:flex;flex-direction:column;gap:8px;min-width:0; }
+.tpt-grid-insights-toggle {
+  min-height:30px;padding:4px 10px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.07);
+  color:inherit;font:inherit;font-size:12px;text-align:left;cursor:pointer;
+}
+.tpt-grid-insights-toggle[aria-pressed="true"] { border-color:var(--tpt-accent);background:rgb(var(--tpt-accent-rgb) / .18); }
+.tpt-grid-insights-toggle[aria-pressed="true"]::before { content:"\2713\00a0"; }
+.tpt-grid-insights-top,.tpt-grid-insights-note { margin:0;overflow-wrap:anywhere; }
+/* Golden hours: cards above the heatmap; their cells get a gold frame. */
+.tpt-golden { display:grid;gap:8px;padding:12px;border:1px solid rgba(245,179,1,.45);border-radius:12px;background:rgba(245,179,1,.06); }
+.tpt-golden-title { margin:0;font-size:13px;font-weight:800;color:#f5b301; }
+.tpt-golden-none,.tpt-golden-note { margin:0;color:var(--tpt-ink-muted);overflow-wrap:anywhere; }
+.tpt-golden-cards { display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px; }
+.tpt-golden-card { display:grid;gap:2px;padding:10px 12px;border:1px solid rgba(245,179,1,.35);border-radius:10px;background:rgba(0,0,0,.18); }
+.tpt-golden-card[data-rank="1"] { border-color:#f5b301; }
+.tpt-golden-day { font-weight:700;text-transform:capitalize; }
+.tpt-golden-hours { font-size:18px;font-weight:800;color:var(--tpt-ink-text);font-variant-numeric:tabular-nums; }
+.tpt-golden-chip { justify-self:start;margin-top:2px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800; }
+.tpt-golden-strong .tpt-golden-chip { background:#f5b301;color:#18181b; }
+.tpt-golden-good .tpt-golden-chip { border:1px solid #f5b301;color:#f5b301; }
+.tpt-golden-locked { display:grid;gap:10px; }
+.tpt-golden-sample { filter:blur(4px);opacity:.85;pointer-events:none;user-select:none; }
+.tpt-ui-heat-cell[data-golden] { outline:2px solid #f5b301;outline-offset:-2px; }
+.tpt-ui-heat-cell[data-golden="strong"] { outline-width:3px; }
+.tpt-cs-golden { font-weight:700;color:#f5b301; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-golden-title,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-cs-golden { color:#a16207; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-golden-card { background:#fff; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-golden-hours { color:#18181b; }
+.tpt-grid-insights-top { font-variant-numeric:tabular-nums; }
+.tpt-grid-insights-note { color:var(--tpt-ink-muted);font-size:12px; }
+.tpt-grid-insights-legend { margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--tpt-accent);border-radius:6px;background:rgba(255,255,255,.03);color:var(--tpt-ink-text);font-size:12px;line-height:1.5; }
+.tpt-grid-insights-note[hidden] { display:none; }
+.tpt-grid-insights-gate { display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 0; }
+.tpt-grid-insights-gate p { margin:0;overflow-wrap:anywhere; }
+.tpt-grid-insights-columns { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 20px; }
+.tpt-grid-insights-rows { margin:0;padding:0;list-style:none;font-variant-numeric:tabular-nums; }
+.tpt-grid-insights-rows li { padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);overflow-wrap:anywhere; }
+.tpt-grid-insights-uploads .tpt-ui-bars { overflow-x:auto;padding-bottom:2px; }
+.tpt-grid-insights-uploads .tpt-ui-bars-plot { min-width:max-content; }
+.tpt-grid-analytics-table tbody tr[data-highlight] { box-shadow:inset 4px 0 0 var(--tpt-accent);background:rgb(var(--tpt-accent-rgb) / .14); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-insights-toggle { border-color:rgba(9,9,11,.16);background:rgba(9,9,11,.04); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-insights-toggle[aria-pressed="true"] { border-color:#dc2626;background:rgba(220,38,38,.1); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-insights-note { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-summary .tile { border-color:rgba(9,9,11,.14);background:rgba(9,9,11,.03); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-summary .tile .value,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-insights-legend { color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-summary .tile .label { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-insights-legend { background:rgba(9,9,11,.04); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-products-table thead th { background:#f4f4f5;color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-products-table thead th.vip { color:#a16207; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-products-table,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-products-table th,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-products-table td { border-color:rgba(9,9,11,.1); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-colmenu { background:#fff;border-color:rgba(9,9,11,.14);box-shadow:0 12px 30px rgba(9,9,11,.14); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-insights-rows li { border-bottom-color:rgba(9,9,11,.08); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-grid-analytics-table tbody tr[data-highlight] {
+  box-shadow:inset 4px 0 0 #dc2626;background:rgba(220,38,38,.08);
+}
+@media (forced-colors:active) {
+  .tpt-grid-insights-toggle { border-color:CanvasText; }
+  .tpt-grid-insights-toggle[aria-pressed="true"] { border-color:Highlight; }
+  .tpt-grid-analytics-table tbody tr[data-highlight] { outline:2px solid Highlight;outline-offset:-2px; }
+}
+/* Shared in-page components of the UI kit (tpt-ui.js): badges, highlight
+   frames, tabs, bar and line charts, heat grids and empty states. Brand tokens
+   only, and colour is never the only signal: badges carry text, frames differ
+   in line style and width, heat cells and bars carry their numbers. */
+:root {
+  --tpt-frame-rising:3px solid var(--tpt-accent);
+  --tpt-frame-ad:3px dashed var(--tpt-ad);
+  --tpt-frame-both:4px solid var(--tpt-accent);
+  /* Ads get their own amber so "QC" never reads as the red of a rising video. */
+  --tpt-ad:#facc15;
+  --tpt-ad-ink:#111;
+  --tpt-shop:#4ade80;
+  --tpt-unusual:#fb923c;
+}
+.tpt-ui-sr {
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;border:0;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+}
+.tpt-ui-badge {
+  display:inline-flex;align-items:center;gap:3px;min-width:0;max-width:100%;padding:1px 7px;
+  border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(0,0,0,.84);color:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.6);
+  font:700 11px/16px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;white-space:nowrap;
+}
+.tpt-ui-badge-text { overflow:hidden;text-overflow:ellipsis; }
+.tpt-ui-badge-short { display:none; }
+.tpt-ui-badge[data-tone="rising"],.tpt-ui-badge[data-tone="outlier"][data-tier="10"] { border-color:var(--tpt-cta);background:var(--tpt-cta); }
+.tpt-ui-badge[data-tone="outlier"] { border-width:2px;border-color:var(--tpt-accent); }
+.tpt-ui-badge[data-tone="outlier"][data-tier="5"] { border-width:3px; }
+.tpt-ui-badge[data-tone="ad"] { border:1px solid #a16207;background:var(--tpt-ad);color:var(--tpt-ad-ink);font-weight:800;letter-spacing:.04em; }
+.tpt-ui-badge[data-tone="unusual"] { border-width:2px;border-color:var(--tpt-unusual); }
+.tpt-ui-badge[data-tone="shop"] { border-color:var(--tpt-shop);color:var(--tpt-shop); }
+.tpt-ui-icon {
+  flex:none;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+/* Highlight frame drawn over a card: solid red (rising), dashed (ad), thick red
+   (both). The 1 px dark inner line keeps it readable on light and dark thumbnails. */
+.tpt-ui-frame { position:absolute;inset:0;z-index:1;box-sizing:border-box;border-radius:inherit;pointer-events:none; }
+.tpt-ui-frame:not([data-frame="rising"]):not([data-frame="ad"]):not([data-frame="both"]) { display:none; }
+.tpt-ui-frame[data-frame="rising"] { border:var(--tpt-frame-rising);box-shadow:inset 0 0 0 1px rgba(0,0,0,.72); }
+.tpt-ui-frame[data-frame="ad"] { border:var(--tpt-frame-ad);box-shadow:inset 0 0 0 1px rgba(0,0,0,.72); }
+.tpt-ui-frame[data-frame="both"] { border:var(--tpt-frame-both);box-shadow:inset 0 0 0 2px var(--tpt-ad),inset 0 0 0 3px rgba(0,0,0,.72); }
+.tpt-ui-tablist { display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--tpt-ink-line);scrollbar-width:thin; }
+.tpt-ui-tab {
+  flex:none;margin:0;padding:8px 12px;border:0;border-bottom:2px solid transparent;background:transparent;
+  color:var(--tpt-ink-muted);font:inherit;font-weight:700;white-space:nowrap;cursor:pointer;
+}
+.tpt-ui-tab[aria-selected="true"] { border-bottom-color:var(--tpt-accent);color:inherit; }
+.tpt-ui-tab:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:-2px; }
+.tpt-ui-tabpanel[hidden] { display:none; }
+.tpt-ui-bars { min-width:0; }
+.tpt-ui-bars-plot {
+  position:relative;display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--tpt-ink-line);
+}
+.tpt-ui-bar {
+  flex:1 1 0;min-width:2px;max-width:24px;margin:0;padding:0;border:0;border-radius:2px 2px 0 0;
+  background:rgb(var(--tpt-accent-rgb) / .66);
+}
+button.tpt-ui-bar { cursor:pointer; }
+button.tpt-ui-bar:hover,button.tpt-ui-bar:focus-visible { background:var(--tpt-accent); }
+button.tpt-ui-bar:focus-visible { outline:2px solid var(--tpt-ink-text);outline-offset:1px; }
+.tpt-ui-bars-median { position:absolute;right:0;left:0;border-top:1px dashed var(--tpt-ink-text);pointer-events:none; }
+.tpt-ui-bars-median-label {
+  position:absolute;right:0;bottom:1px;padding:0 4px;border-radius:3px;background:var(--tpt-ink);color:var(--tpt-ink-text);
+  font-size:10px;line-height:14px;font-variant-numeric:tabular-nums;
+}
+.tpt-ui-bars-axis .tpt-ui-bars-plot { height:180px;margin:14px 0 22px 44px; }
+.tpt-ui-bars-axis .tpt-ui-bar { position:relative;overflow:visible; }
+.tpt-ui-bars-grid { position:absolute;right:0;left:0;border-top:1px solid var(--tpt-ink-line);pointer-events:none; }
+.tpt-ui-bars-grid-label { position:absolute;left:-44px;width:40px;transform:translateY(-50%);color:var(--tpt-ink-muted);font-size:10px;text-align:right;font-variant-numeric:tabular-nums; }
+.tpt-ui-bars-tick { position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);color:var(--tpt-ink-muted);font-size:10px;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none; }
+.tpt-ui-bars-titles { display:flex;justify-content:space-between;margin:2px 0 0;color:var(--tpt-ink-muted);font-size:11px;font-weight:700; }
+.tpt-ui-sparkline,.tpt-ui-linechart { display:block;max-width:100%;height:auto;overflow:visible; }
+.tpt-ui-sparkline polyline,.tpt-ui-linechart polyline {
+  fill:none;stroke:var(--tpt-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+}
+.tpt-ui-sparkline circle,.tpt-ui-linechart circle { fill:var(--tpt-accent); }
+.tpt-ui-linechart .tpt-ui-chart-axis { stroke:var(--tpt-ink-line);stroke-width:1; }
+.tpt-ui-linechart text { fill:var(--tpt-ink-muted);font:10px ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums; }
+.tpt-ui-heat { display:flex;flex-direction:column;gap:6px;min-width:0; }
+.tpt-ui-heat-scroll { overflow-x:auto; }
+.tpt-ui-heat-table { border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums; }
+.tpt-ui-heat-table th { padding:2px 6px;color:var(--tpt-ink-muted);font-size:11px;font-weight:700;white-space:nowrap; }
+.tpt-ui-heat-table th[scope="row"] { position:sticky;left:0;z-index:1;background:var(--tpt-ink);text-align:left; }
+.tpt-ui-heat-cell {
+  min-width:44px;padding:5px 4px;border:1px solid transparent;border-radius:4px;background:rgba(255,255,255,.04);
+  font-size:11px;text-align:center;white-space:nowrap;
+}
+.tpt-ui-heat-cell[data-level="0"] { background:rgb(var(--tpt-accent-rgb) / .14); }
+.tpt-ui-heat-cell[data-level="1"] { background:rgb(var(--tpt-accent-rgb) / .3); }
+.tpt-ui-heat-cell[data-level="2"] { background:rgb(var(--tpt-accent-rgb) / .48); }
+.tpt-ui-heat-cell[data-level="3"] { background:rgb(var(--tpt-accent-rgb) / .66);color:#fff; }
+.tpt-ui-heat-cell[data-level="4"] { background:rgb(var(--tpt-accent-rgb) / .86);color:#fff; }
+.tpt-ui-heat-cell[data-sparse] { border:1px dashed currentColor;background:transparent;color:var(--tpt-ink-muted); }
+.tpt-ui-heat-cell:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:1px; }
+.tpt-ui-heat-caption { min-height:1.4em;margin:0;color:var(--tpt-ink-muted);font-size:12px; }
+.tpt-ui-empty {
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;
+  border:1px dashed var(--tpt-ink-line);border-radius:10px;color:var(--tpt-ink-muted);overflow-wrap:anywhere;
+}
+.tpt-ui-empty-title { margin:0;color:var(--tpt-ink-text);font-weight:700; }
+.tpt-ui-empty-body { margin:0;font-size:12px; }
+.tpt-ui-button {
+  min-height:32px;padding:5px 12px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(255,255,255,.07);
+  color:inherit;font:inherit;cursor:pointer;
+}
+.tpt-ui-button:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+/* The tracking gateway's untrack confirmation (tpt-tracking.js). */
+.tpt-ui-dialog-actions { display:flex;flex-wrap:wrap;gap:8px;margin-top:14px; }
+.tpt-ui-button-danger { border-color:var(--tpt-cta);background:var(--tpt-cta);color:#fff; }
+/* The channel list picker of "Soi kênh đối thủ" (tpt-tracking.js addToWatchList). */
+.tpt-watch-list-lists { display:grid;gap:6px;margin:12px 0;padding:0;list-style:none; }
+.tpt-watch-list-pick { width:100%;text-align:left; }
+.tpt-watch-list-new { display:flex;flex-wrap:wrap;gap:8px; }
+.tpt-watch-list-name { flex:1 1 180px;min-height:32px;padding:5px 10px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(0,0,0,.2);color:inherit;font:inherit; }
+.tpt-watch-list-status { min-height:1.4em;margin:8px 0 0;color:var(--tpt-ink-muted); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-tablist,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-bars-plot { border-color:rgba(9,9,11,.14); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-tab,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-heat-table th,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-heat-caption,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-empty { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-tab[aria-selected="true"] { border-bottom-color:#dc2626;color:#09090b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-heat-table th[scope="row"] { background:#fff; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-heat-cell:not([data-level]):not([data-sparse]) { background:rgba(9,9,11,.04); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-heat-cell[data-sparse] { color:#71717a; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-bars-median { border-top-color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-bars-median-label { background:#fff;color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-linechart .tpt-ui-chart-axis { stroke:rgba(9,9,11,.16); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-linechart text { fill:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-empty { border-color:rgba(9,9,11,.16); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-empty-title { color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-button { border-color:rgba(9,9,11,.16);background:rgba(9,9,11,.04); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-tab:focus-visible,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-heat-cell:focus-visible,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-ui-button:focus-visible { outline-color:#dc2626; }
+@media (forced-colors:active) {
+  .tpt-ui-badge,.tpt-ui-heat-cell,.tpt-ui-empty,.tpt-ui-button { border:1px solid CanvasText; }
+  .tpt-ui-badge[data-tone="ad"],.tpt-ui-heat-cell[data-sparse] { border-style:dashed; }
+  .tpt-ui-frame[data-frame="rising"],.tpt-ui-frame[data-frame="ad"],.tpt-ui-frame[data-frame="both"] { border-color:Highlight; }
+  .tpt-ui-tab[aria-selected="true"] { border-bottom-color:Highlight; }
+  .tpt-ui-bar { forced-color-adjust:none;background:CanvasText; }
+  .tpt-ui-bars-median { border-top-color:CanvasText; }
+  .tpt-ui-sparkline polyline,.tpt-ui-linechart polyline { stroke:CanvasText; }
+  .tpt-ui-sparkline circle,.tpt-ui-linechart circle { fill:CanvasText; }
+}
+/* Affiliate tools inside the product panel (tpt-product-tools.js). The panel is
+   a dark surface in every theme; the calculator's own rules live in its closed
+   shadow root, which page CSS cannot reach. */
+.tpt-product-tools { margin-top:14px;padding-top:12px;border-top:1px solid var(--tpt-ink-line);color:var(--tpt-ink-text);font-size:12.5px;line-height:1.45; }
+.tpt-product-tools-title { margin:0 0 8px;color:var(--tpt-ink-muted);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase; }
+.tpt-product-tools-body,.tpt-product-tools-locked { display:grid;gap:8px; }
+.tpt-product-tools-locked { color:var(--tpt-ink-muted); }
+/* The locked preview: a blurred fixed sample under the offer card. */
+.tpt-product-tools-teaser { display:grid;gap:8px; }
+.tpt-product-tools-teaser-on { grid-template-columns:minmax(0,1fr); }
+.tpt-product-tools-teaser-on > * { grid-area:1 / 1;min-width:0; }
+.tpt-product-tools-sample { padding:4px 2px;filter:blur(4px);opacity:.85;pointer-events:none;user-select:none; }
+.tpt-product-tools-sample-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0; }
+.tpt-product-tools-sample-list dt { margin:0;color:var(--tpt-ink-muted); }
+.tpt-product-tools-sample-list dd { margin:0;font-size:14px;font-weight:800;color:var(--tpt-ink-text); }
+.tpt-product-tools-offer { display:grid;gap:6px;align-self:center;justify-self:center;max-width:340px;padding:12px 14px;border-radius:12px;
+  border:1px solid rgba(220,38,38,.55);background:rgba(14,14,22,.92);color:var(--tpt-ink-text); }
+.tpt-product-tools-teaser:not(.tpt-product-tools-teaser-on) .tpt-product-tools-offer { justify-self:stretch;max-width:none;border:0;background:none;padding:0; }
+.tpt-product-tools-offer-title { font-size:14px; }
+.tpt-product-tools-offer-points { display:grid;gap:3px;margin:0;padding:0;list-style:none; }
+.tpt-product-tools-offer-points li { position:relative;padding-left:16px; }
+.tpt-product-tools-offer-points li::before { content:"✓";position:absolute;left:0;color:#22c55e;font-weight:800; }
+.tpt-product-tools-locked-text { color:var(--tpt-ink-muted);font-size:11px; }
+.tpt-product-tools-offer .tpt-product-tools-unlock { justify-self:start; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-product-tools-offer { background:rgba(255,255,255,.95);border-color:rgba(220,38,38,.4);color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-product-tools-sample-list dd { color:#18181b; }
+.tpt-product-tools [hidden] { display:none !important; }
+.tpt-product-tools-row { display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0; }
+.tpt-product-tools-switch-label { font-weight:700;min-width:0; }
+.tpt-product-tools-switch { display:inline-flex;align-items:center;gap:8px;flex:none;min-height:30px;padding:3px 10px 3px 4px;border:1px solid var(--tpt-ink-edge);border-radius:999px;background:transparent;color:var(--tpt-ink-text);font:inherit;font-size:12px;font-weight:700;cursor:pointer; }
+.tpt-product-tools-switch-track { position:relative;width:30px;height:18px;border-radius:999px;background:var(--tpt-ink-line); }
+.tpt-product-tools-switch-track::after { content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--tpt-ink-muted); }
+.tpt-product-tools-switch[aria-checked="true"] .tpt-product-tools-switch-track { background:var(--tpt-accent); }
+.tpt-product-tools-switch[aria-checked="true"] .tpt-product-tools-switch-track::after { left:14px;background:#fff; }
+.tpt-product-tools-switch:disabled { cursor:default;opacity:.6; }
+.tpt-product-tools-switch:focus-visible,.tpt-product-tools-unlock:focus-visible,.tpt-product-tools-notice-button:focus-visible,.tpt-product-tools-link:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-product-tools-status,.tpt-product-tools-digest { margin:0;overflow-wrap:anywhere; }
+.tpt-product-tools-numbers { display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 10px;margin:0;font-size:12.5px; }
+.tpt-product-tools-numbers dt { color:var(--tpt-ink-muted,#a1a1aa); }
+.tpt-product-tools-numbers dd { margin:0;overflow-wrap:anywhere; }
+.tpt-product-tools-numbers-note { margin:0;color:var(--tpt-ink-muted,#a1a1aa);font-size:11.5px; }
+.tpt-product-tools-basics-title { margin:4px 0 0;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--tpt-ink-muted,#a1a1aa); }
+.tpt-product-tools-vip-teaser { margin-top:4px;padding:8px;border-radius:12px;border:1px dashed rgba(234,179,8,.55); }
+.tpt-product-tools-offer .tpt-product-tools-unlock.tpt-product-tools-vip { background:#f59e0b;color:#18181b; }
+.tpt-product-tools-status { color:var(--tpt-ink-muted); }
+.tpt-product-tools-notice { display:grid;gap:6px;padding:8px 10px;border:1px solid var(--tpt-ink-edge);border-radius:10px; }
+.tpt-product-tools-unlock,.tpt-product-tools-notice-button { justify-self:start;min-height:30px;padding:5px 12px;border:1px solid var(--tpt-cta);border-radius:8px;background:var(--tpt-cta);color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer; }
+.tpt-product-tools-links { display:flex;flex-wrap:wrap;align-items:center;gap:6px; }
+.tpt-product-tools-links-label { color:var(--tpt-ink-muted); }
+.tpt-product-tools-link { display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;border:1px solid var(--tpt-ink-edge);border-radius:999px;color:var(--tpt-ink-text);text-decoration:none;font-weight:700; }
+.tpt-product-tools-link::after { content:"\2197";margin-left:4px;color:var(--tpt-ink-muted); }
+.tpt-product-tools-link:hover { border-color:var(--tpt-ink-text); }
+@media (forced-colors:active) {
+  .tpt-product-tools-switch,.tpt-product-tools-link,.tpt-product-tools-notice { border-color:CanvasText; }
+  .tpt-product-tools-switch[aria-checked="true"] .tpt-product-tools-switch-track { forced-color-adjust:none;background:Highlight; }
+}
+/* First-time tips (tpt-onboarding.js). The card tip is a fixed near-black
+   bubble beside a card, in every TikTok theme; only the bubble takes pointer
+   input. The analytics tip is a line under the dialog's tabs. The entrance
+   slides without fading: a press counts only on buttons drawn in full. */
+.tpt-onb-tip {
+  position:fixed;z-index:2147483640;box-sizing:border-box;max-width:calc(100vw - 24px);padding:10px 12px;
+  border:1px solid var(--tpt-ink-line);border-top-color:var(--tpt-ink-edge);border-radius:12px;background:var(--tpt-ink);
+  color:var(--tpt-ink-text);font:500 12px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:0;text-align:left;box-shadow:0 12px 32px rgba(0,0,0,.45);pointer-events:auto;animation:tpt-onb-in .16s ease-out;
+}
+.tpt-onb-tip[hidden] { display:none; }
+.tpt-onb-tip[data-side]::before {
+  content:"";position:absolute;left:var(--tpt-onb-arrow,20px);width:10px;height:10px;box-sizing:border-box;
+  border:1px solid var(--tpt-ink-line);background:var(--tpt-ink);transform:translateX(-50%) rotate(45deg);
+}
+.tpt-onb-tip[data-side="below"]::before { top:-6px;border-right:0;border-bottom:0;border-color:var(--tpt-ink-edge); }
+.tpt-onb-tip[data-side="above"]::before { bottom:-6px;border-top:0;border-left:0; }
+.tpt-onb-head { display:flex;align-items:flex-start;gap:8px; }
+.tpt-onb-title { flex:1 1 auto;min-width:0;margin:0;color:var(--tpt-accent);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere; }
+.tpt-onb-body { margin:6px 0 0;overflow-wrap:anywhere; }
+.tpt-onb-actions { display:flex;justify-content:flex-end;margin-top:8px; }
+.tpt-onb-close {
+  flex:none;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;
+  color:var(--tpt-ink-muted);font:600 16px/1 ui-sans-serif,system-ui,sans-serif;cursor:pointer;
+}
+.tpt-onb-button {
+  min-height:30px;padding:5px 12px;border:1px solid var(--tpt-cta);border-radius:8px;background:var(--tpt-cta);
+  color:#fff;font:inherit;font-weight:700;cursor:pointer;
+}
+.tpt-onb-close:hover { border-color:var(--tpt-ink-edge);color:var(--tpt-ink-text); }
+.tpt-onb-close:focus-visible,.tpt-onb-button:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+.tpt-onb-inline {
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;padding:6px 10px;
+  border:1px dashed var(--tpt-ink-edge);border-radius:9px;color:inherit;font-size:12px;line-height:1.4;animation:tpt-onb-in .16s ease-out;
+}
+.tpt-onb-text { flex:1 1 200px;min-width:0;overflow-wrap:anywhere; }
+@keyframes tpt-onb-in { from { transform:translateY(4px); } to { transform:none; } }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-onb-inline { border-color:rgba(9,9,11,.2); }
+@media (prefers-reduced-motion:reduce) {
+  .tpt-onb-tip,.tpt-onb-inline { animation:none; }
+}
+@media (forced-colors:active) {
+  .tpt-onb-tip,.tpt-onb-inline,.tpt-onb-button,.tpt-onb-close { border:1px solid CanvasText; }
+}
+/* Win check card (Super VIP): warnings, score, group chips and criterion lists. */
+.tpt-win-card { display:grid;gap:8px;margin-top:8px;font-size:12.5px;line-height:1.45; }
+.tpt-win-card p, .tpt-win-card ul, .tpt-win-card h4 { margin:0; }
+.tpt-win-card ul { padding-left:18px; }
+.tpt-win-card h4 { font-size:12.5px; }
+.tpt-win-warn { padding:6px 8px;border-radius:8px;border:1px solid var(--tpt-ink-line,rgba(255,255,255,.12)); }
+.tpt-win-warn-block { border-color:#f87171;background:rgba(248,113,113,.12); }
+.tpt-win-warn-risk { border-color:#eab308;background:rgba(234,179,8,.10); }
+.tpt-win-warn-unverified { background:rgba(161,161,170,.10); }
+.tpt-win-verdict { display:grid;gap:8px;padding:12px 14px 10px;border-radius:12px;border:1px solid currentColor; }
+.tpt-win-verdict-title { font-size:17px;font-weight:800; }
+.tpt-win-verdict-hint { font-size:11.5px;opacity:.85; }
+.tpt-win-verdict-go { color:#4ade80;background:rgba(74,222,128,.07); }
+.tpt-win-verdict-try { color:#a3e635;background:rgba(163,230,53,.07); }
+.tpt-win-verdict-watch { color:#eab308;background:rgba(234,179,8,.07); }
+.tpt-win-verdict-skip { color:#f87171;background:rgba(248,113,113,.07); }
+.tpt-win-verdict-none { color:#a1a1aa;background:rgba(161,161,170,.05); }
+/* The gauge: a red-to-green bar in four zones and a pointer above the verdict's zone. */
+.tpt-win-gauge { position:relative;padding-top:14px; }
+.tpt-win-gauge-bar { display:block;height:12px;border-radius:999px;
+  background:linear-gradient(90deg,#ef4444 0%,#f97316 22%,#eab308 45%,#a3e635 70%,#22c55e 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); }
+.tpt-win-verdict-none .tpt-win-gauge-bar { filter:grayscale(1);opacity:.45; }
+.tpt-win-gauge-pointer { position:absolute;top:0;left:50%;width:0;height:0;transform:translateX(-50%);
+  border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid currentColor;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:tptWinPointer .9s cubic-bezier(.2,.9,.3,1.2); }
+.tpt-win-verdict-skip .tpt-win-gauge-pointer { left:12.5%; }
+.tpt-win-verdict-watch .tpt-win-gauge-pointer { left:37.5%; }
+.tpt-win-verdict-try .tpt-win-gauge-pointer { left:62.5%; }
+.tpt-win-verdict-go .tpt-win-gauge-pointer { left:87.5%; }
+.tpt-win-verdict-none .tpt-win-gauge-pointer { display:none; }
+@keyframes tptWinPointer { from { left:0; } }
+.tpt-win-gauge-zones { display:grid;grid-template-columns:repeat(4,1fr);margin-top:5px;font-size:10.5px;text-align:center;color:var(--tpt-ink-muted,#a1a1aa); }
+.tpt-win-gauge-zone.on { color:inherit;font-weight:800; }
+.tpt-win-verdict-skip .tpt-win-gauge-zone.on { color:#f87171; }
+.tpt-win-verdict-watch .tpt-win-gauge-zone.on { color:#eab308; }
+.tpt-win-verdict-try .tpt-win-gauge-zone.on { color:#a3e635; }
+.tpt-win-verdict-go .tpt-win-gauge-zone.on { color:#4ade80; }
+@media (prefers-reduced-motion:reduce) { .tpt-win-gauge-pointer { animation:none; } }
+.tpt-win-score { display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline; }
+.tpt-win-score strong { font-size:15px; }
+.tpt-win-groups { display:flex;flex-wrap:wrap;gap:4px; }
+.tpt-win-chip { padding:2px 8px;border-radius:999px;border:1px solid var(--tpt-ink-line,rgba(255,255,255,.12));font-size:11.5px; }
+.tpt-win-chip.tpt-win-good, .tpt-win-list.tpt-win-good h4 { color:#4ade80; }
+.tpt-win-chip.tpt-win-mid, .tpt-win-list.tpt-win-mid h4 { color:#eab308; }
+.tpt-win-chip.tpt-win-bad, .tpt-win-list.tpt-win-bad h4 { color:#f87171; }
+.tpt-win-chip.tpt-win-unknown, .tpt-win-list.tpt-win-unknown h4 { color:var(--tpt-ink-muted,#a1a1aa); }
+.tpt-win-fresh, .tpt-win-info { color:var(--tpt-ink-muted,#a1a1aa);font-size:11.5px; }
+/* The limits of the reading, set apart so they are not missed. */
+.tpt-win-note { display:grid;gap:4px;padding:10px 12px;border:1px solid rgba(234,179,8,.45);border-left:3px solid #eab308;border-radius:10px;
+  background:rgba(234,179,8,.08);color:var(--tpt-ink-text,#e5e2e1); }
+.tpt-win-note-title { color:#facc15; }
+.tpt-win-note-cta { justify-self:start;max-width:100%;min-height:32px;margin-top:4px;padding:6px 14px;border:1px solid var(--tpt-cta,#dc2626);border-radius:9px;
+  background:var(--tpt-cta,#dc2626);color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer;transition:background-color .18s ease,border-color .18s ease; }
+.tpt-win-note-cta:hover { border-color:var(--tpt-cta-hover,#b91c1c);background:var(--tpt-cta-hover,#b91c1c); }
+.tpt-win-note-cta:focus-visible { outline:2px solid #fdba74;outline-offset:2px; }
+.tpt-win-error { color:#f87171; }
+.tpt-win-competition { justify-self:start; }
+
+/* Competition count on a search page opened from a check. It sits above the
+   extension's own buttons at the bottom right (the logo and "winning products"). */
+.tpt-cc { position:fixed;right:16px;bottom:136px;margin-bottom:var(--tpt-corner-lift,0px);z-index:2147483000;width:min(380px,calc(100vw - 32px));
+  max-height:min(70vh,calc(100vh - 220px));overflow:auto;
+  padding:12px;border-radius:12px;background:var(--tpt-ink-1,#0e0e16);color:var(--tpt-ink-text,#e5e2e1);border:1px solid var(--tpt-ink-line,rgba(255,255,255,.12));
+  box-shadow:0 12px 32px rgba(0,0,0,.45);font:13px/1.45 ui-sans-serif,system-ui,sans-serif; }
+.tpt-cc p { margin:6px 0 0; }
+.tpt-cc-head { display:flex;justify-content:space-between;align-items:center;gap:8px; }
+.tpt-cc-close { background:none;border:0;color:inherit;font-size:18px;cursor:pointer; }
+.tpt-cc-names, .tpt-cc-note { color:var(--tpt-ink-muted,#a1a1aa);font-size:11.5px;overflow-wrap:anywhere; }
+.tpt-cc-button { margin-top:8px; }
+@media (max-width:640px) {
+  .tpt-cc { bottom:198px;max-height:calc(100vh - 230px); }
+}
+.tpt-product-tools-check { display:grid;gap:6px;margin-top:8px; }
+.tpt-product-tools-check-button { justify-self:start; }
+.tpt-product-tools-refresh,.tpt-product-tools-check-button {
+  justify-self:start;min-height:32px;padding:6px 14px;border:1px solid var(--tpt-ink-line,rgba(255,255,255,.16));border-radius:8px;
+  background:rgba(255,255,255,.06);color:inherit;font:inherit;font-weight:700;cursor:pointer;
+}
+.tpt-product-tools-refresh { margin-top:4px; }
+.tpt-product-tools-check-button { border-color:#f5b301;background:#f5b301;color:#18181b; }
+.tpt-product-tools-refresh:hover:not(:disabled) { border-color:rgb(var(--tpt-accent-rgb) / .6); }
+.tpt-product-tools-check-button:hover:not(:disabled) { background:#ffc933; }
+.tpt-product-tools-refresh:disabled,.tpt-product-tools-check-button:disabled { opacity:.6;cursor:default; }
+.tpt-product-tools-refresh:focus-visible,.tpt-product-tools-check-button:focus-visible { outline:2px solid var(--tpt-accent);outline-offset:2px; }
+/* A wide product panel lays out in two columns: the product on the left, the
+   affiliate tools on the right, so it rarely needs to scroll. */
+@container (min-width:640px) {
+  .tpt-product-body { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-items:start; }
+  .tpt-product-body > * { grid-column:1;min-width:0; }
+  .tpt-product-body > .tpt-product-tools { grid-column:2;grid-row:1 / span 40;margin-top:0;padding-top:0;border-top:0; }
+}
+/* Today's winning products (tpt-hot-products.js) in the product panel, between
+   the product and its tools, and in the channel summary under the figures: a
+   warm showcase card with the top 3, or a blurred fixed sample for Free. The
+   showcase cards of the Pro growth features may use a light gradient and glow
+   (owner's decision, 2026-10-08); nothing here moves. */
+.tpt-showcase-win {
+  box-sizing:border-box;display:grid;gap:8px;min-width:0;margin:14px 0 0;padding:12px;
+  border:1px solid rgba(251,146,60,.5);border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,64,64,.16),rgba(251,146,60,.08) 55%,rgba(255,255,255,.02));
+  box-shadow:0 0 0 1px rgba(251,146,60,.1),0 6px 20px rgba(255,90,40,.14);
+  color:var(--tpt-ink-text);font:500 12.5px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;
+}
+.tpt-showcase-win p { margin:0; }
+.tpt-showcase-win-match {
+  padding:6px 10px;border:1px solid rgba(251,146,60,.65);border-radius:8px;background:rgba(251,146,60,.18);
+  color:#fed7aa;font-weight:800;overflow-wrap:anywhere;
+}
+.tpt-showcase-win-head { display:grid;gap:2px;min-width:0; }
+.tpt-showcase-win-title { font-size:14.5px;font-weight:800;line-height:1.3;overflow-wrap:anywhere; }
+.tpt-showcase-win-sub { color:var(--tpt-ink-muted);font-size:11.5px;overflow-wrap:anywhere; }
+.tpt-showcase-win-list {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 10px;margin:0;padding:0;list-style:none;
+}
+.tpt-showcase-win-blur { filter:blur(3.5px);opacity:.9;pointer-events:none;user-select:none; }
+.tpt-showcase-win-item {
+  display:grid;grid-template-columns:auto 40px minmax(0,1fr);align-items:center;gap:8px;min-width:0;margin:0;padding:6px 8px;
+  border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(14,14,22,.55);
+}
+.tpt-showcase-win-this { border-color:rgba(251,146,60,.8);background:rgba(251,146,60,.12); }
+.tpt-showcase-win-rank {
+  min-width:26px;padding:1px 5px;border-radius:999px;background:rgba(255,255,255,.12);color:var(--tpt-ink-text);
+  font-size:11px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;
+}
+.tpt-showcase-win-rank-1 { background:#f5b301;color:#18181b; }
+.tpt-showcase-win-rank-2 { background:#d4d4d8;color:#18181b; }
+.tpt-showcase-win-rank-3 { background:#d97706;color:#18181b; }
+.tpt-showcase-win-img {
+  display:block;box-sizing:border-box;width:40px;height:40px;border-radius:8px;object-fit:cover;background:rgba(255,255,255,.08);
+}
+.tpt-showcase-win-img.tpt-showcase-img-empty {
+  display:flex;align-items:center;justify-content:center;color:var(--tpt-ink-muted);font-size:16px;font-weight:800;
+}
+.tpt-showcase-win-text { display:grid;gap:3px;min-width:0; }
+.tpt-showcase-win-name {
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:700;line-height:1.3;overflow-wrap:anywhere;
+}
+.tpt-showcase-win-chips { display:flex;flex-wrap:wrap;gap:4px;min-width:0; }
+.tpt-showcase-win-chip {
+  padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;line-height:17px;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.tpt-showcase-win-rise { background:rgba(251,146,60,.2);color:#fdba74; }
+.tpt-showcase-win-rate { background:rgba(34,197,94,.16);color:#86efac; }
+/* The new arrivals under the hot list, each list under a short heading. */
+.tpt-showcase-win-section { font-size:12px;font-weight:800;overflow-wrap:anywhere; }
+.tpt-showcase-win-rank-fresh { background:rgba(34,197,94,.16); }
+.tpt-showcase-win-level { background:rgba(34,197,94,.22);color:#bbf7d0; }
+/* The live strip's marks: new on the win lists today, and when the newest of the products shown was read. */
+.tpt-showcase-win-new { background:#22c55e;color:#052e16; }
+.tpt-showcase-win-live { display:inline-flex;align-items:center;gap:5px;color:var(--tpt-ink-muted);font-size:11px; }
+.tpt-showcase-win-live i { flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6; }
+.tpt-showcase-win-live.is-live i { background:#4ade80;opacity:1; }
+/* How many shops sell the same item: green when few, amber when some, red when many. */
+.tpt-showcase-win-crowd-few { background:rgba(34,197,94,.14);color:#86efac; }
+.tpt-showcase-win-crowd-some { background:rgba(234,179,8,.16);color:#fde047; }
+.tpt-showcase-win-crowd-many { background:rgba(248,113,113,.16);color:#fca5a5; }
+.tpt-showcase-win-ad { background:rgba(56,189,248,.16);color:#7dd3fc; }
+.tpt-showcase-win-note { color:var(--tpt-ink-muted);overflow-wrap:anywhere; }
+.tpt-showcase-win-foot { color:var(--tpt-ink-muted);font-size:11px; }
+.tpt-showcase-win-code { color:var(--tpt-ink-muted);font-size:11px; }
+.tpt-showcase-win-cta {
+  justify-self:start;max-width:100%;min-height:32px;padding:6px 14px;border:1px solid var(--tpt-cta);border-radius:9px;
+  background:var(--tpt-cta);color:#fff;font:inherit;font-weight:800;text-align:left;cursor:pointer;
+  transition:background-color .18s ease,border-color .18s ease;
+}
+.tpt-showcase-win-cta:hover { border-color:var(--tpt-cta-hover);background:var(--tpt-cta-hover); }
+.tpt-showcase-win-cta:focus-visible { outline:2px solid #fdba74;outline-offset:2px; }
+/* The locked card in the channel summary: one row with the title, the blurred
+   sample names, the sample chip and the unlock button; it wraps when narrow. */
+.tpt-showcase-win.tpt-showcase-win-compact { display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;padding:6px 12px; }
+.tpt-showcase-win-compact .tpt-showcase-win-cta { min-height:30px;padding:4px 14px; }
+.tpt-showcase-win-names {
+  display:flex;flex:1 1 200px;gap:14px;min-width:0;margin:0;padding:0;list-style:none;overflow:hidden;white-space:nowrap;font-weight:700;
+}
+.tpt-showcase-win-names > li { min-width:0;overflow:hidden;text-overflow:ellipsis; }
+.tpt-showcase-win-sample { background:rgba(255,255,255,.12);color:var(--tpt-ink-muted); }
+/* "See this list on your phone": the product site's link, its QR code behind a button. */
+.tpt-showcase-mobile { display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12); }
+.tpt-showcase-mobile-copy { display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;flex:1 1 auto;min-width:0; }
+.tpt-showcase-mobile-title { font-size:12px;overflow-wrap:anywhere; }
+.tpt-showcase-mobile-open { color:#fdba74;font-weight:800;text-decoration:none; }
+.tpt-showcase-mobile-open:hover { text-decoration:underline; }
+.tpt-showcase-mobile-open:focus-visible, .tpt-showcase-mobile-toggle:focus-visible { outline:2px solid #fdba74;outline-offset:2px; }
+.tpt-showcase-mobile-toggle {
+  padding:3px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:11px;font-weight:700;cursor:pointer;
+}
+.tpt-showcase-mobile-qr { width:96px;height:96px;border-radius:6px;image-rendering:pixelated; }
+.tpt-showcase-mobile-qr[hidden], .tpt-showcase-mobile-toggle[hidden] { display:none; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-mobile { border-top-color:rgba(9,9,11,.12); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-mobile-open { color:#c2410c; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-mobile-toggle { border-color:rgba(9,9,11,.25); }
+/* The channel summary follows TikTok's light theme; the product panel stays dark. */
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win {
+  border-color:rgba(234,88,12,.45);background:#fff7ed;box-shadow:0 6px 18px rgba(9,9,11,.08);color:#18181b;
+}
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-sub,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-note,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-foot,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-code,
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-live { color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-live.is-live i { background:#16a34a; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-new { background:#16a34a;color:#fff; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-item { border-color:rgba(9,9,11,.1);background:rgba(255,255,255,.85); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-this { border-color:rgba(234,88,12,.7);background:rgba(251,146,60,.12); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-rank { background:rgba(9,9,11,.08);color:#18181b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-rank-1 { background:#f5b301; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-rank-2 { background:#d4d4d8; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-rank-3 { background:#d97706; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-img { background:rgba(9,9,11,.06); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-rise { background:rgba(234,88,12,.12);color:#9a3412; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-rate { background:rgba(22,163,74,.12);color:#166534; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-level { background:rgba(22,163,74,.14);color:#14532d; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-crowd-few { background:rgba(22,163,74,.1);color:#166534; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-crowd-some { background:rgba(202,138,4,.12);color:#854d0e; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-crowd-many { background:rgba(220,38,38,.1);color:#991b1b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-ad { background:rgba(2,132,199,.1);color:#075985; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-rank-fresh { background:rgba(22,163,74,.12); }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-sample { background:rgba(9,9,11,.06);color:#52525b; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-channel-summary .tpt-showcase-win-match { border-color:rgba(234,88,12,.6);background:rgba(251,146,60,.14);color:#9a3412; }
+@media (prefers-reduced-motion:reduce) {
+  .tpt-showcase-win,.tpt-showcase-win * { transition:none !important;animation:none !important; }
+}
+@media (forced-colors:active) {
+  .tpt-showcase-win,.tpt-showcase-win-item,.tpt-showcase-win-cta { border:1px solid CanvasText; }
+}
+/* A product's second address beside its normal link, for when the TikTok Shop page fails. */
+a.tpt-shop-backup { display:block;width:fit-content;margin-top:6px;color:rgba(255,255,255,.72) !important;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere; }
+a.tpt-shop-backup:hover { color:#fe2c55 !important; }
+html:not([data-theme="dark"]):not([data-tux-color-scheme="dark"]) .tpt-search-insights a.tpt-shop-backup { color:#52525b !important; }
