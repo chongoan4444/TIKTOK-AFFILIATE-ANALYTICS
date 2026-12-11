@@ -31,3 +31,16 @@ test('free user can compare locally stored channel snapshots without remote metr
   assert.ok(all(root).some(e => e.props.className === 'watchlist-compare-view'));
   assert.equal(remote, 0);
 });
+test('free user sees local follower change and can sort by change without remote metrics', () => {
+  let remote = 0;
+  const root = new Elem('main'), fmt = {format: String};
+  const ctx = {access: 'locked', ui: {h, sparkline: () => h('svg'), emptyState: () => h('p')}, t: key => key,
+    formatters: {locale: 'en', count: fmt, number: fmt, decimal: fmt, date: fmt, dateTime: fmt}, now: Date.now(),
+    client: {channelChanges: () => {remote++;}}, tab: {}, untrack() {}, watchList() {}};
+  const rows = [{key: 'tiktok:gamma', id: 'gamma', previous: {ts: 1000, followers: 100, followersExact: true}, latest: {ts: 3601000, followers: 125, followersExact: true}, snapshotCount: 2}];
+  renderChannels(root, rows, ctx);
+  const nodes = all(root);
+  assert.ok(nodes.some(e => e.props.className?.includes('watchlist-change') && e.textContent.includes('+25')));
+  assert.ok(nodes.some(e => e.tag === 'option' && e.props.attrs?.value === 'change'));
+  assert.equal(remote, 0);
+});

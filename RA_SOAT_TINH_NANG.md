@@ -4,7 +4,7 @@
 
 ## Các luồng cục bộ đã điều chỉnh
 
-- Theo dõi kênh, video, sản phẩm: `tpt-tracking.js` và các thông điệp `TPT_TRACK_*` trong `affiliate-worker.js`. Vẫn yêu cầu đồng ý lưu dữ liệu, không ghi trong cửa sổ ẩn danh và tôn trọng cài đặt đọc mạng. Phần so sánh các snapshot kênh đã lưu trong Affiliate Hub được hiển thị không cần Pro; các chỉ số biến động do máy chủ tính vẫn yêu cầu Pro.
+- Theo dõi kênh, video, sản phẩm: `tpt-tracking.js` và các thông điệp `TPT_TRACK_*` trong `affiliate-worker.js`. Vẫn yêu cầu đồng ý lưu dữ liệu, không ghi trong cửa sổ ẩn danh và tôn trọng cài đặt đọc mạng. Phần so sánh các snapshot kênh đã lưu trong Affiliate Hub được hiển thị không cần Pro; chênh lệch followers có thể tính từ snapshot đã lưu; các chỉ số khác do máy chủ tính vẫn yêu cầu Pro.
 - Nút theo dõi trên phần tóm tắt kênh: `tpt-channel-summary.js`. Phần thống kê tóm tắt có thể vẫn yêu cầu Pro vì dữ liệu phân tích đến từ máy chủ.
 - Danh sách video đã theo dõi, thêm URL và tăng trưởng tính từ snapshot đã lưu: `tpt-watch-videos.js`. Nhãn video nổi bật do máy chủ tính chỉ hoạt động khi máy chủ cấp quyền.
 - Danh sách quét kênh: `creator-batch-worker.js` cho phép tối đa 50 kênh/danh sách, giữ logic dừng khi bị từ chối/xác minh.
@@ -36,7 +36,11 @@ Chạy `node --test tests/*.test.js`. Các kiểm thử dùng mock, chưa thay t
 
 ### Kênh của tôi
 - Cho phép chọn một kênh đã theo dõi, xem các snapshot sẵn có và lưu mục tiêu cục bộ mà không yêu cầu Pro. Tính năng dùng lưu trữ advisor hiện có; các ràng buộc liên kết và giới hạn của worker vẫn giữ nguyên.
-- Khi không có Pro, phần chênh lệch do máy chủ tính không được yêu cầu; chỉ số thiếu vẫn hiển thị `—`. Bài test giao diện dùng DOM và worker giả lập, chưa chứng minh luồng lưu trong Chrome thật.
+- Khi không có Pro, chênh lệch followers được tính từ hai snapshot hợp lệ; không gọi API biến động và chỉ số thiếu vẫn hiển thị `—`. Bài test giao diện dùng DOM và worker giả lập, chưa chứng minh luồng lưu trong Chrome thật.
 
 ### Kiểm tra trình duyệt bổ sung
 Đã thử các component phân tích grid, sản phẩm đã quét và chọn/lưu mục tiêu kênh trong Chromium headless với DOM thật, dữ liệu và cổng lưu giả lập; không có yêu cầu Pro trong các kịch bản đó. Chromium headless tại môi trường này không nạp được extension/service worker, vì vậy đây không phải kiểm thử extension đầu cuối hay xác minh trên TikTok thật.
+
+### Biến động người theo dõi cục bộ
+- Danh sách kênh và Kênh của tôi có thể tính chênh lệch followers từ hai snapshot đã lưu, kể cả số giảm; giữ dấu xấp xỉ nếu một trong hai snapshot không chính xác. Có thể sắp xếp và xuất chênh lệch này ra CSV mà không gọi máy chủ Pro.
+- Không có hai snapshot hợp lệ thì để trống. Đây là thay đổi giữa hai lần ghi nhận, không phải tốc độ tăng trực tiếp hay tổng số người theo dõi mới.
