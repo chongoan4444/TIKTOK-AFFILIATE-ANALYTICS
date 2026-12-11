@@ -44,3 +44,8 @@ Chạy `node --test tests/*.test.js`. Các kiểm thử dùng mock, chưa thay t
 ### Biến động người theo dõi cục bộ
 - Danh sách kênh và Kênh của tôi có thể tính chênh lệch followers từ hai snapshot đã lưu, kể cả số giảm; giữ dấu xấp xỉ nếu một trong hai snapshot không chính xác. Có thể sắp xếp và xuất chênh lệch này ra CSV mà không gọi máy chủ Pro.
 - Không có hai snapshot hợp lệ thì để trống. Đây là thay đổi giữa hai lần ghi nhận, không phải tốc độ tăng trực tiếp hay tổng số người theo dõi mới.
+
+### Lịch sử sản phẩm cục bộ
+- Danh sách sản phẩm theo dõi hiển thị thay đổi số đã bán và giá giữa hai snapshot hợp lệ, khoảng ước tính lượt bán mỗi ngày và ước tính hoa hồng tối đa từ thông tin được lưu; có trong CSV mà không yêu cầu API Pro.
+- Phép tính chỉ dựa vào số hiển thị công khai ghi nhận tại các thời điểm đã lưu; số làm tròn được thể hiện dưới dạng khoảng. Số bán và hoa hồng ước tính là tổng tiềm năng của sản phẩm, không phải doanh số hoặc thu nhập thực tế của người dùng. Tốc độ cần hai lần ghi cách nhau ít nhất 24 giờ.
+- Đã kiểm tra component với DOM Chromium headless và dữ liệu giả lập; chưa thử toàn bộ extension trên TikTok thật.
