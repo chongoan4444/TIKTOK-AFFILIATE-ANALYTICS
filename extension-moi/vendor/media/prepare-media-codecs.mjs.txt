@@ -1,0 +1,45 @@
+// Produce local-only browser assets from the pinned, reviewed npm packages.
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import { parse } from 'acorn';
+
+const root = resolve(import.meta.dirname, '..');
+const target = resolve(root, 'vendor/media');
+const main = resolve(root, 'node_modules/mediabunny');
+const encoder = resolve(root, 'node_modules/@mediabunny/mp3-encoder');
+for (const folder of [main, encoder]) {
+  if (JSON.parse(readFileSync(resolve(folder, 'package.json'), 'utf8')).version !== '1.60.0') {
+    throw new Error('Review the codec build before changing its pinned version');
+  }
+}
+mkdirSync(target, { recursive: true });
+const source = readFileSync(resolve(encoder, 'dist/bundles/mediabunny-mp3-encoder.mjs'), 'utf8');
+const ast = parse(source, { ecmaVersion: 'latest', sourceType: 'module' });
+const worker = ast.body.find(node => node.type === 'FunctionDeclaration' && node.id.name === 'Worker2');
+const workerSource = worker?.body.body[0]?.argument?.arguments?.[0]?.value;
+if (typeof workerSource !== 'string' || workerSource.length < 1000) throw new Error('Unexpected upstream worker layout');
+const edits = ast.body.flatMap(node => {
+  if (node.type === 'FunctionDeclaration' && node.id.name === 'inlineWorker') return [{ ...node, value: '' }];
+  if (node.type === 'VariableDeclaration' && node.declarations.some(d => d.id.name === '__require')) return [{ ...node, value: '' }];
+  if (node === worker) return [{ ...node, value: 'function Worker2() { return Promise.resolve(new Worker(new URL("./mp3-encode-worker.js", import.meta.url))); }' }];
+  return [];
+});
+let adapted = source;
+for (const edit of edits.sort((a, b) => b.start - a.start)) adapted = adapted.slice(0, edit.start) + edit.value + adapted.slice(edit.end);
+adapted = adapted.replace('from "mediabunny"', 'from "./mediabunny.mjs"');
+const notice = '/* Local MV3 adaptation: static packaged worker; see scripts/prepare-media-codecs.mjs. MPL-2.0. */\n';
+writeFileSync(resolve(target, 'mp3-encoder.mjs'), notice + adapted);
+writeFileSync(resolve(target, 'mp3-encode-worker.js'), '/* Mediabunny MP3 encoder worker 1.60.0; MPL-2.0. Includes LAME 3.100 under LGPL. */\n' + workerSource);
+copyFileSync(resolve(main, 'dist/bundles/mediabunny.min.mjs'), resolve(target, 'mediabunny.mjs'));
+copyFileSync(resolve(main, 'LICENSE'), resolve(target, 'MPL-2.0.txt'));
+copyFileSync(resolve(encoder, 'src/lame-bridge.c'), resolve(target, 'lame-bridge.c'));
+writeFileSync(resolve(target, 'BUILD-SOURCE.txt'), readFileSync(resolve(encoder, 'README.md'), 'utf8'));
+copyFileSync(import.meta.filename, resolve(target, 'prepare-media-codecs.mjs.txt'));
+const lameHash = createHash('sha256').update(readFileSync(resolve(target, 'lame-3.100.tar.gz'))).digest('hex');
+if (lameHash !== 'ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e') throw new Error('Unexpected LAME corresponding source archive');
+writeFileSync(resolve(target, 'NOTICES.txt'), 'Mediabunny and @mediabunny/mp3-encoder 1.60.0 — Vanilagy and contributors, MPL-2.0.\nhttps://github.com/Vanilagy/mediabunny/tree/v1.60.0\nLAME 3.100 MP3 encoder — LAME project, LGPL. https://lame.sourceforge.io/\nCorresponding LAME source: lame-3.100.tar.gz (official SourceForge release), license: LAME-LGPL.txt, binding: lame-bridge.c, upstream build instructions: BUILD-SOURCE.txt.\nStatic-worker adaptation source: mp3-encoder.mjs and prepare-media-codecs.mjs.txt. Reproduce with npm ci then npm run codecs:prepare from the extension source repository. No CDN/runtime code downloads.\n');
+const files = ['mediabunny.mjs', 'mp3-encoder.mjs', 'mp3-encode-worker.js', 'lame-3.100.tar.gz', 'lame-bridge.c'];
+writeFileSync(resolve(target, 'integrity.json'), JSON.stringify({ version: '1.60.0', files: Object.fromEntries(files.map(file => [file,
+  createHash('sha256').update(readFileSync(resolve(target, file))).digest('hex')])) }, null, 2) + '\n');
+console.log('Prepared pinned local Mediabunny and static MP3 worker assets.');

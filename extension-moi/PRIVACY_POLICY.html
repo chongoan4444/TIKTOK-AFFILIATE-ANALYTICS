@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày Chrome Extension</title>
+  <meta name="description" content="Privacy Policy for Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày Chrome Extension. Details on data collection, usage, storage, sharing, and user rights.">
+  <link rel="stylesheet" href="brand-page.css">
+  <style>
+    /* The page stays complete on its own, in the light look of the product
+       site that serves it. Inside the extension the shared page sheet supplies
+       the --brand-* tokens, so there it keeps the extension's dark look and
+       its heading face. */
+    :root {
+      --bg: var(--brand-bg, #f5f5f7);
+      --surface: var(--brand-surface, #fff);
+      --surface-soft: var(--brand-surface-2, #f0f0f3);
+      --line: var(--brand-line, #e4e4e8);
+      --edge: var(--brand-edge, #d6d6dc);
+      --text: var(--brand-text, #3d3d46);
+      --heading: var(--brand-heading, #17171b);
+      --muted: var(--brand-muted, #62626c);
+      --accent: var(--brand-accent, #c21426);
+      --success: var(--brand-success, #126b33);
+      --head-bg: var(--brand-surface, url("/assets/site/facets.svg") right center / cover no-repeat, linear-gradient(120deg, #7f0a1b 0%, #a30d23 42%, #bd1428 74%, #cf2236 100%));
+      --head-text: var(--brand-heading, #fff);
+      --head-soft: var(--brand-muted, rgba(255, 255, 255, 0.92));
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+    .header {
+      background: var(--head-bg);
+      border-bottom: 1px solid var(--line);
+      color: var(--head-text);
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; font-weight: 800; line-height: 1.3; margin-bottom: 8px; text-transform: uppercase; }
+    .header p { color: var(--head-soft); font-size: 1.1rem; }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top-color: var(--edge);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--heading);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+    }
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin: 20px 0 8px;
+    }
+    p { margin-bottom: 12px; color: var(--text); }
+    ul { margin: 8px 0 12px 20px; }
+    li { margin-bottom: 6px; color: var(--text); }
+    .highlight {
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+      border-left: 4px solid var(--accent);
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    .highlight strong { color: var(--accent); }
+    .highlight-green {
+      background: color-mix(in srgb, var(--success) 8%, transparent);
+      border-left: 4px solid var(--success);
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    .highlight-green strong { color: var(--success); }
+    .highlight-blue {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--edge);
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    .highlight-blue strong { color: var(--heading); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+    th {
+      background: var(--surface-soft);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 600;
+      color: var(--heading);
+      border-bottom: 2px solid var(--line);
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--line);
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    code {
+      background: var(--surface-soft);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      color: var(--accent);
+    }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .toc h3 { margin-top: 0; color: var(--accent); }
+    .toc ol { margin: 8px 0 0 20px; }
+    .toc li { margin-bottom: 4px; }
+    .toc a { color: var(--accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .header { padding: 40px 16px; }
+      .header h1 { font-size: 1.5rem; }
+      .card { padding: 20px 16px; }
+      table { display: block; overflow-x: auto; font-size: 0.82rem; }
+      th, td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Privacy Policy</h1>
+    <p>Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày — Chrome Browser Extension</p>
+    <p style="margin-top:12px; font-size:0.9rem; opacity:0.8;">Effective Date: July 11, 2026 &mdash; Last Updated: December 8, 2026</p>
+    <p style="font-size:0.9rem; opacity:0.8;">Extension ID: knfbcnmlegpoakjaegkmpedalinhjnac (Chrome Web Store), kkmfighoggldbcnjipocjioehlkpjkcg (Microsoft Edge Add-ons), ong-chu-mmo-ai-de-ec (Firefox Add-ons listing)</p>
+  </div>
+
+  <div class="container">
+
+    <!-- Table of Contents -->
+    <div class="toc">
+      <h3>Contents</h3>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#summary">Summary of Data Practices</a></li>
+        <li><a href="#not-collected">Data We Do NOT Collect</a></li>
+        <li><a href="#per-feature">Data Collected and Used Per Feature</a></li>
+        <li><a href="#permissions">Permissions Requested and Justifications</a></li>
+        <li><a href="#storage-retention">Data Storage and Retention</a></li>
+        <li><a href="#third-party-sharing">Data Sharing with Third Parties</a></li>
+        <li><a href="#analytics">Analytics and Tracking</a></li>
+        <li><a href="#user-rights">User Rights and Controls</a></li>
+        <li><a href="#security">Data Security</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#changes">Changes to This Privacy Policy</a></li>
+        <li><a href="#limited-use">Limited Use Disclosure</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ol>
+    </div>
+
+    <!-- 1. Introduction -->
+    <div class="card" id="introduction">
+      <h2>1. Introduction</h2>
+      <p>Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày ("we", "our", or "us") respects your privacy. This Privacy Policy explains in detail what data our Chrome Browser Extension collects, how it is used, how it is stored, whether and with whom it is shared, and what rights you have regarding your data.</p>
+      <p>This extension is developed and maintained independently by Ông Chú MMO (ongchummo.vn). We are not affiliated with, endorsed by, or sponsored by TikTok, ByteDance, or any of their subsidiaries.</p>
+      <p>The extension's free features work without an account and send nothing to us, except a bug report you choose to send (section 4.22) and the numeric ID of a TikTok Shop clip that will not play because your network blocks the download services (section 4.9). The optional paid Pro plan uses our Pro server at <code>https://pro.sanphamwin.com</code>: you sign in with Google, and Pro analytics are computed on that server (sections 4.14 and 4.15). The same policy is published at <a href="https://pro.sanphamwin.com/privacy">https://pro.sanphamwin.com/privacy</a>.</p>
+    </div>
+
+    <!-- 2. Summary of Data Practices -->
+    <div class="card" id="summary">
+      <h2>2. Summary of Data Practices</h2>
+      <table>
+        <tr><th>Practice</th><th>Details</th></tr>
+        <tr><td><strong>Data processed locally</strong></td><td>Metadata TikTok already loaded in your open tab: video statistics (TikTok's exact counts when the page has them), captions, upload times, sound names and IDs, pinned, TikTok Shop and ad markers, product names and links, media links, public author names/IDs, creators' public follower, following, like and video counts (also from a profile header) and comment metadata, including your own Liked, Favorites and Reposts lists when you open them. These are the values the TikTok page reported, kept with the time it reported them. This reading is on by default and stays in the tab, except the videos you save to your Library (section 4.4) and the numbers of the items you track (section 4.16); the Feed network hook switch (Settings › Advanced) turns it off (section 4.13). If you connect your TikTok account, the numbers TikTok gives the extension for your own account and newest videos (section 4.30). Account credentials are not collected.</td></tr>
+        <tr><td><strong>Data sent to our servers</strong></td><td>Free features: none, except a bug report you choose to send (section 4.22) and the numeric ID of a TikTok Shop clip that will not play, or of a single video you download, because your network blocks the download services (section 4.9). Pro plan only, after you agree and sign in: your Google account ID, e-mail address and name, a device public key and label, your orders and payments, and, for Pro analytics, video counts with session-random codes in place of video, hashtag and sound identifiers, the sold counts and prices of the products you track and the follower counts of the channels you track, with the same kind of codes in place of those items and their newest videos (sections 4.14 and 4.15). Channel advisor: product niches, coarse channel ranges and the product IDs our server already suggested that day (section 4.24). Saved product sync, only if you turn it on: the IDs of the products you save (section 4.25). Pro accounts: the product IDs a TikTok LIVE pins or marks as hot, to name them on the LIVE card (section 4.23). Super VIP and VIP accounts: the product IDs whose public numbers they look up (section 4.17). AI channel analysis (Pro), only when you press its button and agree: the numbers of the channel open in your tab, up to 10 of its captions with links, e-mail addresses, phone numbers and @names removed, and for your own channel its profile codes (section 4.29).</td></tr>
+        <tr><td><strong>Data sent to third parties</strong></td><td>Video URLs sent to the download providers (tikwm.com, tikdownloader.io, tikvid.io or tikmate.app) for requested downloads, Insight enrichment or enabled Shop playback recovery; when your network blocks those providers, our Pro server passes the numeric ID of a Shop clip, or of a single video you download, to tikmate.app (section 4.9); selected images/regions sent to the AI provider you choose (your signed-in Gemini or ChatGPT tab) for prompt generation; a product name, as a search term, to Shopee, Lazada or 1688 when you click one of the product panel's search links. Comments are not sent to these providers. Pro sign-in goes through Google, and Pro payments are bank transfers reported to us by SePay (section 7). For the AI channel analysis our Pro server passes that request to Anthropic (Claude API), which writes the analysis (section 4.29). A bug report you send is forwarded to the seller’s Telegram (section 4.22). If you connect your TikTok account, the extension asks TikTok's own server for your account's numbers with the read permission you gave on TikTok's page (section 4.30). If you agree in the cookie banner of our website <code>sanphamwin.com</code>, its public pages send visit data to Google Analytics 4 (section 8). Each night an encrypted copy of the Pro server's database backup is stored at Cloudflare R2 (section 6).</td></tr>
+        <tr><td><strong>Data stored locally</strong></td><td>Settings, history, bookmarks, download jobs, playlist state, your watchlists with their snapshots (section 4.16), the channel you pick as your own with the goals you type, your channel profiles (section 4.24), the AI channel analyses you received (section 4.29), your TikTok connection with its tokens and the latest numbers read with it (section 4.30), the first-steps milestones (which tools you have tried and on how many days a download, a library save or a scan worked, used only for the popup's Quick start card and its one-time rating question) and, if you use Pro, the device key, sign-in tokens and your last known plan (plan, end date, days left; no e-mail) stay in extension storage or IndexedDB on your device; settings in Chrome sync storage follow your Chrome Sync (section 4.5).</td></tr>
+        <tr><td><strong>Payments</strong></td><td>Pro and VIP are paid by bank transfer (VietQR) on <code>pro.sanphamwin.com</code>, never inside the extension. Super VIP is bought by contacting Ông Chú MMO directly and is then granted to your account (section 4.17). We do not receive card numbers or bank login details.</td></tr>
+        <tr><td><strong>Analytics or tracking</strong></td><td>None in the extension. We do not use Google Analytics, telemetry, or any tracking services in the extension, and nothing about how you use the extension is collected, except that a Pro order you create saves which kind of upgrade button brought you to the pricing page (a group code such as ext-locked or news; section 4.14) and, while a page test runs, the test and version you saw. The only other counts are that Brevo counts newsletter opens and link clicks anonymously (section 4.14), that the public pages of our website <code>sanphamwin.com</code> count visits with Google Analytics 4 once you agree in its cookie banner (its signed-in pages and the Pro server's pages do not), and that during a page test our own server keeps daily totals per version of how many visitors saw a page, clicked a store link, opened the pricing page and created or paid an order, with no visitor or account in them (section 8). Watchlists (section 4.16) are your own local records, not usage tracking.</td></tr>
+        <tr><td><strong>Data sold or shared with advertisers</strong></td><td>Never.</td></tr>
+      </table>
+    </div>
+
+    <!-- 3. Data We Do NOT Collect -->
+    <div class="card" id="not-collected">
+      <h2>3. Data We Do NOT Collect</h2>
+      <p>We want to be explicit: Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày does <strong>not</strong> collect, transmit, or store on any external server the items below. Free features send us nothing, except a bug report you choose to send (section 4.22) and the numeric ID of a TikTok Shop clip that will not play because your network blocks the download services (section 4.9); if you use Pro, we receive only what sections 4.14 and 4.15 list.</p>
+      <ul>
+        <li>Your phone number, postal address, or any personal identifier other than the Google account ID, e-mail address and name you share when you sign in to Pro, and a Zalo number or e-mail address you choose to leave in a bug report (section 4.22)</li>
+        <li>Your TikTok account credentials, login tokens, or cookies (if you connect your TikTok account, its read tokens stay on your device; section 4.30)</li>
+        <li>TikTok video IDs or links, account handles or names, captions, hashtags, sound names, product names or comments (Pro receives numbers and session-random codes only). The exceptions are the relay of section 4.9, which passes the numeric ID of a Shop clip, or of a single video you download, through our server, which neither stores nor logs it; and the AI channel analysis of section 4.29, which passes the numbers of the channel you analyse and up to 10 of its captions, filtered, through our server to Anthropic, and keeps them only until the analysis is written</li>
+        <li>Your browsing history or web activity outside the extension's features (visits to the public pages of our website are counted; section 8)</li>
+        <li>Your full IP address with your account records (we keep only its network prefix for 30 days; rate-limit counters hold full addresses for at most 24 hours, and our hosting provider's web server logs record them; see section 4.14)</li>
+        <li>Your location data (when you have agreed to Google Analytics on our website and open one of its public pages, Google Analytics estimates an approximate location from your IP address; section 8)</li>
+        <li>Card numbers, bank login details or bank balances</li>
+        <li>Any form data from websites you visit</li>
+        <li>Any data for advertising, analytics, or user profiling purposes; the exceptions are that the public pages of our website <code>sanphamwin.com</code> count visits with Google Analytics 4 if you agree, and that page tests keep daily totals per version and save the version you saw with an order (section 8)</li>
+      </ul>
+    </div>
+
+    <!-- 4. Data Collected and Used Per Feature -->
+    <div class="card" id="per-feature">
+      <h2>4. Data Collected and Used Per Feature</h2>
+      <p>Most features below process data only when you use them. The feed observer is the exception: while a TikTok tab is open it reads the feed, search, comment and profile-list responses TikTok already loaded, so Product Viewer, comment stickers and the grid tools (section 4.13) can work. It is <strong>on by default</strong>, keeps that data in the open tab, and stops when you turn off the Feed network hook switch (Settings › Advanced) and reload the TikTok tab. Each sub-section describes exactly what data is involved, where it goes, and why.</p>
+
+      <h3>4.1 Video Downloading</h3>
+      <div class="highlight">
+        <strong>Trigger:</strong> You click the "Download" button on a TikTok video.<br>
+        <strong>Data sent:</strong> The TikTok video URL only.<br>
+        <strong>Sent to:</strong> <code>tikwm.com</code>, <code>tikdownloader.io</code>, <code>tikvid.io</code>, or <code>tikmate.app</code> (third-party download service providers, tried in that order until one responds; if the file one gives for a Shop video cannot be loaded, each of the others is asked once).<br>
+        <strong>Purpose:</strong> To retrieve watermark-free download links for the video, cover image, and audio streams.<br>
+        <strong>Data NOT sent:</strong> No cookies, no account tokens, no user credentials, no browsing history, no personal data.<br>
+        <strong>Storage:</strong> The download URL and timestamp may be saved to your local download history (in Chrome local storage on your device) so you can review past downloads.<br>
+        <strong>Blocked networks:</strong> When your network blocks all of these providers, a single video you download with the button on the video or the popup's current-video download may come through our Pro server's relay (section 4.9). Bulk and channel downloads never use it.
+      </div>
+
+      <h3>4.2 Video Insight Panel</h3>
+      <div class="highlight">
+        <strong>Trigger:</strong> You open the Insight Panel while viewing a TikTok video.<br>
+        <strong>Data read locally:</strong> Publicly visible metadata from the current TikTok page — author name, caption, hashtags, sound name, and engagement statistics (likes, comments, shares, views).<br>
+        <strong>Data sent:</strong> The video URL may be sent to one of the download providers listed in section 4.1 to retrieve additional metadata not visible on the page.<br>
+        <strong>Purpose:</strong> To display enriched video insights within the extension UI.<br>
+        <strong>Data NOT sent:</strong> No cookies, no account tokens, no user credentials, no personal data.<br>
+        <strong>Storage:</strong> Insight data is displayed temporarily in the UI and is not persisted.
+      </div>
+
+      <h3>4.3 Image to Prompt / AI Analysis</h3>
+      <div class="highlight">
+        <strong>Trigger:</strong> You right-click and select "Image to Prompt" or "Select Region to Prompt".<br>
+        <strong>Data sent:</strong> The selected image or captured screen region only.<br>
+        <strong>Sent to:</strong> The AI provider <strong>you choose</strong>, through your own logged-in browser tab:
+        <ul>
+          <li>Gemini (<code>gemini.google.com</code>), OR</li>
+          <li>ChatGPT (<code>chatgpt.com</code>).</li>
+        </ul>
+        <strong>How:</strong> The extension opens or reuses the provider tab, attaches the image, submits a fixed prompt and reads the reply. The image is sent within your own signed-in session, so the provider's terms apply and the conversation may stay in your chat history unless you turn on "Delete the chat after getting the prompt".<br>
+        <strong>Purpose:</strong> To generate a reusable text prompt that describes the image.<br>
+        <strong>Data NOT sent:</strong> The extension reads no cookies, account tokens or passwords and sends no browsing history or unrelated page content. Only the image you selected is transmitted.<br>
+        <strong>No API keys:</strong> The extension does not use the Gemini or OpenAI APIs and does not ask for API keys. API keys saved by earlier versions are deleted when the extension updates.
+      </div>
+
+      <h3>4.4 Local Library (Watch History, Bookmarks, Downloads)</h3>
+      <div class="highlight-green">
+        <strong>Data stored:</strong> Watch history entries, bookmarked videos (including videos saved from the grid Analytics table with their statistics at the time of saving), and download history records.<br>
+        <strong>Storage location:</strong> Chrome's local storage (<code>chrome.storage.local</code>) on your device only.<br>
+        <strong>Purpose:</strong> To let you search, browse, copy links, and export your own CSV/JSON files.<br>
+        <strong>Data NOT transmitted:</strong> This data never leaves your browser. It is not sent to any server, including ours.
+      </div>
+
+      <h3>4.5 Extension Settings and Preferences</h3>
+      <div class="highlight-green">
+        <strong>Data stored:</strong> Your preferred playback speed, equalizer presets, blocked keywords, Auto Scroll settings, UI preferences, which first-time tips you have seen, and other extension configuration.<br>
+        <strong>Storage location:</strong> Chrome storage on your device. Switches, filters, playback and shortcut preferences use Chrome sync storage (<code>chrome.storage.sync</code>); other settings, such as the first-time tips, use Chrome local storage (<code>chrome.storage.local</code>).<br>
+        <strong>Purpose:</strong> To remember your preferences across browser sessions.<br>
+        <strong>Data NOT transmitted:</strong> The extension sends your settings to no one, including us. If Chrome Sync is on in your browser, Chrome itself copies the sync-storage settings to your Google Account and your other signed-in Chrome browsers; with Chrome Sync off they stay on this device.
+      </div>
+
+      <h3>4.6 Update Notices</h3>
+      <div class="highlight-blue">
+        <strong>Trigger:</strong> Periodically, the extension checks for update notices.<br>
+        <strong>Data sent:</strong> A simple HTTP GET request to <code>social.ongchummo.vn</code> to fetch a small JSON file.<br>
+        <strong>Data NOT sent:</strong> No personal data, no cookies, no browsing history, no device identifiers. The request contains only a standard HTTP request with no user-specific payload.<br>
+        <strong>Purpose:</strong> To notify you of new versions, important announcements, or support links.
+      </div>
+
+      <h3>4.7 Image Watermark Removal and External Video Tool</h3>
+      <div class="highlight-green">
+        <strong>Image watermark removal:</strong> Selected PNG, JPG, and WebP files are decoded and processed inside the extension on your device. The extension does not upload these images.<br>
+        <strong>Video watermark removal:</strong> The extension does not read or process a selected video. The visible video action is a normal link to <code>https://tienich.ongchummo.vn/</code>.<br>
+        <strong>Data sent by the link:</strong> None automatically. No file, token, identifier, or query parameter is appended by the extension. If you choose to use that website, its own privacy terms govern data you submit there.
+      </div>
+
+      <h3>4.8 Comment and Reply Export</h3>
+      <div class="highlight-blue">
+        <strong>Data read locally:</strong> Comment text, public author names/IDs, comment and video IDs, parent/reply relationships, timestamps, counts and sticker URLs from responses already loaded by TikTok. A bounded temporary cache supports exports opened later in the same page.<br>
+        <strong>Trigger for additional loading:</strong> Only the <strong>Collect all</strong> button starts native comment-list scrolling and reply expansion. Requests are made by TikTok's normal page in your current session; the extension does not copy or replay signed request URLs or extract credentials.<br>
+        <strong>Destination:</strong> Comments are not sent to us, download providers or AI providers; the optional purchase-intent analysis (section 4.13) reads them on your device only. JSON/CSV files are saved locally only when you select Export. Treat exported author/comment data responsibly; exported files persist until you delete them.<br>
+        <strong>Retention and control:</strong> Collection buffers remain in page memory until reload/close or cache eviction. Stop cancels further collection and keeps partial data for export. Leaving the video, hiding the tab, access denial or a collection limit stops collection with an incomplete status.
+      </div>
+
+      <h3>4.9 Subtitles and Public Shop Playback</h3>
+      <div class="highlight-blue">
+        <strong>Subtitles:</strong> The selected video's caption-track URL is fetched from a permitted TikTok CDN without account credentials. Raw captions are cached in worker memory for up to five minutes (bounded by track count); SRT/TXT exports are saved on your device. No speech recognition or external AI service is used.<br>
+        <strong>Shop playback:</strong> When Shop support is enabled, an app-only notice may trigger sending that public video's URL to the download providers in section 4.1 to obtain playable media. No comment data, cookies or tokens are sent to those providers. This cannot grant access to private, age/region-restricted videos or bypass verification.<br>
+        <strong>Shop playback and download relay:</strong> Some networks block the download providers, so every request to them fails at once. Only then, when the providers in section 4.1 have all failed for a Shop clip, or for a single video you download with the button on the video or the popup's current-video download, the extension sends that clip's numeric video ID, and nothing else (no link, channel name, caption, cookie or account), to our Pro server (<code>pro.sanphamwin.com</code>, or <code>api.sanphamwin.com</code> as section 7 describes). This works without an account, signed in or not. The server asks tikmate.app for that video ID and answers the address of the video file, which the extension then loads, or saves for a download, directly from tikmate's file server. Bulk and channel downloads, video cards and Insight never use the relay. The server never downloads the video and neither stores nor logs the video ID. To stop abuse it counts these requests per IP address in rate-limit counters (section 6), and its host's web server log records the request without its content (section 4.14). If the clip still does not play, or the download still finds no file, the extension suggests turning on secure DNS in the browser settings and, outside Firefox, the player and the download button offer a button that opens that setting.<br>
+        <strong>Request safety:</strong> A temporary denial deadline is retained in Chrome session storage to stop repeated reads after TikTok blocks access. It contains a status/time, not credentials or request headers.
+      </div>
+
+      <h3>4.10 Douyin, Durable Media Jobs and Audio Playlists</h3>
+      <p>Douyin metadata is read from selected native page responses. Media and caption reads use permitted CDN hosts without credentials. MP3 encoding runs locally using packaged code; no conversion server receives the audio. Download jobs and playlist queue/position are stored in IndexedDB; signed media URLs are not persisted with these jobs. One background audio document continues the chosen playlist while its controls are closed. Browser restart requires explicit Resume. Legacy history keys are backed up before idempotent migration and retained for rollback.</p>
+
+      <h3>4.11 Creator Collection and Analytics</h3>
+      <p>Creator collection stores observed account/video IDs, public metadata (including each video's sound name and ID and TikTok's pinned, Shop and ad flags for it), product anchors, source timestamps, collection completeness and download progress in extension IndexedDB. It collects through the native profile interface and does not replay signed API requests. Downloads use the existing media resolution workflow; a public TikTok URL may reach the providers described in section 4.1 when native media is unavailable. Selected exports remain on your device. Saved jobs survive panel closure, and uncertain download outcomes require explicit retry. Retained older analytics caches are identified as unverified and are not promoted to verified product bindings. When a scan you started completes for a channel you track, its summary figures are added to that channel's snapshots (section 4.16). Competitor channel watch keeps the channel lists you save (their names and TikTok handles) and, for each clip it scans, up to four recent view counts with their times, in extension IndexedDB on this device. One press of Start scan opens the channels of a list one after another in a window of its own and reads each like a profile scan; when TikTok refuses a request or asks for a check, the whole list stops until you press Resume. It never runs on a schedule. The lists and view counts are not sent anywhere. Tracking a clip from the results adds it to your watchlist (section 4.16), and for Super VIP the numbers of the products bound to the scanned clips are asked with the same product IDs as in section 4.17. Delete all in the Affiliate Hub also deletes these lists, view counts and scan runs.</p>
+
+      <h3>4.12 Account Cleanup and Profile/Story Privacy</h3>
+      <p>Account cleanup stores selected platform/account/entity IDs and prepared, issued, verified or unknown action results in extension IndexedDB. Scanning is read-only; native account actions run only after selection and account confirmation. Unknown results are not automatically retried. Profile/Story privacy is off by default and currently unavailable without verified production receipt evidence and a controlled owner-side test. Session-scoped rule metadata stays in browser session storage; retired Cookie/Authorization-modifying Story rules are removed. Installing a browser rule alone does not establish invisible viewing.</p>
+
+      <h3>4.13 Grid Sorter and Grid Tools</h3>
+      <div class="highlight-blue">
+        <strong>Data read locally:</strong> Video statistics (views, likes, comments, shares and saves; TikTok's exact counts when the page has them), captions, upload times, durations, media links, the sound's name and ID, whether a video is pinned, carries a TikTok Shop product link or TikTok's ad flag, the names and links of up to five tagged products, and creators' public follower, following, like and video counts, from the feed, search and profile-list responses TikTok already loads in your tab, the data TikTok embeds in the page and the counts in a profile header. This includes your own Liked, Favorites and Reposts lists when you open those tabs, even when they are private. These are the values the TikTok page reported, kept with the time it reported them; the extension does not check them with TikTok, and other scripts running in the page can change what the page reports.<br>
+        <strong>Where it stays:</strong> The data is processed in the open TikTok tab only and kept in that tab's memory until it is closed or reloaded. The extension does not store it, except videos you choose to save to your Library (section 4.4) and the numbers of the channels, videos and products you track (section 4.16), which are stored on your device, and does not send it to any third party. Only for Pro analytics, and only while you are signed in with an active Pro plan, the numbers listed in section 4.15 go to our Pro server; video IDs, links, handles, captions, hashtags, sound names and product names never leave the tab.<br>
+        <strong>Turning it off:</strong> Reading is on by default. Turn off the Feed network hook switch (Settings › Advanced) and reload the TikTok tab; grids then show no statistics, or only items TikTok embeds in the page itself, and creator counts come only from that embedded data and the profile header.<br>
+        <strong>Grid sorter (Free):</strong> Sorts the loaded cards of a profile, search, hashtag, music, effect or Explore grid by these statistics, inside the page.<br>
+        <strong>Card stats (Free):</strong> Shows these statistics, each count's share of views, the upload date and time and the duration on every card of those grids. It uses only the data above, makes no request and stores nothing. The Card stats switch in the Filters tab turns it off.<br>
+        <strong>Card signals (Pro):</strong> Marks loaded videos that do far better than the grid's typical video, shows views per hour or day since posting, and marks fast-rising videos and unusual engagement; these marks are computed on our Pro server from the numbers in section 4.15 and are not stored there. It also marks TikTok Shop videos and videos TikTok flags as ads, from the data above, inside the page. Without an active Pro plan no request is sent and no mark is shown. The Card signals switch in the Filters tab turns it off.<br>
+        <strong>Highlight frames (Pro):</strong> Frames fast-rising videos with a solid line and ads with a dashed line, from the same marks. The Highlight frames switch in the Filters tab turns it off.<br>
+        <strong>Quick download buttons (Free):</strong> Buttons on each card download its sound, cover or photos, or video. They act only when you click one: that video's public TikTok URL is then sent to the download providers in section 4.1 to find the media, and the files are saved through Chrome's downloads. Nothing is sent before a click. The Quick download buttons switch in the Filters tab removes them.<br>
+        <strong>Grid analytics:</strong> A toolbar button opens a table of the videos already loaded in the tab, built only from the data above. Its basic columns, filters, sorting and a CSV of those columns are Free and are created on your device only when you click an export button. The Pro columns (comparison with the grid, speed, rising and unusual marks) come from the same Pro server answers as card signals; product names and links in the table and in CSV files are Pro and stay on your device. The Posting time and Hashtags &amp; sounds tabs are Pro and are computed on our Pro server from the numbers and codes in section 4.15; the By upload date tab is Pro and is computed in the page.<br>
+        <strong>Sound links and counts:</strong> In the tables that list a channel's videos, each video links to its sound's TikTok or Douyin page, and a button reads how many videos use each sound shown. It acts only when you press it: a separate window then opens the page of each of those sounds in turn, at most 100 per press, with a pause between pages, reads the count from what that page loaded and closes when it is done. These are ordinary visits from your browser, so TikTok or Douyin sees them as if you had opened the pages yourself. It stops if the site asks for a verification or refuses a request, or if you close the window, and it never starts by itself or on a schedule. The counts are kept in your browser's memory until the browser closes and are never sent to our servers.<br>
+        <strong>Channel summary (Pro):</strong> On a creator's Videos tab, a strip above the grid shows that channel's numbers and a KOC reference score for the videos already loaded in the tab. They are computed on our Pro server from the numbers in section 4.15 (views, likes, comments, shares and saves, hours since posting, the weekday and hour of posting in your time zone, whether a video is pinned, a TikTok Shop video or an ad, and the creator's follower count as a number) and are not stored there; the creator's handle and name and the video IDs never leave the tab. Without an active Pro plan no request is sent and no number is shown. Track channel adds the channel to your watchlist; for a tracked channel the strip then stores one snapshot per visit and shows the change since your last view (section 4.16). The Channel summary switch in the Filters tab turns it off, visit snapshots included.<br>
+        <strong>Niche summary (Pro):</strong> On TikTok search results (the Top and Videos tabs), a panel summarises the videos already loaded in the tab (median views, the share of recent, TikTok Shop and ad videos, distinct creators, the most linked products and the most used hashtags) and labels how crowded the niche looks. The label and numbers are computed on our Pro server from the numbers and codes in section 4.15 (views, hours since posting, the Shop and ad markers, and codes for each video's creator, linked products and hashtags) and are not stored there; video IDs, handles, captions, hashtag text, product names and links never leave the tab, and product names and links are matched back to their codes inside the tab. Without an active Pro plan no request is sent and no number is shown. The Niche saturation on search switch in the Filters tab turns it off.<br>
+        <strong>KOC finder (Pro):</strong> On TikTok search’s Users tab, reads the public account fields in the user-search response TikTok already loads (username, follower and like counts and the verification label; the nickname is read from the page) and keeps them in that tab’s memory. Account cards show a follower tier and, only for channels you opened yourself in that tab or track, the KOC score, typical views, Shop share and health from the channel summary (section 4.15); profiles are never opened automatically. Track adds the account to your local watchlist (section 4.16) only after you agreed in the Affiliate Hub and pressed it. A CSV is created on your device only when you press Export. Without an active Pro plan only a blurred sample is shown and no request is sent. The KOC finder switch in the Filters tab turns it off.<br>
+        <strong>Channel report (Pro):</strong> On a channel's own Videos tab, “Export report” in the channel summary passes that channel's loaded videos (their counts, upload times, captions, cover links, sound names and IDs and linked product names) and its follower count once, inside Chrome, to a report page of the extension; it waits at most an hour in Chrome's session storage, which the page reads once and deletes. Each video the report lists links to its sound's TikTok page. The Affiliate Hub can open the same report for a tracked channel from its latest profile scan (section 4.11). The page asks our Pro server for the channel summary, the per-video marks and the posting-time heatmap with the numbers in section 4.15 only; captions, covers, sounds and products never leave your device, and covers are fetched from TikTok's image servers. Save PDF uses Chrome's print window; Save PNG creates the image on your device. Without an active Pro plan no report is made and no request is sent. Reports are not made in incognito windows.<br>
+        <strong>Purchase-intent analysis (Pro):</strong> In the popup's comments panel, Analyse sorts the comments you already collected (section 4.8) on your device into groups such as price, where to buy, stock, shipping, contact, suitability, buyers who already use the product, complaints and doubts that the product is genuine or the promotion honest, using keyword lists from the signed settings file (section 4.14) and any keywords you add yourself. It shows counts, shares and example comment texts without author names; exports then gain an intent column. Comment texts, IDs and authors never leave the tab. For the quality caution only two numbers go to our Pro server (section 4.15): how many comments were analysed and how many complain or doubt the product or its promotion; they are not stored there. Your own keywords are stored in Chrome local storage and in settings backups you export. Without an active Pro plan nothing is analysed and no request is sent.<br>
+        <strong>Batch actions (Pro):</strong> In that table you can select up to 50 videos and download their videos or sounds, or save them to your Library. Each download sends that video's public TikTok URL to the download providers in section 4.1, one at a time and only after your click; files are saved through Chrome's downloads. Saving stores each video's link, caption, author, sound name, hashtags and its statistics at that moment in your local Library. Nothing is sent to us.
+      </div>
+
+      <h3>4.14 Pro Account</h3>
+      <div class="highlight-blue">
+        <strong>Optional and paid:</strong> Pro is an optional paid plan sold on <code>https://pro.sanphamwin.com</code> by the seller named there (section 14). Every free feature works without it.<br>
+        <strong>Notice and consent:</strong> Before the first sign-in, the extension's Pro account page explains what is sent and asks you to agree. Your agreement (the notice version and the time) is recorded in the extension's background storage (IndexedDB of its service worker) on that computer; after you confirm the device on the server's "Cho phép thiết bị này dùng Pro?" page, each device bound to your account is recorded in your account's activity history.<br>
+        <strong>Sign-in:</strong> Pressing Sign in opens Google's own sign-in window (<code>chrome.identity.launchWebAuthFlow</code>). From Google's answer our server keeps your Google account ID, your verified e-mail address and your name (scopes <code>openid email profile</code>) and nothing else. We never see your Google password and get no access to your Google data.<br>
+        <strong>Device:</strong> The extension creates a key pair that cannot be exported from this browser. The server keeps its public part, a device ID derived from it, a label such as "Chrome · Windows", and when the device was bound and last used, so that one Google account uses Pro on one computer at a time (switching back and forth between your 2 most recently used devices does not use a switch, up to 3 times per day; a new device uses 1 of 3 switches per rolling 30 days).<br>
+        <strong>Sessions:</strong> The extension keeps a 10-minute access token and a 60-day refresh token in its own IndexedDB, never in storage that web pages or content scripts can read. The server stores refresh tokens and web-page session cookies only as hashes.<br>
+        <strong>Plan, orders and payments:</strong> The server keeps your plan expiry, each order (code, package, amount, the discount code used and the package’s list price, the order source, status, dates) and each bank transfer that SePay reports for it: amount, transfer content, bank reference and the notification as SePay sends it, which can include the bank's description of the transfer and so the sender's name. We never receive card numbers or bank login details. The order source is a group code for the kind of upgrade button you clicked to reach the pricing page, for example ext-locked for a locked Pro button in the extension or news for the newsletter; it never names a feature, article, product or video. The pricing page keeps it in a first-party cookie for 7 days, the next order you create saves it, and it is used only to count which buttons lead to orders. While a page test runs (section 8), an order also saves the tag of the test and version you saw, such as aa1.b: from the pricing link's first-party cookie <code>tde_ab</code> (7 days, cleared by your next order) or, for a VIP order during a test of the extension, from the record that your account was shown that test (section 8); it is used only to count paid orders per version.<br>
+        <strong>E-mail:</strong> Your e-mail address is shown on your account page and used to send payment receipts, one reminder when an order stays unpaid for an hour, and reminders three days before and on the day paid Pro or VIP ends (naming a running discount, if any). Every reminder has a link that turns reminders off, and the account page has the same switch; receipts are always sent. Receipts and reminders are sent from noreply@sanphamwin.com through the e-mail service Resend, which delivers them and does not count their opens or clicks. The server keeps whether you turned reminders off, the random code of that link, and a copy of each reminder until the account is erased. A copy of each receipt is kept with the payment records. The newsletter is separate and off until you choose “Đồng ý nhận bản tin” on the account page: at most two advertising mails every 30 days (subject starting with [QC]) about new guides and videos and products worth a look, sent from a sanphamwin.com address through Brevo. Brevo counts opens and link clicks of newsletter issues anonymously: the counts are not linked to you or your e-mail address, and receipts and reminder e-mails are not counted. Every issue has a link that turns the newsletter off, and the account page has the same switch; turning it off does not change reminders. The server keeps whether you subscribed, when you last changed it, which version of the consent text you accepted, and a copy of each issue sent to you until the account is erased.<br>
+        <strong>Signed settings:</strong> The extension downloads a signed settings file (plan state, feature switches, a list of generic hashtags, the keyword lists of the purchase-intent analysis and, while a test of the extension runs, which version of the tested screens your account gets; section 8). Each copy carries a random ID recorded with your account and device so leaked copies can be traced; these records are kept for at most 180 days and are deleted with your account.<br>
+        <strong>Abuse prevention:</strong> For each account and day, the server keeps the network prefix of the IP address used for signed-in requests to the Pro server (Pro analytics, settings and product data; IPv4 /24, IPv6 /48), the hours of use and request counts, for 30 days. For the Pro hot product lists it also keeps, for the current day only, the times of your latest list requests (to the millisecond, without the niche or products asked for), to tell a script asking on a fixed timer from a person; when the requests come on such a timer, the lists close until the end of that day and an abuse flag is raised. These times are deleted the next day and with your account. An abuse flag raised from them is deleted 180 days after it is handled, and every flag is deleted with your account. Full IP addresses are held in rate-limit counters for at most 24 hours.<br>
+        <strong>What the host itself logs:</strong> The Pro server runs on shared hosting from AZDIGI in Vietnam. Its web server writes an access log of every request (full IP address, time, requested address, status, referring page and browser user agent); those logs are kept for 30 days. Our application's own log records the method, path, status and duration of each request without IP addresses, e-mail addresses or tokens, and is kept for 30 days.<br>
+        <strong>Activity:</strong> Device sign-ins, switches, sign-outs and deletion requests are listed on your account page.<br>
+        <strong>Deleting your account:</strong> On <code>https://pro.sanphamwin.com/account</code>, "Yêu cầu xóa tài khoản" signs out your device at once. After 30 days the server erases your e-mail address, name, Google account ID, devices, tokens, activity history, signed settings records, abuse flags, reminder setting and reminder e-mails; newsletter choice and newsletter e-mails; signing in again before then cancels the request. Orders, payment records and receipt copies are kept for as long as accounting and tax law requires, linked only to an anonymous account number; your e-mail address is removed from the receipt copies.
+      </div>
+
+      <h3>4.15 Pro Metrics</h3>
+      <div class="highlight-blue">
+        <strong>Trigger:</strong> Only while you are signed in with an active Pro plan, when a Pro mark, column or tab on a TikTok grid needs an answer, when you press Analyse in the comments panel, when the change since your last view of a tracked product or channel is shown (in the product panel or the channel summary on TikTok, or in the Affiliate Hub's Products, Channels and My channel tabs), or when an account scan you started finishes for a channel you track. Free use sends no metric request.<br>
+        <strong>Data sent:</strong> For each loaded video: views, likes, comments, shares and saves, hours since posting (measured from the start of a five-minute clock step), whether it is pinned, a TikTok Shop video or an ad, the creator's follower count as a number, and the recent views per hour the extension observed. For the Posting time and Hashtags &amp; sounds tabs, and for the golden posting hours of the channel summary: the weekday and hour of posting in your time zone, and codes for up to 30 hashtags and the sound of each video. For the niche summary on search results: codes for each video's creator, up to 5 linked products and up to 30 hashtags (generic tags such as #fyp left out). For the comment quality caution: the number of comments analysed and the number of them that complain or doubt the product or its promotion (two numbers, no comment text). For the change since your last view of a tracked product: the hours between the stored snapshot and the view it is compared with (counted in five-minute steps), the stored and current sold counts (with the range a rounded count such as "1.2K" stands for) and, only when both are in the same currency, the stored and current prices; the product itself is sent only as a code. For the change since your last view of a tracked channel: the hours between the two snapshots (counted in five-minute steps), the stored and current follower counts as numbers and whether each is exact, and, in the channel summary, codes for up to 30 newest videos of each snapshot; the channel itself is sent only as a code. For a finished account scan of a tracked channel: the same numbers for each scanned video as for the channel summary, without the follower count.<br>
+        <strong>Codes instead of identifiers:</strong> Each video, creator, tracked channel, product, hashtag and sound is replaced by a code computed with a random key (salt) that the extension creates for the browser session and never sends; the codes change when the browser session ends. The server cannot turn a code back into a video, creator, channel, product, hashtag or sound.<br>
+        <strong>Data NOT sent:</strong> Video IDs or links, account handles or names, captions, hashtag or sound text, product IDs, names or links, currencies, comments, cookies and TikTok tokens.<br>
+        <strong>On the server:</strong> The numbers are used to compute the answer (tiers, multiples, speeds, rising and unusual marks, posting-time and hashtag/sound comparisons, the comment quality caution, the change of a tracked product's sold count and price, the follower change and new videos of a tracked channel) and are then discarded; request bodies and answers are not stored or logged. Only the daily counts in section 4.14 remain.<br>
+        <strong>TikTok:</strong> The server never contacts TikTok, and Pro makes no additional request to TikTok.<br>
+        <strong>Network required:</strong> Pro analytics need the Pro server. When it cannot be reached or is busy, Pro marks are not shown; the free statistics stay.
+      </div>
+
+      <h3>4.16 Watchlists and Local Snapshots</h3>
+      <div class="highlight-blue">
+        <strong>What is stored:</strong> The channels, videos and products you choose to track in the Affiliate Hub, and their public numbers each time TikTok's page shows them in your tab (followers and channel figures, video views, likes, comments, shares and saves, product price, sold count, rating and reviews), each dated by when TikTok's page reported it. For tracked items this includes other people's public TikTok data: channel handles and nicknames, and the captions and author handles of tracked videos. No comments, commenter names, images or contact details are stored; a tracked video keeps only the link to its cover picture on TikTok's image servers, refreshed by newer snapshots.<br>
+        <strong>Consent:</strong> Asked in the extension's Affiliate Hub before anything is saved; buttons on TikTok pages only open that page. Your agreement (its version and time) and a change marker that tells open TikTok tabs to refresh are kept in Chrome local storage.<br>
+        <strong>Pro:</strong> Adding items, recording new snapshots and importing an export need an active Pro plan. Without one, nothing new is recorded, and items already stored stay listed, exportable and deletable.<br>
+        <strong>When nothing is recorded:</strong> No snapshot is saved while the Feed network hook switch (Settings › Advanced) is off, or from incognito windows; nothing is collected in the background and no page is opened automatically.<br>
+        <strong>Product tracker:</strong> For products you track, the price, sold count, rating and review count shown when you open the product card are stored (reads close together are merged into one snapshot), dated by the time of that read, with the commission rate, selling price and sample price you type. Nothing is stored while the Feed network hook switch is off. The commission calculator keeps its values out of reach of TikTok's page scripts, although, as on any web page, the page can observe keys while you type them. The extension never opens a product page by itself.<br>
+        <strong>Channel snapshots:</strong> For a channel you track, the channel summary stores one snapshot per visit to its Videos tab (visits close together are merged), dated by when TikTok's page reported the numbers: its follower, following, like and video counts, the summary figures our Pro server computed for the loaded videos, and the IDs of up to 30 newest videos. When an account scan you started finishes for a tracked channel, its summary figures are added the same way, dated by the newest video it read. Nothing is stored while the Feed network hook switch is off or from incognito windows, and channels you do not track are never touched.<br>
+        <strong>Video watchlist (Pro):</strong> Videos you track from the analytics table, the video information panel or a link pasted in the Affiliate Hub get a snapshot of their views, likes, comments, shares and saves when a TikTok tab you opened loads them, at most one per video every 30 minutes and dated by when TikTok's page reported the numbers; nothing is fetched in the background. The Hub's Tracked videos tab shows the views per 24 hours and per hour computed on your device from those snapshots, and for its “taking off” mark sends our Pro server the numbers in section 4.15 (counts, hours since posting and recent views per hour), never the link, caption or author.<br>
+        <strong>Competitor watchlist:</strong> The Affiliate Hub's Channels tab lists your tracked channels and compares 2 to 4 of them side by side. Comparisons and CSV files use only stored snapshots and are created on your device; the follower change since the earlier snapshot comes from our Pro server (section 4.15). Figures that came from an imported file are marked as imported, not as a new Pro result.<br>
+        <strong>My channel (Pro):</strong> The Affiliate Hub's My channel tab shows one tracked channel you pick as your own, from its stored snapshots, with the follower change since the earlier snapshot from our Pro server (section 4.15). The pick and the follower and videos-per-week goals you type stay in extension storage on your device and are never sent.<br>
+        <strong>Marketplace links:</strong> Search links to Shopee, Lazada and 1688 are built on your device from the product name and open only when you click one; that site then receives the name as a search term.<br>
+        <strong>Where it stays:</strong> Extension IndexedDB on this device. Only for the change since your last view of a tracked product or channel (Pro) do its stored and current numbers (sold counts and prices; follower counts and codes for its newest videos) go to our Pro server, under session codes (section 4.15); nothing is sent to third parties.<br>
+        <strong>On TikTok pages:</strong> Buttons and summaries the extension adds to a TikTok page are part of that page, so scripts running on it can read what they show, for example that you track a channel.<br>
+        <strong>Retention:</strong> Until you remove it; at most 365 snapshots per item, oldest removed first; uninstalling removes it.<br>
+        <strong>Your controls:</strong> Export JSON or CSV, import a JSON export, remove one item, turn tracking off (stored data is kept) or delete all tracking data in the Affiliate Hub. Settings backups you export from the Library include the tracking data, and restoring one adds the items and snapshots that are missing, only after you agreed and while Pro is active.<br>
+        <strong>Not usage tracking:</strong> This is your own watchlist, not analytics about you (see section 8).
+      </div>
+
+      <h3>4.17 Super VIP and VIP Product Data</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Accounts the owner granted Super VIP in the admin console, and accounts with the VIP plan. Super VIP is a paid plan sold by contacting Ông Chú MMO directly, not through the extension or the Pro checkout; after payment the owner grants it to your account in the admin console. Free accounts send no product IDs; Pro accounts send them only for the LIVE pinned product card (section 4.23) and for the product panel on TikTok, up to a daily number of products (see “Pro product panel” below).<br>
+        <strong>VIP:</strong> VIP is a paid plan you buy yourself on the Pro pricing page by bank transfer, like Pro. A VIP account sends the same product IDs and, when it checks a product, the same page and video numbers as Super VIP, within VIP’s own daily limits, which our server checks on every request. VIP cannot save its own product data key. Besides the daily counts below, the server keeps one daily total of the supplier reads all VIP accounts needed together, with no link to any account, for 90 days. Everywhere else this policy says what Super VIP sends, sees or keeps, the same holds for VIP.<br>
+        <strong>Trigger:</strong> When you press the button that loads product numbers in the account workspace or the Affiliate Hub, open the Affiliate Hub’s product tab (for the products you track), open a product card, or check a product. A reading newer than a tracked product’s last record is also kept in that product’s tracking history on your device.<br>
+        <strong>Data sent:</strong> The TikTok product IDs of those products, as digit strings, with your sign-in token. When you check a product, also the numbers its product page shows (prices, sold count, stock, rating, review and star counts, shop rating and shop scores, shipping fee), its category code, and for videos of that product already loaded in your tab: views, the creator's follower count, hours since posting, whether it is marked as an ad, and a small number that only tells this request's channels apart. No video IDs or links, channel names, captions, comments or product names. Newer extension versions also send a small number naming the answer format they show. The check is scored when you ask; of its inputs only the review count is kept (see below).<br>
+        <strong>Data source:</strong> Our Pro server may pass the product IDs to a third-party product data supplier to read public product numbers: shop name, prices, commission rate, sold count and whether it is in stock. Your Google account, device and anything else stay on our server.<br>
+        <strong>Stored on our server:</strong> The public product numbers by product ID and time, with no link to any account, so a later reading can show the change in sold count, price and commission; the review count a product page showed when a product was checked, by product ID and hour, so a later check can see how fast new reviews arrive; daily counts of how many product IDs each account looked up and how many supplier reads they needed (no product IDs). Readings are kept up to 180 days, the daily counts 90 days. The server also keeps a daily count of each account's product checks (no product IDs) for 90 days to stop abuse.<br>
+        <strong>On your device:</strong> The answers are kept in extension storage for up to six hours.<br>
+        <strong>Your own key (optional):</strong> If you save your own product data key on the Pro account page, it is sent once to our Pro server, kept there encrypted against your account and used only for your own product lookups and checks, with the same product IDs as above. It is never shown again, sent back to the extension or shared; only its last four characters are shown. It is deleted when you remove it, when Super VIP ends or when your account is erased.<br>
+        <strong>Pro product panel:</strong> A Pro account without Super VIP or VIP that opens a video’s product panel on TikTok sends that one product’s ID, as above, for its numbers, its check and its market numbers, up to a daily number of products; a check runs by itself when the panel opens. Each answer carries a short code for that product and that day, kept in Chrome session storage, so opening the same product again that day, in the same browser session, counts nothing more. The server keeps only a daily count of these products per account (no product IDs), 90 days. No fresh supplier reading is asked for these products and no own key is used.
+      </div>
+
+      <h3>4.18 Daily Hot Products</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Pro accounts (Super VIP sees a longer list). Free accounts ask for no list and see a sample; a signed-in Free account still gets the live updates below.<br>
+        <strong>Trigger:</strong> When you open the daily hot products in the Affiliate Hub or the popup, or pick a niche there, and when a video’s product panel shows on TikTok (the list of every niche, at most once per page; a list already kept on your device is used first).<br>
+        <strong>Data sent:</strong> The niche you picked (a short name such as “skincare”) with your sign-in token. Nothing from your TikTok tabs, no product IDs, no channel names, links or captions.<br>
+        <strong>How the list is made:</strong> Once a day our Pro server reads a third-party product data supplier’s public results for a fixed list of niche keywords (the best sellers and the newest products), also takes in products that our own market research finds and reads their public numbers from the same supplier, reads the products seen there in the last two weeks again regularly, and ranks products by how much their sold count rose since the previous reading. It never contacts TikTok and uses no account’s own lookups.<br>
+        <strong>Stored on our server:</strong> The public product numbers of those results (title, shop name, prices, commission rate, sold count, stock and image link) by product ID and time, which niche each appeared in, and how many shops sell the same item, with no link to any account. Kept up to 180 days, like the readings in section 4.17. The server also keeps a daily count of each account's hot product requests (no product IDs) for 90 days to stop abuse.<br>
+        <strong>On your device:</strong> The list is kept in extension storage for up to six hours. Product pictures load from the supplier’s image address when the list is shown.<br>
+        <strong>Live updates:</strong> Over the list in the Affiliate Hub, on its Overview card and in the popup, the extension shows how the product data moves right now: how many product readings our Pro server took in the last hour and the last 24 hours, its latest rounds of readings with their largest niches, when the lists were last ranked and how many products came onto the win lists today. These counts are the same for every account and name no product; the home page of the Sản Phẩm Win website shows the same reading counts to anyone, and the count of products new today is shown only to signed-in accounts. For them, while the hub's list is on screen, when its Overview card is shown, or while the popup is open, the extension sends a request with your sign-in token and nothing else, about once a minute, for any signed-in account (Free too); a signed-out extension sends none. The server only counts these requests per account per minute to stop abuse. The list itself says, for the products it shows, when their numbers were last read and which are new on the win lists today; that comes with the list and sends nothing new. While the hub's list is on screen, a Pro account also asks about every two minutes for the newer numbers of the products that list already shows, so their cards update where they stand: the request carries your sign-in token, the niche's short name and the time of the newest reading the list holds, and nothing else. The answer holds only products of your own list read since then, each with its price, commission rate, sold count, stock, when it was read and its rounded market numbers, and they replace the older ones in the list kept on your device. The server only counts these requests per account per minute and per day to stop abuse. A newer list is asked for only when you press the button that offers it.<br>
+        <strong>Products to think twice about:</strong> Below the lists, the Affiliate Hub, the Sản Phẩm Win web app and its public niche pages may show a few products that are still bought but whose market is turning, each with its reason in words (such as declining from last week or crowded with sellers), without numbers. Our Pro server picks them from the same readings; showing them sends nothing new from your device. The server keeps each day’s list (product ID, niche and reason) and which products were on the hot lists each day, with no link to any account, for up to 30 days.<br>
+        <strong>Market numbers:</strong> Cards may also show a product’s market numbers (a label in words, orders, creators, click and add-to-cart figures and small charts), estimated and rounded on our Pro server; showing them sends nothing new from your device (a product check, by Super VIP or in a Pro product panel, asks for the checked product’s numbers with the same product ID as in section 4.17); customers see both the exact creator count and its range, and they are kept in extension storage for up to 30 minutes. For Super VIP, the analytics table of loaded videos also shows the sold count and a creator range of the products its videos link, asked with the same product IDs as in section 4.17. A product check also uses the checked product’s market numbers, rounded, for what its page and the loaded videos do not tell, and then says the verdict is a rough automatic estimate when little is known. When a Super VIP user presses Check on a product without market numbers, or a product check (by Super VIP or in a Pro product panel) is made on a product our own market research has not read in the last day, its product ID is put on a short list for our own market research to read at once: the product ID, when it was asked and when it was read, with no link to any account, kept up to 3 days. Only products a product lookup has already found can be checked. How many checks each account makes per day is kept as a count only, like the other daily counts.<br>
+        <strong>Promoting videos:</strong> With the market numbers, cards, a video’s product panel on TikTok and the Sản Phẩm Win website may list up to 10 public TikTok videos promoting the product that had the most views in the last 7 days: each video’s ID (to open it on TikTok), a small cover image, caption, views (rounded), posting date and whether it was promoted as an ad. Our market research reads this list from public market data; nothing in it comes from your device or account. To show the covers, when the list comes into view it sends our server the product ID, the IDs of the listed videos and, for Pro without Super VIP, a daily code our server gave for that product, with your signed-in request; the server only counts these requests per account per day and per hour and keeps no record of which products or videos you opened. Our server keeps the newest list per product ID, with no link to any account, for up to 35 days, and keeps the small covers only while their video is listed, deleting the rest automatically twice a day. Opening a video takes you to TikTok.
+      </div>
+
+      <h3>4.19 Channel Health and AI Channel Review</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Pro accounts. Free accounts see a blurred sample and send nothing.<br>
+        <strong>Channel health:</strong> The channel summary (section 4.13) also shows a channel health score with a status, the recent trend of views, the level of each part and tips. Our Pro server computes them from the same numbers as the rest of the summary (section 4.15) and stores none of them; nothing more is sent for it.<br>
+        <strong>AI review trigger:</strong> Only when you press “Ask AI” in the channel summary on a creator’s Videos tab, after you turned AI reviews on and picked Gemini or ChatGPT on the Pro account page. Nothing runs in the background.<br>
+        <strong>Data sent to the AI tab:</strong> The figures of that channel already loaded in the tab: the summary numbers, the health result, and for up to 40 recent videos their views, likes, comments, shares, saves, length, days since posting and the pinned, TikTok Shop and ad markers; plus the captions of up to 10 of its videos (the ones with the most and the fewest views), with links, e-mail addresses and phone numbers removed. The channel’s handle and name, video IDs, links and comments are never sent.<br>
+        <strong>Where it goes:</strong> Only to the Gemini or ChatGPT tab in your browser where you are signed in with your own account; the extension types the request into that tab and reads the answer back, as it does for Image to Prompt (section 4.3). Nothing goes to our Pro server. The request comes from a template in the signed settings file (section 4.14). The conversation stays in your AI account under that provider’s own privacy policy.<br>
+        <strong>Kept:</strong> The review is shown in the channel summary and kept only in that tab’s memory until you leave the channel. Your choice of AI is stored in extension storage until you turn AI reviews off on the Pro account page.
+      </div>
+
+      <h3>4.20 Invite a Friend</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Any signed-in account. The invite link is https://pro.sanphamwin.com/r/ followed by the account’s invite code.<br>
+        <strong>Stored on our server:</strong> Our Pro server keeps each account’s invite code, and for each invitation who invited whom, when, its status (pending, rewarded, revoked or not applicable), the order that rewarded it and the days given. Each side sees the other only as a masked name (first and last letter of the name). These records are kept while either account exists, like other billing records.<br>
+        <strong>Cookie:</strong> Opening an invite link stores the invite code in a cookie of pro.sanphamwin.com for 30 days, so the invitation can be matched when you sign in or place an order on that site. It holds the code only.<br>
+        <strong>Self-invitations:</strong> To refuse self-invitations, the server checks whether the two accounts ever used the same device key; nothing new is collected for it.<br>
+        <strong>On your device:</strong> The extension stores on your device when the invite chip on TikTok pages last showed or was hidden, and the reward days you have already been told about. Nothing from your TikTok tabs is sent for invitations.<br>
+        <strong>Share images:</strong> Pro accounts can make a picture from My channel or from a channel report. It is drawn on your device from figures the page already shows (the follower gain, goal progress or total, or the views of the report’s videos) and is saved or copied only when you press Download or Copy; the channel name appears only when you tick it. The corner shows your account’s existing invite code and a QR code of your invite link with ?from=share, so the seller can count orders that came from shared pictures; making the picture sends nothing.
+      </div>
+
+      <h3>4.21 AI Script Studio</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Pro accounts that turned AI reviews on (section 4.19 consent). Free accounts see a blurred sample and send nothing.<br>
+        <strong>Trigger:</strong> Only when you press “Write scripts” in the script studio, opened from the analytics table, the video information panel, the product panel’s affiliate tools or a hot product card. Opened from a video page, the studio first offers two optional steps: getting the video’s subtitles and reading the buyers’ questions from comments you collected; each step runs only when you press its button, and its data is used only while you tick its box.<br>
+        <strong>Data sent to the AI tab:</strong> For a video: its caption, hashtags, sound name, length, view, like, comment, share and save counts and the linked product name. For a product: its name, price text, sold count, rating, shop name and commission rate. When you tick “Use the video’s words”, also that video’s subtitle text (timings and tags removed, at most 2,000 characters). When you tick “Use the buyers’ questions”, also up to five question topics (such as price or shipping), each with at most two short buyer comments of up to 160 characters, read on your device from the comments you collected for the video open in that tab. Links, e-mail addresses, @mentions and phone numbers are removed; the account name, video IDs, commenter names and all other comments are never sent. Moving to another video drops what was fetched, and in a private window neither step is offered and neither is sent.<br>
+        <strong>Where it goes:</strong> Only to the Gemini or ChatGPT tab where you are signed in with your own account, as for the channel review (section 4.19); nothing goes to our Pro server. The request comes from a template in the signed settings file.<br>
+        <strong>Kept:</strong> The scripts, the voice-over of each script when you pick the Adam voice, and the suggested captions are shown in the dialog only. “Save to Library” stores them as a note of that video in your Library on this device (section 4.4).
+      </div>
+
+      <h3>4.22 Bug Reports</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Anyone; no account is needed.<br>
+        <strong>Trigger:</strong> Only when you open “Báo lỗi” (Report a bug) in the extension panel, write what went wrong and press Send. Nothing is reported automatically.<br>
+        <strong>Data sent to our Pro server:</strong> What you write (10 to 2,000 characters), the area and the activity you pick (such as “watching a video with a Shop basket”) and the interface language. While “Include technical details” is ticked (the default), also the extension version, the browser name and version with the operating system, and fixed codes from this browser session, each with a count and how long ago it last happened, rounded up to five minutes: recent failed Pro requests (for example <code>hot:OFFLINE=2@15</code>), the kind of video you last watched (Shop, regular or not known) with the Shop switch on or off (<code>watch:SHOP_ON=1@5</code>), the step where a video stopped, such as no player found, a verification in the way or no block notice (<code>shop_video:NO_PLAYER=1@5</code>), where the files of a Shop video that could not be played came from: one of the download services named in section 7 or TikTok's own address (<code>shop_source:TIKMATE=1@5</code>), the step where a video download failed (for example <code>download:NET_BLOCKED=1@5</code> or <code>download_job:NETWORK=1@5</code>), and how many times a TikTok tab landed on the browser’s error page, which usually means TikTok refused the page (<code>tab_page:ERROR_VIDEO=2@5</code>). No links, video IDs, TikTok account names, captions, comments or cookies are sent. If you are not signed in, you can also leave a Zalo number or an e-mail address so we can ask you about the report: the field is optional, nothing goes unless you type it, and it is used only to reply about that report, never for marketing. If you are signed in to Pro, that field is not shown and the report goes with your sign-in token, so it is linked to your Pro account and we see your e-mail and plan and can reply.<br>
+        <strong>Stored on our server:</strong> The report, its time, the contact you left and, if you were signed in, your account and plan, for 90 days; erasing your Pro account deletes your reports. A report sent while you were not signed in is linked to no account, so erasing a Pro account does not remove it. To have a contact you left removed sooner, write to the address in section 14; removal deletes it for good from the database and from the seller’s Telegram, and database backups that still hold it are replaced within 14 days (section 6). To stop abuse, reports are counted per IP address in rate-limit counters (full address, at most 24 hours).<br>
+        <strong>Where it goes:</strong> A copy of each report, with the contact you left or, if you were signed in, your Pro e-mail and plan, is sent to the seller’s Telegram account through Telegram’s bot service, whose servers are outside Vietnam; it stays there until the seller deletes it. Do not write passwords or other private information in the report’s text.<br>
+        <strong>On your device:</strong> The codes are kept in Chrome session storage and cleared when the browser session ends; a TikTok tab in a private window notes nothing. Of the videos you watch only the last one’s kind is kept, so the codes never show how much you watch. The contact you type is sent with the report and not kept on your device. To count error pages, the extension looks only at TikTok tabs whose title is just the site’s address and runs a script there that does nothing, which the browser refuses on an error page; the page is not read, and the address only picks the code (a video page or another page) and is not kept.
+      </div>
+
+      <h3>4.23 LIVE Pinned Product (Pro)</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Pro accounts (Super VIP included). Free and signed-out accounts see a blurred card made of fixed sample products; nothing from the LIVE is read for them and nothing is sent.<br>
+        <strong>Trigger:</strong> On a TikTok LIVE page, while the “Feed network hook” switch is on, when the LIVE's own connection carries a shopping message naming the product the host pinned or the products marked as hot.<br>
+        <strong>Read in your browser:</strong> From the LIVE's room messages, only the shopping message: the pinned product's ID (and its name, price and picture when TikTok sends them), the IDs of hot products and the host's pin action. Chat, viewer and gift messages are not decoded. What to read is part of the signed Pro configuration.<br>
+        <strong>Data sent to our Pro server:</strong> Those product IDs, as digit strings, up to ten at a time, with your sign-in token, to get each product's public name, picture, price range, sold count and whether it is in stock. No room, host, link, comment or anything else from the LIVE.<br>
+        <strong>Data source:</strong> As in section 4.17, our Pro server may pass the product IDs to a third-party product data supplier to read those public numbers.<br>
+        <strong>Stored on our server:</strong> The public product numbers by product ID and time, with no link to any account, up to 180 days (as in section 4.17); a daily count of how many product IDs each account looked up (no product IDs), 90 days.<br>
+        <strong>On your device:</strong> The answers are kept in extension storage for up to six hours; the card itself keeps nothing after you leave the page.
+      </div>
+
+      <h3>4.24 Channel Advisor (Pro)</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Pro accounts (Super VIP included) while the advisor is turned on for the account. Free accounts can create channel profiles on their device but send nothing.<br>
+        <strong>Channel profiles on your device:</strong> For each channel profile, the name you type, the content topics and product niches you confirm or exclude, how you film, an optional sample budget, your goals, the tracked channel you link it to, and the latest channel health result saved when you open that channel on TikTok (its tips, sample size, follower count and video count). They are stored in IndexedDB on your device and are never sent as they are.<br>
+        <strong>Trigger:</strong> Only when you open product suggestions for one profile in the Affiliate Hub or ask for the next page. Nothing runs in the background.<br>
+        <strong>Data sent to our Pro server:</strong> A random request code made new for each request, the version of the niche list, the product niches you confirmed or excluded (short names such as “skincare”), coarse ranges of the channel's follower count and video count (never the exact numbers), the product IDs with the day codes our server gave you earlier the same day, and a page code from our server, with your sign-in token. No profile ID, channel handle or name, link, caption, comment, health result or exact number is sent.<br>
+        <strong>How suggestions are made:</strong> Our Pro server ranks products from the same daily lists as section 4.18 by how well their niche fits the profile and by market labels. It never contacts TikTok and makes no new supplier reading for a suggestion.<br>
+        <strong>Stored on our server:</strong> Nothing from the request. Only daily counts per account, as numbers: how many suggestion requests and how many different products were suggested (no product IDs), kept 90 days like the other daily counts, and how often a limit was reached, kept 30 days. While the advisor is in testing, the server also records whether it is turned on for your account and since when. Each account receives up to a daily number of different products.<br>
+        <strong>AI topic suggestions and explanations:</strong> Only when you press the button, after you turned AI on for the advisor: on a channel's TikTok page, the captions of up to 10 of its videos (links, e-mail addresses and phone numbers removed) with the niche list, to suggest the channel's topics; in the Affiliate Hub, “Why it fits” sends the profile's confirmed niche names, its health tip codes and the product's public name, price, commission, sold count and the labels shown on its card. Both go only to the Gemini or ChatGPT tab where you are signed in, as in section 4.19; nothing goes to our Pro server. Suggested topics wait for your approval; explanations are only shown, not saved.<br>
+        <strong>Kept on your device:</strong> Suggestions, the day codes and the advice history stay in IndexedDB on your device; day codes are deleted after the day and when you sign out, and advice history older than 90 days is removed. Settings backups you export include your profiles, your goals, the linked channel's handle, the counts read on that channel and the suggestions you have not reviewed; they hold no day codes, captions, links or saved results.
+      </div>
+
+      <h3>4.25 Sản Phẩm Win Website and Saved Product Sync (Pro)</h3>
+      <div class="highlight-blue">
+        <strong>Website:</strong> <code>https://sanphamwin.com</code> (Sản Phẩm Win) is our own website for Pro accounts, run by the same Pro server. You sign in there with Google; the server then keeps your session in a cookie holding a random code. An account has at most two open website sessions: signing in on a third device ends the oldest one. For each session the server stores the account, a short device label made from your browser's user agent (such as “Điện thoại · Safari”), and when it started and was last used. The website is not part of the extension and needs no extension permission. Its public pages count visits with Google Analytics 4 only after you agree in their cookie banner; the signed-in pages under <code>/app</code> do not (section 8).<br>
+        <strong>Videos:</strong> The website's home page and some of its guides show a video hosted on YouTube. Its picture comes from our own server; the YouTube player (<code>www.youtube-nocookie.com</code>) loads from YouTube only when you press Play or a link to a minute of that video, and from then on YouTube's own privacy policy applies to it.<br>
+        <strong>Looking up products:</strong> What you type in the website's search box (words of a product name, a product ID or a TikTok product link) is used for that answer only and is not stored. A name search answers each product's public numbers only for a limited number of searches a day; to keep that limit our server keeps a daily count per account of the name searches it answered with numbers (a number only: no search words and no product IDs), for 90 days like the other daily counts. For a TikTok short link (<code>vt.tiktok.com</code> or <code>vm.tiktok.com</code>) our server asks TikTok where the link points, without your cookies or any data about you, and keeps the link code with the product ID it found for up to 7 days, with no link to any account. Product details and checks use the same lookups, daily counts and rules as sections 4.17 and 4.18, shared with the extension.<br>
+        <strong>Lookup history:</strong> The website's search page lists the products you opened on the website recently, so you can open one again or compare them. This list is kept only in your browser's local storage on that device; our server does not keep it. For each product it holds the product ID, name, picture address, its price, commission and units sold with the time those numbers were read, the units sold when you opened it, when you opened it, and a code our server gave the product's page that shows your account opened that product; at most 30 products, each for up to 30 days. To keep the list's numbers current, while the search page is open it sends our server the product IDs in the list, each with its code and the time its numbers were read. The server answers the newer price, commission and units sold it holds for those products and keeps only a daily count per account of how many products it answered (a number only, for 90 days like the other daily counts), not which products were asked about. The “Xóa lịch sử” button on the search page deletes the list. It is also deleted when you sign out with the website's sign-out button, and when another account opens the website in that browser.<br>
+        <strong>Saved product sync:</strong> Off until you turn it on, on the website's account page or in the Affiliate Hub, and agree to its notice. Then the product IDs you save, with the time each was saved, are stored on our Pro server for your account, at most 300; the names and images shown next to them come from our own product records. Nothing else from your watchlists (names, labels, links, videos, snapshots, notes or commission figures) is sent, and product IDs of 8 or 9 digits stay on your device only. The extension sends changes signed with its device key (section 4.14); changes made while offline wait on your device for the same account and are never sent for another one. Unsaving a product on the website does not remove it from your local watchlist or delete its snapshots, and removing a watchlist item on your device does not unsave it on the website.<br>
+        <strong>Your choices:</strong> On the website's account page you can see and end your open sessions, turn the sync off (keeping or deleting the saved list), delete the saved list and download the list of product IDs. While your plan has ended the list is kept but not shown; it returns when you renew. Deleting your Pro account deletes the list and the agreement with the account (section 4.14). The agreement record holds only the notice version and when you agreed.<br>
+        <strong>Not stored:</strong> Search words, which products you opened on the website and the contents of requests are not stored or logged on our server; server logs count requests only. The lookup history above is kept in your browser; the product IDs it sends to read newer numbers are used for that answer only.
+      </div>
+
+      <h3>4.26 Partner Program</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Only accounts the seller invites to the partner program; there is no public sign-up. Partners earn a cash commission on the paid orders of accounts they invite, instead of invite days (section 4.20).<br>
+        <strong>Stored for the partner:</strong> The bank account holder's name, bank and account number that the partner sends the seller directly; the seller types them into the admin console. Only the seller sees them, in the admin console; the admin log keeps only the last four digits of the account number. Also stored: when the account became a partner, its rate and term, whether it is active, and each payout (amount, the bank transfer reference, an optional tax note and the date).<br>
+        <strong>Stored for each commission:</strong> The partner, the invited account, the order, the amount really received for it, the commission and its state (waiting, payable, paid or cancelled), with dates. To check for self-dealing before paying, the seller sees whether the invited account and the partner ever used the same device key, whether the bank transfer text of the order contains the partner's name, and whether the invited account was created the day it paid; nothing new is collected for these checks.<br>
+        <strong>What the partner sees:</strong> On the partner page of pro.sanphamwin.com: its invite link, how many accounts joined through it, and per month the number of paid orders, their total and the commission by state, plus its payouts. It does not see a list of orders or a buyer's e-mail, but totals are per month: when only one invited account paid in a month, that month's total is that account's purchase, and a refund lowers it. The account page also lists invited accounts with masked names (such as T***h) and whether their first plan was paid or the referral was revoked.<br>
+        <strong>Kept:</strong> While the partner program runs and afterwards as accounting records, like orders and payments. When a partner deletes the Pro account, the bank details are deleted with it; the commission lines and payouts stay without them, like receipts.
+      </div>
+
+      <h3>4.27 Pricing Page: Pro Count and Customer Words</h3>
+      <div class="highlight-blue">
+        <strong>Pro count:</strong> The pricing page on pro.sanphamwin.com may show how many customers use Pro right now: one total of accounts with an active Pro or VIP plan and at least one paid order, plus active Super VIP grants, leaving out the seller's own accounts, counted on our Pro server each time the page opens and rounded down to tens (the exact number below ten). No account, name or e-mail is shown, and the count is not stored.<br>
+        <strong>Customer words:</strong> The page may also show what customers said about Pro. The seller asks the customer first and, only after they agree, types into the admin console the display name they chose, an optional short context (such as the kind of products they sell), their words and the day they agreed. Customers do not submit words through the extension or the website, and nothing is collected from them for this. The page shows the first letter of the display name as its picture, with no photo and no rating.<br>
+        <strong>Kept:</strong> Until the customer asks for removal (through the contact in section 14) or the seller removes the words; removal deletes them for good from the database, and database backups that still hold them are replaced within 14 days (section 6). The admin log keeps only the display name, the day they agreed and when the words were added, hidden or removed.<br>
+        <strong>Demo video:</strong> A demo video served from our own server loads only when you press Play. If it is later served from YouTube or TikTok instead, that player loads from their site as the page shows it, under their privacy policies.
+      </div>
+
+      <h3>4.28 Douyin Translation</h3>
+      <div class="highlight-blue">
+        <strong>Interface labels:</strong> When you turn on “Translate Douyin labels”, fixed buttons and menus on Douyin pages are translated on your device from a list inside the extension. Nothing is sent anywhere.<br>
+        <strong>AI translation (Pro) trigger:</strong> Only when you press a Translate button in the scan results of a Douyin channel or above the comments on a Douyin page, after you turned AI translation on and picked Gemini or ChatGPT on the Pro account page. Nothing runs in the background or in a private window, and captions scanned in a private window stay out of it.<br>
+        <strong>Data sent to the AI tab:</strong> Up to 30 captions or comments per press, after removing the links, e-mail addresses, @names and phone numbers we can recognise. Channel names, commenters’ account names and video IDs are not sent.<br>
+        <strong>Where it goes:</strong> Only to the Gemini or ChatGPT tab where you are signed in with your own account, as for the channel review (section 4.19); nothing goes to our Pro server. The request comes from a template in the signed Pro configuration.<br>
+        <strong>Kept:</strong> Translations are shown on the page that asked for them and are gone when you close or reload it. The conversation stays in your AI account. Your choice of AI is stored in extension storage until you turn AI translation off on the Pro account page.
+      </div>
+
+      <h3>4.29 AI Channel Analysis (Pro)</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Pro accounts (VIP and Super VIP included) while the feature is turned on. Signed-in Free accounts see a fixed sample and send nothing. It is not offered in private (incognito) windows.<br>
+        <strong>Trigger:</strong> Only when you press “AI channel expert” in the channel summary on a channel's Videos tab and confirm. The first time, a consent box says what is sent and to whom; nothing is sent until you agree. Each confirmed press uses one analysis of your plan's monthly number, which the seller sets (at most 3 accepted in any 60 minutes, one at a time; a refused press does not count). An analysis that fails, or is cancelled because the feature was turned off before it ran, is not counted; one that was written but not opened within 60 minutes is counted, because it was run. Nothing runs in the background.<br>
+        <strong>Which channel:</strong> The channel open in that tab: your own channel or a channel you study. You say which in the confirm box.<br>
+        <strong>Data sent to our Pro server:</strong> a random request code (after a network error, your next request for the same channel within 60 minutes reuses it, so our server answers with the analysis the first request may already have started), the language, whether it is your channel or one you study, the channel's summary numbers and health result (score, status, trend and up to three tip codes), coarse ranges of its follower count and video count (never the exact numbers; the views and engagement per follower are rounded to one significant figure so they cannot give the count back); for up to 40 recent videos their views, likes, comments, shares, saves, length, days since posting (counted from the start of the day, Vietnam time) and the pinned, TikTok Shop and ad markers; the captions of up to 10 of its videos (the 5 with the most views and the 5 with the fewest), each with its views, with the links, e-mail addresses, phone numbers (Vietnamese and international forms, with +, 00 or a (0) after the country code, landlines with a bracketed area code and 1800/1900 lines, whatever spaces, dots, commas, dashes or underscores split their digits), any unbroken run of 9 or more digits and @names the filters recognise removed by the extension and again by the server with the same patterns, and cut to 300 characters; and, for your own channel only, the codes of its channel profile (the product niches you confirmed or excluded, how you film, a coarse range of your follower goal and your weekly posting goal). The channel's handle and name, links, video IDs, comments and your profile's name are never sent. Captions are written by the channel's owner and may still contain a name, hashtag or contact detail the filters do not recognise.<br>
+        <strong>Where it goes:</strong> Our Pro server passes that request, with its own instructions and words about today's product niches (how many win products and how crowded with sellers, no numbers), to Anthropic PBC (Claude API), which runs the analysis in the United States only. It does not send Anthropic your e-mail address, name or account number. The answer is checked, and the links, e-mail addresses, phone numbers and @names the filter recognises are removed from it before you see it; it is shown as plain text. The server adds up to three of today's products for each suggested niche from the lists your plan already shows (section 4.18), with their product ID, name and image; the extension shows only the names and does not keep them. The extension asks the server for the result every few seconds until it is ready.<br>
+        <strong>On our server:</strong> The request (numbers and captions) is kept in a temporary file outside the website folder only until the call to Anthropic ends, then deleted. The analysis is kept in a temporary file until your extension confirms it received it, and for at most 60 minutes; one asked for later is deleted and reported as expired. Neither is written to the database or the logs, and our database backups never contain them; the hosting provider's own backup of the whole hosting account may copy a temporary file that exists at the moment it runs, and keeps it on the provider's schedule. Our application logs record only the attempt number, outcome, HTTP status, request code, the API's error type and code, the wait the API asked for before a retry, stop reason, token counts, time taken and, on a fault, the step that failed and the exception's class name, or why a job was cancelled, never content or error messages; the hosting provider's web server logs record the address of each call, which holds the job code, and your IP address (section 4.14). The database keeps a job record without content (a random job code, the account, the request code, status, times and an error code) for 62 days, and a spending record of each analysis (job code, account, date, cost and token counts) for 400 days. When the account is erased its job records and files go, and a job not yet sent to Anthropic is not sent; the spending records stay under the anonymous account number, as orders do (section 4.14).<br>
+        <strong>At Anthropic:</strong> Anthropic processes the request for us under its Commercial Terms. It does not use API inputs or outputs to train its models unless the customer allows it, and we do not. It deletes them from its systems within 30 days of receipt or generation, except when its safety systems flag them for a Usage Policy violation (inputs and outputs then up to 2 years, classification scores up to 7 years) or when the law requires longer. See <a href="https://privacy.claude.com/">Anthropic's privacy center</a>.<br>
+        <strong>Kept on your device:</strong> Your consent; while a request is being sent, and after a network error for up to 60 minutes, its request code with a hashed code of the channel, whether it was your channel, the language and the time, so your next request for that channel reuses the code (removed when the server answers, by Delete everything in the Affiliate Hub, or when you sign in or out); and, while a job runs, a hashed code of the channel with the job code (until the result arrives, at most 60 minutes, or you sign in or out). Received analyses stay in extension storage until you delete them, sign out or sign in, for at most 90 days and at most 60 of them: their full text, which may cite the channel's numbers or quote its captions, whether it was your channel, the language, the date and the niche codes, and for an analysis of your own channel the same hashed code of the channel, so the Affiliate Hub shows your connected TikTok account's numbers (section 4.30) only beside analyses of that channel; no products and not the channel's handle or name. Older ones are removed when a new analysis is saved or the list is opened. They are listed in the Affiliate Hub under “My channels”, where each has a Remove button, and Delete everything in the Affiliate Hub removes them all; an analysis still being written is saved when it arrives. They stay when your plan ends. The captions the extension sends are never stored on your device. Clearing the extension's data or uninstalling it removes the analyses and your consent.
+      </div>
+
+      <h3>4.30 Your Channel's Own TikTok Numbers</h3>
+      <div class="highlight-blue">
+        <strong>Who:</strong> Everyone, Free or Pro; no Pro account is needed. It does not connect or read in private (incognito) windows.<br>
+        <strong>Trigger:</strong> Only when you press “Connect TikTok” in the Affiliate Hub under “My channels”. A TikTok window opens; you sign in there if you are not already signed in, and TikTok shows which permissions the extension asks for. Nothing is read unless you agree on TikTok's own page. The extension never sees your TikTok password or cookies: its requests to TikTok carry no cookies.<br>
+        <strong>Permissions asked for:</strong> Read only: your basic profile and username, your account's statistics and type, your account insights, your video list and your videos' insights, and TikTok's trending search words. The extension never asks to post, comment, reply, or run ads, and it can call only four of TikTok's tools: one for your account's numbers, one for your video list, one for Vietnam's trending searches and one for Vietnam's trending commercial music. A connection made before December 2, 2026 lacks the search permission; connect again to see the trending searches.<br>
+        <strong>Where it connects:</strong> Only to TikTok's own server for this service, <code>business-api.tiktok.com</code> (TikTok Social MCP Server). To ask for your permission the extension registers itself there once, with its name and its return address in Chrome (<code>https://&lt;extension id&gt;.chromiumapp.org/tiktok</code>). Your agreement gives the extension an access token and a refresh token; it uses them only for the read requests below, renews the access token with the refresh token when it runs out, and sends neither anywhere else.<br>
+        <strong>What is read:</strong> For your account: your username, followers, number of videos, total likes, and for each of the last 30 days the views, profile views and followers (the day's total, its change and the new followers), with the age, gender and top five countries of your audience. For your newest videos, up to 40: the video ID, posting time, the first 80 characters of the caption, whether it is a photo post, its length, views, reach, likes, comments, shares, saves, new followers, the share watched to the end, average watch time, the share of viewers still watching at each second, where the views came from, the shares of new and returning viewers and of followers, and whether it was an ad. Your display name, profile picture, covers and share links are not kept. For “Today on TikTok”: the 20 search words trending in Vietnam (asked for without personalisation, so they are the same for everyone) and up to 20 trending commercial music tracks of the last 7 days in Vietnam, each with its name, artist, length and rank; no pictures or preview links are kept.<br>
+        <strong>When it reads:</strong> Right after you connect; when you open “My channels” and the last read is older than 12 hours (6 hours for the trending searches and music; once each time you open it, and only while the page is in view); and when you press “Read again” (at most once every 10 minutes, or every 30 minutes for the trending searches and music). After a read that failed it waits 2 minutes before reading again, or 30 minutes when TikTok says there were too many reads. It never reads on a schedule or in the background.<br>
+        <strong>Where it goes:</strong> Nowhere but your screen. Nothing from this feature is sent to our Pro server, to the seller, to any AI service or to any third party; our Pro server never calls TikTok and never holds your TikTok tokens. The numbers are shown as TikTok gives them, with no score or verdict. Inside the Affiliate Hub, on your device only, they are also used in three places: your channel's numbers appear beside the saved AI analyses of that same channel (matched by the hashed channel code of section 4.29; they are not sent with an analysis request), the win list can be ordered by how well each product's usual buyers match your audience's age and gender when you turn that on (the products' buyer labels come with the win list from our Pro server; your audience never goes to it), and the trending searches are matched with the names of the win products your plan shows.<br>
+        <strong>Kept on your device:</strong> In the IndexedDB of the extension's background service worker (<code>tpt-tiktok-link</code>), which websites, TikTok's pages included, and the extension's scripts running in them cannot read: the registration (its client code and return address), the two tokens with their expiry and the permissions granted, your username, when you connected, the latest read (each read replaces the previous one; a read older than 90 days is no longer shown, and trending searches and music older than 7 days are not shown), and after a read that failed, its time and error code until a read works. While the TikTok window is open, a random check code and a one-time code verifier stay in Chrome session storage, in memory only, until the window returns or fails.<br>
+        <strong>Disconnecting and deleting:</strong> “Disconnect” asks TikTok to revoke both tokens, then deletes everything listed above from your device, also when TikTok cannot be reached; “Delete everything” in the Affiliate Hub does the same. If TikTok stops accepting the permission, the extension deletes the tokens and the numbers read with them. Uninstalling the extension deletes all of it from your device but cannot ask TikTok to revoke the tokens, so disconnect first; the tokens existed only on your device.<br>
+        <strong>The seller's pause switch:</strong> The seller can pause connecting and reading through the signed Pro settings (section 4.14). Only browsers signed in to Pro receive those settings, so the pause reaches only them; “Disconnect” always works.<br>
+        <strong>At TikTok:</strong> TikTok processes your account and the permission under its own terms and privacy policy. We are not affiliated with TikTok (section 1).
+      </div>
+    </div>
+
+    <!-- 5. Permissions Requested and Justifications -->
+    <div class="card" id="permissions">
+      <h2>5. Permissions Requested and Justifications</h2>
+      <p>Our extension requests the following Chrome permissions. Each permission is used <strong>only</strong> for its stated purpose:</p>
+      <table>
+        <tr><th>Permission</th><th>Justification</th></tr>
+        <tr><td><code>*://*.tiktok.com/*</code></td><td>Inject scripts to control the TikTok video player (speed, equalizer, Auto PiP, auto-pause) and customize the TikTok interface (clean mode, overlay removal). If you connect your TikTok account, the background service worker also reads your own account's numbers from TikTok's server <code>business-api.tiktok.com</code> (section 4.30).</td></tr>
+        <tr><td><code>*://*.tiktokcdn.com/*</code>, <code>*://*.tiktokcdn-us.com/*</code>, <code>https://*.tiktokcdn-eu.com/*</code>, <code>*://*.tiktokv.com/*</code>, <code>*://*.muscdn.com/*</code>, <code>*://*.tikcdn.io/*</code>, <code>*://*.byteoversea.com/*</code>, <code>https://*.ibytedtos.com/*</code></td><td>Access TikTok CDN resources needed for media download and playback features.</td></tr>
+        <tr><td><code>https://*.douyin.com/*</code></td><td>Run the viewing, metadata and download tools on the Douyin pages you open (section 4.10).</td></tr>
+        <tr><td><code>https://*.iesdouyin.com/*</code></td><td>Douyin's share pages, for the same tools as <code>douyin.com</code>.</td></tr>
+        <tr><td><code>https://*.douyinvod.com/*</code>, <code>https://*.zjcdn.com/*</code>, <code>https://*.douyinpic.com/*</code>, <code>https://*.byteimg.com/*</code>, <code>https://*.pstatp.com/*</code>, <code>https://*.amemv.com/*</code></td><td>Douyin media and image servers: load the videos, audio, covers and captions you play or download from Douyin, without credentials.</td></tr>
+        <tr><td><code>https://tikwm.com/*</code></td><td>Fetch watermark-free video download links when you request a download.</td></tr>
+        <tr><td><code>https://www.tikwm.com/*</code></td><td>The same download provider at its www address.</td></tr>
+        <tr><td><code>https://tikdownloader.io/*</code></td><td>Alternative download provider for fetching video download links.</td></tr>
+        <tr><td><code>https://tikvid.io/*</code></td><td>Alternative download provider for fetching video download links.</td></tr>
+        <tr><td><code>https://api.tikmate.app/*</code></td><td>Alternative download provider for fetching video download links.</td></tr>
+        <tr><td><code>https://tikmate.app/*</code></td><td>The same provider's download address that its links point to.</td></tr>
+        <tr><td><code>*://gemini.google.com/*</code>, <code>*://chatgpt.com/*</code></td><td>Run Image to Prompt in your logged-in provider tab — upload the selected image to the provider tab and read the resulting prompt.</td></tr>
+        <tr><td><code>scripting</code></td><td>Run the extension's own scripts and styles in a tab: its page tools on TikTok and Douyin pages, the card of a right-click image command on the page where you use it, and the AI features that work in your own signed-in Gemini or ChatGPT tab. When the extension is installed or updated, its main page tools are also loaded again, without any action from you, in the TikTok and Douyin tabs that were already open, so they work there without a reload; they do nothing there that they do not do on a page you open afterwards. For a bug report's technical details it also runs a script that does nothing on a TikTok tab whose title is just the site’s address, to tell whether the tab shows the browser's error page (section 4.22).</td></tr>
+        <tr><td><code>storage</code></td><td>Save your settings (some in Chrome sync storage, which follows your Chrome Sync), and local library data on your device.</td></tr>
+        <tr><td><code>downloads</code></td><td>Trigger Chrome's built-in download manager to save videos, audio, and images.</td></tr>
+        <tr><td><code>contextMenus</code></td><td>Add right-click actions: Image to Prompt, Select Region to Prompt, and Save Image.</td></tr>
+        <tr><td><code>activeTab</code></td><td>Access the current tab only after you invoke a visible command (e.g., context menu). Used instead of requesting access to all websites.</td></tr>
+        <tr><td><code>declarativeNetRequest</code></td><td>Apply static network rules needed for TikTok media workflows (e.g., CDN header modifications).</td></tr>
+        <tr><td><code>sidePanel</code></td><td>Display the extension's main UI in Chrome's side panel.</td></tr>
+        <tr><td><code>offscreen</code></td><td>Play the user's selected audio playlist in one bundled background document while its control page is closed. Playback requires explicit Resume after a browser restart.</td></tr>
+        <tr><td><code>identity</code></td><td>Open a sign-in window (<code>launchWebAuthFlow</code>): Google's, for the optional Pro account, only when you press Sign in on the Pro account page; and TikTok's, only when you press “Connect TikTok” in the Affiliate Hub (section 4.30). The extension never reads your Google or TikTok password, requests no Google API access token, and asks TikTok for read permissions only.</td></tr>
+      </table>
+      <p>The Pro server (section 7) is reached without a host permission: only the extension's background service worker calls it, and the server's cross-origin policy (CORS) admits only this extension's origin.</p>
+    </div>
+
+    <!-- 6. Data Storage and Retention -->
+    <div class="card" id="storage-retention">
+      <h2>6. Data Storage and Retention</h2>
+      <table>
+        <tr><th>Data Type</th><th>Storage Location</th><th>Retention Period</th></tr>
+        <tr><td>Extension settings</td><td>Chrome sync storage (copied by Chrome Sync when it is on) and Chrome local storage</td><td>Until you clear extension data or uninstall</td></tr>
+        <tr><td>Watch history</td><td>Extension IndexedDB and retained legacy local storage</td><td>Until you manually clear it or uninstall</td></tr>
+        <tr><td>Cleanup journal</td><td>Extension IndexedDB</td><td>Until you clear extension data or uninstall</td></tr>
+        <tr><td>Privacy tab/rule state</td><td>Chrome session storage</td><td>Until the scope is removed or browser session ends</td></tr>
+        <tr><td>Media/creator jobs, playlist and migration backup</td><td>Extension IndexedDB / Chrome local storage</td><td>Until you clear extension data or uninstall</td></tr>
+        <tr><td>Competitor channel watch: channel lists, the last four view counts of each scanned clip, and scan runs</td><td>Extension IndexedDB (your device)</td><td>Until you delete a list, use Delete all in the Affiliate Hub, or uninstall</td></tr>
+        <tr><td>Bookmarks</td><td>Chrome local storage (your device)</td><td>Until you manually remove them or uninstall</td></tr>
+        <tr><td>Download history</td><td>Chrome local storage (your device)</td><td>Until you manually clear it or uninstall</td></tr>
+        <tr><td>Comment/reply buffers</td><td>Page memory</td><td>Until reload/close or bounded cache eviction</td></tr>
+        <tr><td>Comment-intent keywords you add</td><td>Chrome local storage (your device)</td><td>Until you remove them or uninstall</td></tr>
+        <tr><td>Grid statistics, captions, links, sounds, Shop/ad markers and creator counts</td><td>Page memory (open TikTok tab)</td><td>Until the tab is reloaded or closed; numbers of tracked items are stored as snapshots (section 4.16)</td></tr>
+        <tr><td>Watchlists: tracked channels, videos, products (with the commission figures you enter) and their snapshots</td><td>Extension IndexedDB (your device)</td><td>Until you remove them or uninstall; at most 365 snapshots per item</td></tr>
+        <tr><td>Channel profiles, suggestions, day codes and advice history (section 4.24)</td><td>Extension IndexedDB (your device)</td><td>Profiles until you delete them or uninstall; day codes until the day ends or you sign out; advice history 90 days</td></tr>
+        <tr><td>Tracking consent and change marker</td><td>Chrome local storage (your device)</td><td>Until you turn tracking off (consent) or uninstall</td></tr>
+        <tr><td>Caption buffers</td><td>Worker memory</td><td>Up to five minutes or earlier eviction</td></tr>
+        <tr><td>Exported comment/caption files</td><td>Your chosen download location</td><td>Until you delete the files</td></tr>
+        <tr><td>Pro device key, sign-in tokens and last known plan</td><td>Extension IndexedDB (your device)</td><td>Until you sign out, the server ends the session, or you uninstall</td></tr>
+        <tr><td>Pro notice agreement</td><td>Chrome local storage (your device)</td><td>Until you clear extension data or uninstall</td></tr>
+        <tr><td>Pro session code key (salt)</td><td>Extension background storage (IndexedDB of its service worker)</td><td>Replaced when a new browser session starts</td></tr>
+        <tr><td>Pro account: Google account ID, e-mail, name, device public key and label, activity</td><td>Pro server database</td><td>Until you delete the account, then 30 days</td></tr>
+        <tr><td>Orders, payment records, plan history and receipt copies</td><td>Pro server database</td><td>As long as accounting and tax law requires; your e-mail address is removed from the receipt copies when the account is erased</td></tr>
+        <tr><td>Reminder setting, stop-link code and reminder e-mail copies</td><td>Pro server database</td><td>Until the account is erased (30 days after a deletion request)</td></tr>
+        <tr><td>Newsletter choice (on or off, when it changed, consent text version) and copies of the issues sent</td><td>Pro server database</td><td>Until the account is erased (30 days after a deletion request)</td></tr>
+        <tr><td>IP prefixes and daily usage counts</td><td>Pro server database</td><td>30 days</td></tr>
+        <tr><td>Times of the day's latest hot list requests (no niche or product)</td><td>Pro server database</td><td>The current day only; deleted with the account</td></tr>
+        <tr><td>Signed settings records (which copy was issued to which account and device, and when)</td><td>Pro server database</td><td>Up to 180 days; deleted with the account</td></tr>
+        <tr><td>Abuse flags</td><td>Pro server database</td><td>180 days after the flag is handled; deleted with the account</td></tr>
+        <tr><td>Channel advisor counts per account and day (products suggested for the first time, advisor calls, and how often the limit or the list ran out)</td><td>Pro server database</td><td>Daily counts 90 days; limit-reached counts 30 days</td></tr>
+        <tr><td>Channel advisor pilot list (account ID and the date it was added)</td><td>Pro server database</td><td>While the advisor is in testing; removed when the account is deleted</td></tr>
+        <tr><td>Website sessions (code hash, account, browser label, start and last use; section 4.25)</td><td>Pro server database</td><td>Until you sign out or end the session; at most 30 days from sign-in</td></tr>
+        <tr><td>Saved products (product ID and time saved) and the sync agreement (section 4.25)</td><td>Pro server database</td><td>Until you unsave, delete the list or turn the sync off with deletion; deleted with the account (30 days after a deletion request)</td></tr>
+        <tr><td>Resolved short links (link code and product ID, no account; section 4.25)</td><td>Pro server database</td><td>7 days</td></tr>
+        <tr><td>Website lookup history (product ID, name, picture address, price, commission, units sold, when those numbers were read, the code that shows your account opened the product and when you opened it; section 4.25)</td><td>Your browser's local storage (your device)</td><td>Until you clear it, sign out on the website or another account opens the website in that browser; at most 30 products, each up to 30 days</td></tr>
+        <tr><td>Website visits to the public pages of <code>sanphamwin.com</code>, after you agree (section 8)</td><td>Google Analytics 4 (Google LLC); a random identifier in first-party cookies in your browser; your choice in the cookie banner, in your browser's local storage</td><td>At Google, visit-level data 2 months and data tied to the identifier 14 months, also after you withdraw, while reports keep totals; the cookies up to 2 years after your last visit unless you delete them or withdraw your consent, which deletes them; your choice until you clear the website's data in your browser</td></tr>
+        <tr><td>Partner program: payout details, commission lines and payouts (section 4.26)</td><td>Pro server database</td><td>Bank details until the partner account is deleted; commission lines and payouts kept as accounting records</td></tr>
+        <tr><td>Customer words on the pricing page (display name, optional context, words and the day the customer agreed; section 4.27)</td><td>Pro server database</td><td>Until the customer asks for removal or the seller removes them</td></tr>
+        <tr><td>Full IP addresses in rate-limit counters</td><td>Pro server database</td><td>Up to 24 hours</td></tr>
+        <tr><td>Web server access logs (full IP address)</td><td>Hosting provider (AZDIGI, Vietnam)</td><td>30 days</td></tr>
+        <tr><td>Application logs (no IP, e-mail or tokens)</td><td>Pro server</td><td>30 days</td></tr>
+        <tr><td>Database backups</td><td>Pro server; each night an encrypted copy at Cloudflare R2, outside Vietnam, which only the seller's key opens; copies the seller downloads</td><td>14 days on the server and at Cloudflare R2</td></tr>
+        <tr><td>Bug reports you send (text, area, activity, language, optional technical details, the contact you left, account and plan if signed in)</td><td>Pro server database, and a copy in the seller’s Telegram</td><td>90 days on the server, and at once when your Pro account is erased; the Telegram copy until the seller deletes it</td></tr>
+        <tr><td>Recent error and video playback codes for bug reports, with when each last happened</td><td>Chrome session storage</td><td>Until the browser session ends</td></tr>
+        <tr><td>AI channel analyses you received, your consent to the feature, the code of a request being sent and the code of a job still running (section 4.29)</td><td>Extension IndexedDB (your device)</td><td>Analyses until you delete them or sign in or out, at most 90 days (at most 60); the request code until the server answers, or after a network error for up to 60 minutes, or until Delete everything or you sign in or out; the job code until its result arrives, at most 60 minutes, or you sign in or out; the consent until you clear extension data or uninstall</td></tr>
+        <tr><td>TikTok connection: the registration, access and refresh tokens with their expiry and permissions, your username, when you connected, the latest numbers read, and the latest trending searches and music (section 4.30)</td><td>Extension IndexedDB of its background service worker (your device)</td><td>Until you press Disconnect or Delete everything in the Affiliate Hub, TikTok stops accepting the permission, or you uninstall; each read replaces the previous one; numbers are no longer shown after 90 days, trending searches and music after 7 days</td></tr>
+        <tr><td>TikTok sign-in in progress (random check code and code verifier; section 4.30)</td><td>Chrome session storage</td><td>Until the TikTok window returns or fails, or the browser session ends</td></tr>
+        <tr><td>AI channel analysis request (numbers and filtered captions; section 4.29)</td><td>Temporary file on the Pro server</td><td>Until the call to Anthropic ends</td></tr>
+        <tr><td>AI channel analysis result (section 4.29)</td><td>Temporary file on the Pro server</td><td>Until your extension confirms receipt, at most 60 minutes</td></tr>
+        <tr><td>AI channel analysis jobs (no content) and spending records (date, cost, token counts; section 4.29)</td><td>Pro server database</td><td>Jobs 62 days; spending records 400 days, under the anonymous account number after the account is erased</td></tr>
+        <tr><td>AI channel analysis requests and answers at Anthropic (section 4.29)</td><td>Anthropic (United States)</td><td>Deleted within 30 days, except when flagged for a Usage Policy violation or required by law</td></tr>
+        <tr><td>Page test record of an extension test (test, account number, version letter, first time; section 8)</td><td>Pro server database</td><td>400 days from that time; deleted with the account</td></tr>
+        <tr><td>Page test version (<code>swab_&lt;test&gt;</code>: the letter of the version you see; section 8)</td><td>First-party cookie of <code>sanphamwin.com</code> in your browser</td><td>30 days</td></tr>
+        <tr><td>Page test tag from a pricing link (<code>tde_ab</code>, such as aa1.b; section 8)</td><td>First-party cookie of <code>pro.sanphamwin.com</code> in your browser</td><td>7 days, or until your next order</td></tr>
+        <tr><td>Page test counts (test, version, Vietnam day, step and a number; no visitor, address or account; section 8)</td><td>Pro server database</td><td>400 days</td></tr>
+        <tr><td>Pro metric request contents and answers</td><td>Not stored</td><td>Discarded after each answer</td></tr>
+        <tr><td>Shop playback and download relay requests (a clip's numeric ID; section 4.9)</td><td>Not stored</td><td>Discarded after each answer</td></tr>
+      </table>
+      <div class="highlight-green">
+        <strong>We do not store TikTok feature data on our servers.</strong> Pro metric requests are answered and discarded; only the account, payment and security records listed above are kept. The one exception is the AI channel analysis, whose request and result are held in temporary files for the times above (section 4.29). Local buffers and exports use the locations listed above.
+      </div>
+    </div>
+
+    <!-- 7. Data Sharing with Third Parties -->
+    <div class="card" id="third-party-sharing">
+      <h2>7. Data Sharing with Third Parties</h2>
+      <p>Our own Pro server receives data only if you use the optional Pro plan, send a bug report, need the Shop playback and download relay (section 4.9) or open our website while a page test runs (section 8):</p>
+      <table>
+        <tr><th>Pro server (Máy chủ Pro)</th><th>Data received</th><th>When</th><th>Purpose</th></tr>
+        <tr data-pro-host><td><code>https://pro.sanphamwin.com</code></td><td>Google account ID, e-mail and name; device public key and label; sign-in tokens; orders and payments; video counts, and tracked products' sold counts and prices, with session-random codes (sections 4.14 and 4.15); for Pro accounts, the product IDs a LIVE pins or marks as hot (section 4.23); for Super VIP and VIP accounts, product IDs (section 4.17); for the channel advisor, the product niches you confirmed or excluded, coarse channel ranges and the product IDs with the day codes it already gave you (section 4.24); if you turn on the saved product sync, the IDs of the products you save (section 4.25); bug reports you send (section 4.22); from any user, the numeric ID of a Shop clip or of a single video being downloaded, for the Shop playback and download relay (section 4.9); for the AI channel analysis, a channel's numbers, up to 10 filtered captions and, for your own channel, its profile codes (section 4.29); from any visitor during a page test, the version cookie of the page and a signed code when a store link is clicked (section 8)</td><td>Only after you agree on the Pro account page and sign in; a bug report only when you press Send; a video's numeric ID only when your network blocks the download providers and a Shop clip will not play or a single-video download finds no file; the AI channel analysis only when you press its button and confirm</td><td>Verify the Pro plan, take payments, compute Pro analytics, receive bug reports, find the file of a Shop clip or of a single video being downloaded, write AI channel analyses and count page tests</td></tr>
+      </table>
+      <p>Some networks block the name <code>pro.sanphamwin.com</code>. The Chrome and Edge extension then reaches the same Pro server under its second name, <code>https://api.sanphamwin.com</code>: when a request fails, and before a sign-in, it asks <code>/v1/health</code> on both names (a request that carries no data) and switches only when the name in use does not answer and the other does. It keeps the second name until the browser is closed, unless that name stops answering while the first answers again. The second name receives the same data as the table above and no more. The Pro pages the extension opens (pricing, account) then open on that name too, and signing in there keeps the sign-in cookie on that name. The Firefox add-on always uses <code>pro.sanphamwin.com</code>.</p>
+      <p>For Super VIP and VIP product lookups and the Pro LIVE pinned product card our Pro server may pass product IDs to a third-party product data supplier to read public product numbers (section 4.17). It receives the product IDs only, never your account, device, e-mail or anything from your TikTok tabs.</p>
+      <p>We share data with third parties <strong>only</strong> when you explicitly use certain features, and only the minimum data necessary:</p>
+      <table>
+        <tr><th>Third Party</th><th>Data Shared</th><th>When</th><th>Purpose</th></tr>
+        <tr><td>tikwm.com</td><td>Video URL</td><td>Requested download/Insight or enabled Shop recovery</td><td>Retrieve media links or metadata</td></tr>
+        <tr><td>tikdownloader.io</td><td>Video URL</td><td>Same workflows as an alternative provider</td><td>Retrieve media links</td></tr>
+        <tr><td>tikvid.io</td><td>Video URL</td><td>Same workflows as an alternative provider</td><td>Retrieve media links</td></tr>
+        <tr><td>tikmate.app</td><td>Video URL; from our Pro server, the numeric ID of a Shop clip or of a single video being downloaded</td><td>Same workflows as an alternative provider; the Shop playback and download relay when your network blocks the providers (section 4.9)</td><td>Retrieve media links</td></tr>
+        <tr><td>Google Gemini (your logged-in tab)</td><td>Selected image or screen region</td><td>When you use Image to Prompt with Gemini</td><td>Generate image description prompt</td></tr>
+        <tr><td>OpenAI ChatGPT (your logged-in tab)</td><td>Selected image or screen region</td><td>When you use Image to Prompt with ChatGPT</td><td>Generate image description prompt</td></tr>
+        <tr><td>Your Gemini or ChatGPT tab (Pro AI review)</td><td>A channel’s figures and up to 10 filtered captions (section 4.19)</td><td>When you press “Ask AI” in the channel summary after turning AI reviews on</td><td>Review the channel’s health and suggest improvements</td></tr>
+        <tr><td>Your Gemini or ChatGPT tab (Pro script studio)</td><td>One video’s caption, hashtags, sound, length and counts, or one product’s name, price, sold count, rating, shop and commission; if you tick them, the video’s subtitle text and up to five buyer question topics with two short comments each (section 4.21)</td><td>When you press “Write scripts” after turning AI on</td><td>Write TikTok scripts</td></tr>
+        <tr><td>Your Gemini or ChatGPT tab (Pro Douyin translation)</td><td>Up to 30 filtered captions or comments per press (section 4.28)</td><td>When you press a Translate button after turning AI translation on</td><td>Translate Douyin captions and comments</td></tr>
+        <tr><td>Your Gemini or ChatGPT tab (Pro channel advisor)</td><td>Up to 10 filtered captions of a channel with the niche list; or a profile’s niche names, its health tip codes and one product card’s public fields (section 4.24)</td><td>When you press the advisor’s AI button after turning AI on for the advisor</td><td>Suggest a channel’s topics or explain why a product fits</td></tr>
+        <tr><td>Anthropic PBC (Claude API, United States), through our Pro server</td><td>The request of section 4.29: a channel's numbers, up to 10 filtered captions and, for your own channel, its profile codes, with our instructions; never your account, e-mail, device or the channel's handle, name, links or video IDs</td><td>When you press “AI channel expert” and confirm, after agreeing once</td><td>Write the channel analysis</td></tr>
+        <tr><td>TikTok (TikTok Social MCP Server, <code>business-api.tiktok.com</code>)</td><td>The extension's registration (its name and return address); your permission request with a one-time code challenge; then each read request with the access token, naming one of the two read tools and the fields it asks for; the refresh token when the access token runs out; both tokens when you disconnect (section 4.30)</td><td>Only after you press “Connect TikTok” and agree on TikTok's page; reads when you connect, open “My channels” after 12 hours or press “Read again”</td><td>Show your own account's and videos' numbers on your device</td></tr>
+        <tr><td>Shopee (shopee.vn), Lazada (lazada.vn), 1688 (1688.com)</td><td>Product name as a search term</td><td>When you click a marketplace search link in the product panel</td><td>Open a product search</td></tr>
+        <tr><td>social.ongchummo.vn</td><td>None (standard HTTP GET)</td><td>Periodic update check</td><td>Fetch update notices</td></tr>
+        <tr><td>tienich.ongchummo.vn</td><td>None automatically</td><td>When you click the external video-tool link</td><td>Open a separate website; the extension does not pass files or identifiers</td></tr>
+        <tr><td>Google (Google sign-in)</td><td>You sign in on Google's page; Google sends us your account ID, e-mail and name</td><td>When you sign in to Pro</td><td>Identify your Pro account</td></tr>
+        <tr><td>Google Analytics 4 (Google LLC)</td><td>The page's address without its query string (campaign tags excepted), its title and the referring address without its query string; browser, device, screen size and language; a random identifier from first-party cookies; time on the page, scrolling and clicks on links to other sites or to files, with the link's address; your IP address, which Google uses to estimate an approximate location and to filter spam, then discards (section 8)</td><td>When you open a public page of <code>sanphamwin.com</code> after agreeing in its cookie banner</td><td>Count visits to the website</td></tr>
+        <tr><td>SePay (sepay.vn)</td><td>Your bank transfer to the seller's account (amount, content, bank reference, the bank's description); the checkout page loads its QR image from <code>qr.sepay.vn</code> with the order code and amount</td><td>When you pay for Pro</td><td>Show the VietQR code and confirm the payment</td></tr>
+        <tr><td>Telegram (bot service)</td><td>A copy of each bug report: your text, area, activity, language, optional technical details, the contact you left and, if signed in, your Pro e-mail and plan (section 4.22)</td><td>When you send a bug report</td><td>Deliver the report to the seller’s Telegram account</td></tr>
+        <tr><td>AZDIGI (hosting provider, Vietnam)</td><td>Everything the Pro server stores and its web server logs; payment receipt and reminder e-mails are sent through its mail server</td><td>While you use Pro</td><td>Host the Pro server</td></tr>
+        <tr><td>Cloudflare R2 (Cloudflare, Inc.; storage outside Vietnam)</td><td>The Pro server's nightly database backup, encrypted on our server before it is sent, so Cloudflare cannot read it</td><td>Every night</td><td>Keep a copy of the backup away from the host</td></tr>
+        <tr><td>Brevo (Sendinblue SAS, France; e-mail delivery)</td><td>Your e-mail address and the newsletter issue sent to it; Brevo keeps delivery records, counts opens and link clicks anonymously (not linked to you) and honours its own unsubscribe button</td><td>Only when you subscribed to the newsletter and an issue is sent</td><td>Deliver the newsletter</td></tr>
+      </table>
+      <p><strong>We do not:</strong></p>
+      <ul>
+        <li>Sell user data to any party</li>
+        <li>Share user data with advertisers or ad networks</li>
+        <li>Share user data with data brokers</li>
+        <li>Transfer user data for purposes unrelated to the extension's functionality</li>
+        <li>Use user data for credit-worthiness assessment, lending, or profiling</li>
+      </ul>
+      <p>We are not responsible for the privacy practices of the third-party services listed above. We encourage you to review their respective privacy policies.</p>
+    </div>
+
+    <!-- 8. Analytics and Tracking -->
+    <div class="card" id="analytics">
+      <h2>8. Analytics and Tracking</h2>
+      <p>The extension, the Pro server's pages (<code>pro.sanphamwin.com</code>) and the signed-in pages of <code>sanphamwin.com</code> (<code>/app</code>) do <strong>NOT</strong> use:</p>
+      <ul>
+        <li>Google Analytics</li>
+        <li>Google Tag Manager</li>
+        <li>Facebook Pixel</li>
+        <li>Mixpanel, Amplitude, Hotjar, or any analytics service</li>
+        <li>Any telemetry, usage tracking, or automatic crash reporting (a bug report, section 4.22, is written and sent only by you); the page tests below keep only daily totals on our own server</li>
+        <li>Any fingerprinting technique</li>
+      </ul>
+      <p><strong>Website visits (public pages of sanphamwin.com only):</strong> The public pages of our website, such as the home page, the about page, the guides, the rising-product pages and the sign-in page, count visits with Google Analytics 4, a service of Google LLC, but only if you agree. A banner on these pages asks whether you allow it ("Đồng ý") or not ("Từ chối"), and both answers are equally easy. Until you choose "Đồng ý", the page loads no Google Analytics script, sends nothing to Google Analytics and sets no Google Analytics cookie. Your choice is kept in your browser's local storage (<code>swin-analytics-consent</code>), not in a cookie, and is not sent to us; if your browser blocks local storage, the choice holds only for the page where you made it, and the banner asks again on the next page. "Cài đặt cookie" at the bottom of each public page opens the banner again, so you can change your choice at any time; choosing "Từ chối", then or later, stops Google Analytics on every page of the website open in your browser and deletes its cookies from your browser. Once you agree, your browser loads Google's tag on each public page you open, which sends Google the page's address without its query string, except campaign tags such as <code>utm_source</code>, and without the part after <code>#</code>; the page title; the referring page's address without its query string; your browser, device, screen size and language; a random identifier and session details kept in first-party cookies (<code>_ga</code> and <code>_ga_JJZR6E3BDT</code>) on <code>sanphamwin.com</code> for up to two years after your last visit; and how you use the page: time on the page, scrolling and clicks on links to other sites or to files, with the link's address. Google uses your IP address to estimate an approximate location (country, region and city) and to filter spam, then discards it. Google signals, advertising features and data sharing for Google's own products are off, and the website is not linked to Google Ads, so your visits are not linked to your Google account or used for ads. Google Analytics keeps visit-level data for 2 months and data tied to the random identifier for 14 months; its reports keep only totals. Withdrawing does not delete what Google Analytics recorded before it; Google keeps that for these periods. Nothing from your Pro account, your lookups or your saved products is sent. To opt out, choose "Từ chối" in the banner or under "Cài đặt cookie"; you can also block Google Analytics or its cookies in your browser (for example with tracking protection) or use Google's <a href="https://tools.google.com/dlpage/gaoptout">opt-out add-on</a>. Google explains how it uses this data at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+      <p><strong>Page tests (our own server, no third party):</strong> To learn which version of a page helps visitors more, our Pro server may show some visitors of a public page of <code>sanphamwin.com</code> a second version of it (B) and the others the current one (A). The seller starts and stops each test, and only one runs on a page at a time. The page then sets a first-party cookie <code>swab_&lt;test&gt;</code> on <code>sanphamwin.com</code> that holds only the letter of your version, for 30 days, so you keep seeing the same one. Its links to the pricing page carry the test tag (such as <code>ab=aa1.b</code>, followed by an expiry time and the server's signature, so a copied link stops counting after two hours), which the pricing page on <code>pro.sanphamwin.com</code> keeps in a first-party cookie <code>tde_ab</code> for 7 days, until your next order. The server counts, per test, version and Vietnam day, how many new visitors saw each version, clicked a store link (the page sends a short-lived code the server signed), opened the pricing page, and created and paid an order; the counts hold no address, browser, cookie value or account and are kept for 400 days. An order created during a test saves its tag (section 4.14). For a test of the extension, the server picks the version of each Pro, VIP or Super VIP account from its account number and adds it to the signed settings (section 4.14). The first time it does, it records that the account was shown the test: the test, the account number, the letter of the version and that time, so the account keeps its version and is counted among the accounts shown the test. Only a VIP order placed while the test runs saves the test tag. The record is deleted 400 days after that time, or with the account. The extension sends no usage data for it. Search engines and other bots that identify themselves see version A and are not counted, and so does a visitor past their network's hourly number of first visits. So that one device cannot fill the counts, the server counts per hour and per IP address (for IPv6, per /64 network) the first visits to a page under test, the store clicks, and the first openings of the pricing page from a test link. These rate-limit counters hold the address for at most 24 hours and are not linked to the test counts or to any account. The tests send nothing to Google Analytics or any other third party, and the cookies are not used for advertising or to follow you across websites. If you agreed to Google Analytics, it may record a click on a link to the pricing page with the link's address, which includes the test tag. You can delete them in your browser at any time; you may then see the other version.</p>
+      <p><strong>Newsletter (only if you subscribed):</strong> Brevo, which delivers the newsletter, counts opens and link clicks of each issue anonymously; the counts are not linked to you or your e-mail address (section 4.14). Receipts, reminders and the extension are not counted.</p>
+      <p><strong>Order source (Pro orders only):</strong> When you create a Pro order, the kind of upgrade button that brought you to the pricing page is saved with that order and, during a page test, the tag of the version you saw (section 4.14). Nothing else about how you use the extension is collected, and the code is not used for advertising or to follow you across websites.</p>
+      <p><strong>Device identification (Pro only):</strong> The Pro device key (section 4.14) identifies the one computer on which your Pro plan is active. It is created only after you agree and sign in, is used only to enforce the one-computer rule and to sign Pro sign-in requests, and is never used for advertising or to follow you across websites. Free features use no device identifier.</p>
+    </div>
+
+    <!-- 9. User Rights and Controls -->
+    <div class="card" id="user-rights">
+      <h2>9. User Rights and Controls</h2>
+      <p>You have full control over your data:</p>
+      <ul>
+        <li><strong>View your data:</strong> All stored data (settings, history, bookmarks) is accessible through the extension's UI. Your Pro account, plan, device, orders and recent activity are shown on <code>https://pro.sanphamwin.com/account</code>.</li>
+        <li><strong>Export your data:</strong> You can export your watch history, bookmarks, and download history as CSV or JSON files from within the extension, and your watchlists (JSON or CSV in the Affiliate Hub).</li>
+        <li><strong>Delete your data:</strong> You can clear your watch history, bookmarks, and download history from within the extension at any time. You can remove a tracked item, turn tracking off or delete all tracking data in the Affiliate Hub (section 4.16). You can disconnect your TikTok account there, which also deletes its numbers from your device (section 4.30). You can sign out your Pro device, turn reminder e-mails and the newsletter off and request deletion of your Pro account on the account page (section 4.14).</li>
+        <li><strong>Uninstall:</strong> Uninstalling the extension removes all locally stored data automatically, including the Pro device key and tokens and your TikTok connection's tokens (it cannot ask TikTok to revoke them, so disconnect first; section 4.30). It does not delete your Pro account on the server; use the account page or contact us for that.</li>
+        <li><strong>Opt out of features:</strong> You are never required to use the download, insight, or AI analysis features. These only activate upon your explicit action. The feed observer that reads responses TikTok already loaded (section 4.13) is on by default; turn off the Feed network hook switch (Settings › Advanced) and reload the TikTok tab to stop it. Pro is optional; signing out stops all Pro requests.</li>
+        <li><strong>Requests about your Pro data:</strong> You may ask us to tell you what we hold about you, correct it, delete it, restrict its use, or withdraw your consent, by e-mail to the address in section 14 from the e-mail address of your Pro account. We answer as promptly as possible and within the time Vietnamese law requires. Withdrawing consent ends Pro on your device; it does not affect processing already done or records we must keep for accounting.</li>
+      </ul>
+    </div>
+
+    <!-- 10. Data Security -->
+    <div class="card" id="security">
+      <h2>10. Data Security</h2>
+      <ul>
+        <li>Free-feature data resides in your browser's local storage and is protected by your device's security controls and Chrome's extension sandboxing.</li>
+        <li>Pro data is stored in a database on the Pro server at our hosting provider in Vietnam. The code and settings live outside the public web folder, the administration console requires a password and a second factor, and administrative actions are recorded in an audit log.</li>
+        <li>Refresh tokens and web-page sessions are stored on the server only as hashes; the Pro device key cannot be exported from your browser, and sign-in requests are signed with it.</li>
+        <li>All network communications with third-party services (tikwm.com, tikdownloader.io, tikvid.io, tikmate.app, TikTok's <code>business-api.tiktok.com</code>, AI providers, social.ongchummo.vn) and with the Pro server use HTTPS encryption.</li>
+        <li>If a breach affects personal data on the Pro server, we will report it to the competent Vietnamese authority within 72 hours of discovering it, as Vietnamese law requires, and tell affected users what happened and what to do.</li>
+      </ul>
+    </div>
+
+    <!-- 11. Children's Privacy -->
+    <div class="card" id="children">
+      <h2>11. Children's Privacy</h2>
+      <p>Our extension is not directed at children under the age of 13. We do not knowingly collect any personal information from children under 13. If you believe a child has provided personal data through this extension, please contact us at the email below and we will promptly take steps to delete such data.</p>
+    </div>
+
+    <!-- 12. Changes to This Privacy Policy -->
+    <div class="card" id="changes">
+      <h2>12. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time. When we do:</p>
+      <ul>
+        <li>The "Last Updated" date at the top of this document will be revised.</li>
+        <li>If we make material changes to how we handle user data, we will provide a more prominent notice through an update notification in the extension. A change to what Pro sends will be explained on the Pro account page.</li>
+        <li>Continued use of the extension after changes constitutes acceptance of the revised policy.</li>
+      </ul>
+    </div>
+
+    <!-- 13. Limited Use Disclosure -->
+    <div class="card" id="limited-use">
+      <h2>13. Limited Use Disclosure</h2>
+      <p>The use of information received from Google APIs and Chrome APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày's use of information received from Chrome APIs is limited to providing and improving the extension's user-facing features. Specifically:</p>
+      <ul>
+        <li>We do not transfer user data to third parties except as needed to provide user-requested features (downloads, AI analysis, Pro sign-in and payment, bug reports you send) as described in this policy.</li>
+        <li>We do not use user data for serving advertisements.</li>
+        <li>We do not use or transfer user data to determine creditworthiness or for lending purposes.</li>
+        <li>We do not sell user data.</li>
+        <li>No person reads your data unless you ask us to (for example for support), it is needed for security or to investigate abuse, or the law requires it.</li>
+        <li>These limits also apply to data aggregated, anonymized or derived from your data, including Pro analytics answers.</li>
+      </ul>
+    </div>
+
+    <!-- 14. Contact Us -->
+    <div class="card" id="contact">
+      <h2>14. Contact Us</h2>
+      <p>If you have any questions, concerns, or requests regarding this Privacy Policy, your data, or the extension's data practices, please contact us:</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:toanhvan90@gmail.com">toanhvan90@gmail.com</a></li>
+        <li><strong>Website:</strong> <a href="https://ongchummo.vn">ongchummo.vn</a></li>
+        <li><strong>Pro plan:</strong> <a href="https://pro.sanphamwin.com">pro.sanphamwin.com</a>; the seller's name and contact are on its <a href="https://pro.sanphamwin.com/terms">terms page</a>. You buy Pro from that seller, not from Google.</li>
+      </ul>
+      <p>We will respond to your inquiry as promptly as possible.</p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2026 ongchummo.vn &mdash; Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày Extension</p>
+    <p style="margin-top:8px;">This extension is not affiliated with TikTok Pte. Ltd. or ByteDance Ltd.</p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* The bug report page: one card on the shared brand page look. */
+:root { font: 15px/1.55 var(--brand-font); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 640px; margin: auto; padding: 30px 22px; }
+header { margin: 12px 0 20px; }
+h1 { margin: 0 0 10px; font-size: 26px; }
+p { margin: 0 0 12px; }
+.eyebrow { margin: 0 0 6px; font-size: 11px; color: var(--brand-accent); }
+.muted { color: var(--brand-muted); }
+.small { font-size: 13px; }
+form { padding: 22px; background: var(--brand-surface); border: 1px solid var(--brand-line); border-top-color: var(--brand-edge); border-radius: 14px; }
+.field { display: block; margin: 0 0 6px; font-weight: 700; color: var(--brand-heading); }
+textarea, select, input[type="text"] { width: 100%; padding: 10px 12px; border: 1px solid var(--brand-line-strong); border-radius: 10px; background: rgba(0, 0, 0, .25);
+  color: var(--brand-text); font: inherit; }
+textarea { min-height: 150px; resize: vertical; }
+select { margin: 0 0 16px; }
+#bug-contact-help { margin: 6px 0 16px; }
+textarea:focus-visible, select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+.count { margin: 4px 0 14px; font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.check { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; cursor: pointer; }
+.check input { margin-top: 4px; accent-color: var(--brand-cta); }
+.privacy { padding: 10px 12px; border: 1px solid var(--brand-line); border-radius: 10px; background: var(--brand-surface-2); }
+.notice { padding: 12px 14px; border: 1px solid var(--brand-line-strong); border-radius: 10px; background: var(--brand-surface-2); }
+.notice.ok { border-color: rgba(74, 222, 128, .55); color: var(--brand-success); }
+.notice.err { border-color: rgba(248, 113, 113, .6); color: var(--brand-danger); }
+.controls { display: flex; justify-content: flex-end; margin-top: 8px; }
+button { padding: 10px 18px; border: 1px solid var(--brand-line-strong); border-radius: 8px; background: var(--brand-surface-2); color: var(--brand-text);
+  font: inherit; font-weight: 700; cursor: pointer; }
+button.primary { border-color: var(--brand-cta); background: var(--brand-cta); color: #fff; }
+button.primary:hover { background: var(--brand-cta-hover); }
+button:disabled { opacity: .55; cursor: progress; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) { main { padding: 20px 14px; } form { padding: 16px; } .controls button { width: 100%; } }

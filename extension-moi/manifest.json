@@ -1,0 +1,96 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "icons/icon128.png",
+         "16": "icons/icon16.png",
+         "32": "icons/icon32.png",
+         "48": "icons/icon48.png"
+      },
+      "default_title": "__MSG_actionTitle__"
+   },
+   "author": "ongchummo.vn",
+   "background": {
+      "service_worker": "background-entry.js",
+      "type": "module"
+   },
+   "content_scripts": [ {
+      "all_frames": false,
+      "js": [ "platform-adapters-main.js", "hook.js" ],
+      "matches": [ "*://*.tiktok.com/*" ],
+      "run_at": "document_start",
+      "world": "MAIN"
+   }, {
+      "all_frames": false,
+      "js": [ "hook-bootstrap.js", "platform-adapters.js", "creator-content.js", "cleanup-content.js" ],
+      "matches": [ "*://*.tiktok.com/*" ],
+      "run_at": "document_start"
+   }, {
+      "all_frames": false,
+      "css": [ "content.css", "tiktok-controls.css", "tpt-script-studio.css" ],
+      "js": [ "runtime-i18n.js", "feature-flags.js", "logger.js", "shortcuts-def.js", "qrcode.js", "comment-export.js", "tpt-comment-intent.js", "user-activation.js", "tpt-shop-links.js", "tpt-product-folder.js", "tpt-region-fallback.js", "tpt-fab-logo.js", "content.js", "tpt-metrics.js", "tpt-ui.js", "tpt-sorter.js", "creator-export.js", "tpt-card-stats.js", "tpt-card-actions.js", "tpt-grid-analytics.js", "local-grid-insights.js", "tpt-grid-insights.js", "tpt-grid-products.js", "tpt-pro.js", "tpt-tracking.js", "tpt-insights-card.js", "tpt-hot-products.js", "tpt-channel-ai.js", "tpt-channel-summary.js", "tpt-product-numbers.js", "tpt-win-check.js", "tpt-product-tools.js", "tpt-product-content.js", "tpt-competition-check.js", "tpt-search-insights.js", "tpt-koc-finder.js", "tpt-onboarding.js", "tiktok-controls.js", "tpt-invite-chip.js", "live-shopping-decoder.js", "tpt-live-pin.js", "tpt-script-studio.js" ],
+      "matches": [ "*://*.tiktok.com/*" ],
+      "run_at": "document_idle"
+   }, {
+      "all_frames": true,
+      "js": [ "tpt-pdp-reader.js" ],
+      "matches": [ "*://*.tiktok.com/*/pdp/*", "*://*.tiktok.com/view/product/*" ],
+      "run_at": "document_start"
+   }, {
+      "all_frames": false,
+      "js": [ "platform-adapters-main.js", "douyin-hook.js" ],
+      "matches": [ "https://*.douyin.com/*", "https://*.iesdouyin.com/*" ],
+      "run_at": "document_start",
+      "world": "MAIN"
+   }, {
+      "all_frames": false,
+      "js": [ "runtime-i18n.js", "platform-adapters.js", "creator-content.js", "cleanup-content.js", "shortcuts-def.js", "user-activation.js", "douyin-translate.js", "douyin-content.js" ],
+      "matches": [ "https://*.douyin.com/*", "https://*.iesdouyin.com/*" ],
+      "run_at": "document_start"
+   }, {
+      "all_frames": false,
+      "css": [ "tiktok-controls.css" ],
+      "js": [ "tiktok-controls.js", "douyin-ui-labels.js" ],
+      "matches": [ "https://*.douyin.com/*", "https://*.iesdouyin.com/*" ],
+      "run_at": "document_idle"
+   } ],
+   "content_security_policy": {
+      "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+   },
+   "declarative_net_request": {
+      "rule_resources": [ {
+         "enabled": true,
+         "id": "tiktok_cdn_headers",
+         "path": "net_rules.json"
+      } ]
+   },
+   "default_locale": "vi",
+   "description": "__MSG_extensionDescription__",
+   "host_permissions": [ "*://*.tiktok.com/*", "*://*.tiktokcdn.com/*", "*://*.tiktokcdn-us.com/*", "*://*.tiktokv.com/*", "*://*.muscdn.com/*", "*://*.tikcdn.io/*", "*://*.byteoversea.com/*", "https://api.tikmate.app/*", "https://tikmate.app/*", "https://tikwm.com/*", "https://www.tikwm.com/*", "https://tikdownloader.io/*", "https://tikvid.io/*", "*://gemini.google.com/*", "*://chatgpt.com/*", "https://*.douyin.com/*", "https://*.iesdouyin.com/*", "https://*.douyinvod.com/*", "https://*.zjcdn.com/*", "https://*.douyinpic.com/*", "https://*.byteimg.com/*", "https://*.pstatp.com/*", "https://*.amemv.com/*", "https://*.tiktokcdn-eu.com/*", "https://*.ibytedtos.com/*" ],
+   "icons": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9loclrr467S1BH96ByD5Ilip/rZoKILXPGfEzhKiVs7LIVNUoD5woxIz101Roq0weYKmcKzCawfFIS1p0OiqjMObDB7uZojMcLvtLpgGYOdTCwhhV0XUxC/As9euoqy5eyezSdE1/HLs5FHyF8Qxc++kQn3W14IJ6bDWK27xY/yQ7ttcB6kqNPBXvDw0C6AkQTL9sTz3VMRs8YoEds880eXd7tO2NzmBnKQ2IVwlU3eCKx3kLd2B3CJvqCG4bKapoWLzqx6kUAI6yKeQVr1VWx+1cpA0HnCH5oYl1/ygC8BQg96iuwpxU0IBfE/NUchgfmY/P9f4u0RUyzOWdLEWLQIDAQAB",
+   "manifest_version": 3,
+   "name": "__MSG_extensionName__",
+   "permissions": [ "storage", "scripting", "downloads", "declarativeNetRequest", "sidePanel", "contextMenus", "activeTab", "offscreen", "identity" ],
+   "side_panel": {
+      "default_path": "popup.html"
+   },
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "12.69.1",
+   "web_accessible_resources": [ {
+      "matches": [ "*://*.tiktok.com/*" ],
+      "resources": [ "hook.js" ],
+      "use_dynamic_url": true
+   }, {
+      "matches": [ "http://*/*", "https://*/*" ],
+      "resources": [ "icons/logo-w-48.png" ],
+      "use_dynamic_url": true
+   }, {
+      "matches": [ "*://*.tiktok.com/*", "https://*.douyin.com/*", "https://*.iesdouyin.com/*" ],
+      "resources": [ "tiktok-controls.css" ],
+      "use_dynamic_url": true
+   } ]
+}
