@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Báo lỗi extension</title><link rel="stylesheet" href="brand-page.css"><link rel="stylesheet" href="bug-report.css"></head>
+<body><main>
+  <header>
+    <p class="eyebrow" data-i18n="bugReportEyebrow">GÓP Ý &amp; BÁO LỖI</p>
+    <h1 data-i18n="bugReportTitle">Báo lỗi extension</h1>
+    <p class="muted" data-i18n="bugReportIntro">Mô tả lỗi bạn gặp: điều gì xảy ra và bạn mong đợi điều gì. Báo lỗi được gửi thẳng tới quản trị viên.</p>
+  </header>
+  <form id="bug-form" novalidate>
+    <label class="field" for="bug-doing"><span data-i18n="bugReportDoingLabel">Bạn đang làm gì?</span></label>
+    <select id="bug-doing" required>
+      <option value="" selected disabled hidden data-i18n="bugReportDoingPick">Chọn việc bạn đang làm</option>
+      <option value="shop-video" data-i18n="bugReportDoingShopVideo">Xem video gắn giỏ</option>
+      <option value="video" data-i18n="bugReportDoingVideo">Xem video thường</option>
+      <option value="download" data-i18n="bugReportDoingDownload">Tải về video, âm thanh hoặc ảnh</option>
+      <option value="channel-scan" data-i18n="bugReportDoingScan">Quét kênh</option>
+      <option value="pro" data-i18n="bugReportDoingPro">Dùng Pro hoặc thanh toán</option>
+      <option value="other" data-i18n="bugReportDoingOther">Việc khác</option>
+    </select>
+    <label class="field" for="bug-message"><span data-i18n="bugReportMessageLabel">Nội dung lỗi</span></label>
+    <textarea id="bug-message" rows="8" maxlength="2000" required aria-describedby="bug-count" data-i18n-placeholder="bugReportMessagePlaceholder" placeholder="Ví dụ: bấm Tải video ở tab Hiện tại nhưng không có gì xảy ra…"></textarea>
+    <p class="count muted" id="bug-count" aria-live="polite">0/2000</p>
+    <label class="field" for="bug-area"><span data-i18n="bugReportAreaLabel">Lỗi xảy ra ở đâu?</span></label>
+    <select id="bug-area" required>
+      <option value="" selected disabled hidden data-i18n="bugReportAreaPick">Chọn nơi xảy ra lỗi</option>
+      <option value="popup" data-i18n="bugReportAreaPopup">Bảng điều khiển của tiện ích (cửa sổ nhỏ hoặc bảng bên phải)</option>
+      <option value="hub" data-i18n="bugReportAreaHub">Affiliate Hub</option>
+      <option value="tiktok-page" data-i18n="bugReportAreaTiktok">Trên trang TikTok</option>
+      <option value="pro" data-i18n="bugReportAreaPro">Tài khoản Pro hoặc thanh toán</option>
+      <option value="download" data-i18n="bugReportAreaDownload">Tải video, âm thanh hoặc ảnh</option>
+      <option value="other" data-i18n="bugReportAreaOther">Khác</option>
+    </select>
+    <label class="check"><input type="checkbox" id="bug-technical" checked> <span data-i18n="bugReportTechnical">Kèm thông tin kỹ thuật (phiên bản, trình duyệt, mã lỗi và mã phát video gần đây)</span></label>
+    <p class="muted small" id="bug-account"></p>
+    <div id="bug-contact-row" hidden>
+      <label class="field" for="bug-contact"><span data-i18n="bugReportContactLabel">Liên hệ của bạn (không bắt buộc)</span></label>
+      <input id="bug-contact" type="text" maxlength="100" autocomplete="off" spellcheck="false" aria-describedby="bug-contact-help" data-i18n-placeholder="bugReportContactPlaceholder" placeholder="Số Zalo hoặc email">
+      <p class="muted small" id="bug-contact-help" data-i18n="bugReportContactHelp">Chỉ điền nếu bạn muốn được hỏi lại về lỗi này. Liên hệ đi cùng báo lỗi, chỉ dùng để trả lời bạn và được lưu 90 ngày trên máy chủ; một bản chuyển tới Telegram của quản trị viên và còn ở đó tới khi quản trị viên xoá.</p>
+    </div>
+    <p class="muted small privacy" data-i18n="bugReportPrivacy">Chỉ gửi khi bạn bấm Gửi: nội dung bạn viết, việc bạn đang làm, khu vực, ngôn ngữ giao diện, liên hệ nếu bạn để lại và (nếu chọn) thông tin kỹ thuật: phiên bản, trình duyệt và các mã cố định kèm số lần và khoảng mấy phút trước, gồm lỗi yêu cầu Pro, loại video vừa xem (gắn giỏ hay thường), công tắc Shop, bước video bị dừng và số lần tab TikTok rơi vào trang lỗi. Không gửi link, tên kênh, caption hay cookie. Báo lỗi được lưu 90 ngày và chuyển tới Telegram của quản trị viên. Đừng ghi mật khẩu hay thông tin riêng tư trong nội dung.</p>
+    <p id="bug-status" class="notice" role="status" aria-live="polite" hidden></p>
+    <div class="controls"><button id="bug-send" type="submit" class="primary" data-i18n="bugReportSend">Gửi báo lỗi</button></div>
+  </form>
+</main><script src="runtime-i18n.js"></script><script src="bug-report.js"></script></body>
+</html>

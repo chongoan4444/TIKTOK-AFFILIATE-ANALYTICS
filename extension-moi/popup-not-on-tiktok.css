@@ -1,0 +1,239 @@
+/* Not on TikTok Overlay */
+.not-on-tiktok-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s var(--anim);
+}
+
+.not-on-tiktok-overlay.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.not-on-tiktok-card {
+  max-width: 420px;
+  padding: 32px 28px;
+  border: 1px solid var(--bd);
+  border-top-color: var(--edge-top);
+  border-radius: 16px;
+  background: var(--s1);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  animation: slideUp 0.3s var(--anim);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.not-on-tiktok-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.35);
+  border-radius: 50%;
+  background: rgb(var(--accent-rgb) / 0.1);
+  color: var(--cyan);
+}
+
+.not-on-tiktok-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.not-on-tiktok-title {
+  margin-bottom: 12px;
+  color: var(--tx-strong);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.not-on-tiktok-message {
+  margin-bottom: 24px;
+  color: var(--mt);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.not-on-tiktok-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.not-on-tiktok-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: 1px solid var(--cta);
+  border-radius: 10px;
+  background: var(--cta);
+  color: var(--cta-tx);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s var(--anim), border-color 0.18s var(--anim), color 0.18s var(--anim);
+}
+
+.not-on-tiktok-btn:hover {
+  border-color: var(--cta-hover);
+  background: var(--cta-hover);
+}
+
+.not-on-tiktok-btn:focus-visible {
+  outline: 2px solid var(--tx-strong);
+  outline-offset: 2px;
+}
+
+.not-on-tiktok-btn.secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--mt);
+  border-color: var(--btn-bd);
+}
+
+.not-on-tiktok-btn.secondary:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--tx-strong);
+}
+
+.not-on-tiktok-items {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  text-align: left;
+}
+
+.not-on-tiktok-items li {
+  position: relative;
+  padding: 4px 0 4px 22px;
+  color: var(--tx);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.not-on-tiktok-items li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  color: var(--cyan, var(--cyan));
+  font-weight: 900;
+}
+
+.not-on-tiktok-items li + li {
+  border-top: 1px dashed rgba(255, 255, 255, 0.06);
+}
+
+/* Not on TikTok or Douyin: a slim notice under the header that covers nothing. */
+.site-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 176, 32, 0.4);
+  border-radius: 10px;
+  background: rgba(255, 176, 32, 0.08);
+  color: var(--tx);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.site-banner[hidden] {
+  display: none;
+}
+
+.site-banner-icon {
+  flex: 0 0 auto;
+  color: #ffb020;
+}
+
+.site-banner-text {
+  flex: 1 1 180px;
+  min-width: 0;
+  margin: 0;
+}
+
+.site-banner-text strong {
+  color: var(--tx-strong);
+}
+
+.site-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Outlined like a tab's main action: the coffee icon is the one solid red button. */
+.site-banner-btn {
+  padding: 5px 10px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.55);
+  border-radius: 8px;
+  background: rgb(var(--accent-rgb) / 0.1);
+  color: var(--tx-strong);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.site-banner-btn:hover {
+  border-color: var(--cyan);
+  background: rgb(var(--accent-rgb) / 0.16);
+}
+
+.site-banner-btn.secondary {
+  border-color: var(--btn-bd);
+  background: transparent;
+  color: var(--mt);
+}
+
+.site-banner-btn.secondary:hover {
+  color: var(--tx-strong);
+}
+
+.site-banner-btn:focus-visible,
+.site-banner-skip input:focus-visible {
+  outline: 2px solid var(--tx-strong);
+  outline-offset: 2px;
+}
+
+.site-banner-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mt);
+  cursor: pointer;
+  user-select: none;
+}

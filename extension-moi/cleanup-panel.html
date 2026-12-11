@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account cleanup</title><link rel="stylesheet" href="brand-page.css"><link rel="stylesheet" href="cleanup-panel.css"></head>
+<body><main>
+  <header><h1 data-t="cleanupTitle">Account cleanup</h1><p data-t="cleanupHelp">Open your own profile or a video on TikTok or Douyin. Preview native items, select exact targets, then confirm your account.</p></header>
+  <section class="scan-form">
+    <label><span data-t="cleanupTab">Source tab</span><select id="cleanup-tab"></select></label>
+    <label><span data-t="cleanupAction">Action</span><select id="cleanup-action">
+      <option value="unlike" data-t="cleanupUnlike">Remove likes</option><option value="unfavorite" data-t="cleanupUnfavorite">Remove favorites</option>
+      <option value="unrepost" data-t="cleanupUnrepost">Remove reposts</option><option value="unfollow" data-t="cleanupUnfollow">Unfollow accounts</option>
+    </select></label>
+    <button id="cleanup-scan" type="button" data-t="cleanupScan">Scan native items</button>
+  </section>
+  <p id="cleanup-status" role="status" aria-live="polite"></p>
+  <section id="cleanup-preview" hidden><h2 data-t="cleanupPreview">Preview and select</h2><p id="cleanup-account"></p><p data-t="cleanupLoadedOnly">This preview contains loaded native items. Each selected item's state is checked again before an action.</p>
+    <label><input id="cleanup-select-all" type="checkbox"><span data-t="cleanupSelectAll">Select all previewed items</span></label>
+    <ul id="cleanup-items"></ul><button id="cleanup-prepare" type="button" data-t="cleanupReview">Review selected items</button>
+  </section>
+  <section id="cleanup-confirmation" hidden><h2 data-t="cleanupConfirm">Confirm selected actions</h2><p id="cleanup-summary"></p><ul id="cleanup-confirm-items"></ul>
+    <label for="cleanup-account-input" data-t="cleanupConfirmAccount">Type the logged-in account ID shown above</label><input id="cleanup-account-input" type="text" autocomplete="off">
+    <label class="ack"><input id="cleanup-ack" type="checkbox"><span data-t="cleanupAcknowledge">I confirm this account and only the listed items. These actions change my account.</span></label>
+    <button id="cleanup-confirm" type="button" disabled data-t="cleanupExecute">Execute confirmed selection</button>
+  </section>
+  <section id="cleanup-progress" hidden><h2 data-t="cleanupJournal">Durable action journal</h2><p data-t="cleanupUnknownHelp">Unknown results are never retried automatically. Reconcile reads the current native state; unresolved items require manual review.</p><p id="cleanup-progress-text"></p>
+    <div class="buttons"><button id="cleanup-stop" type="button" data-t="cleanupStop">Stop</button><button id="cleanup-reconcile" type="button" data-t="cleanupReconcile">Reconcile read-only</button></div>
+    <ul id="cleanup-records"></ul>
+  </section>
+  <section><h2 data-t="cleanupPastRuns">Saved cleanup runs</h2><ul id="cleanup-runs"></ul></section>
+</main><script src="runtime-i18n.js"></script><script src="platform-adapters.js"></script><script src="cleanup-panel.js"></script></body>
+</html>

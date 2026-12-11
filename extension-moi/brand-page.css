@@ -1,0 +1,81 @@
+/* Shared look of the extension's own pages (download, creator, cleanup,
+   privacy, audio, the guide and the privacy policy), after ongchummo.vn:
+   a black page, near-black cards with hairline borders, one brand red, and
+   Be Vietnam Pro for headings, bundled in fonts/ (see
+   fonts/OFL-be-vietnam-pro.txt). Each page's own stylesheet loads after this
+   one and maps its components onto these tokens. */
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/be-vietnam-pro-700.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --brand-bg: #000;
+  --brand-surface: #0e0e16;
+  --brand-surface-2: #16161f;
+  --brand-line: rgba(255, 255, 255, 0.08);
+  --brand-line-strong: rgba(255, 255, 255, 0.18);
+  --brand-edge: rgba(255, 255, 255, 0.14);
+  --brand-text: #e5e2e1;
+  --brand-heading: #fff;
+  --brand-muted: #a1a1aa;
+  --brand-accent: #ff4040;
+  --brand-accent-rgb: 255 64 64;
+  --brand-cta: #dc2626;
+  --brand-cta-hover: #b91c1c;
+  --brand-success: #4ade80;
+  --brand-warning: #eab308;
+  --brand-danger: #f87171;
+  --brand-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --brand-display: "Be Vietnam Pro", var(--brand-font);
+  --brand-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* The bundled subset has no Cyrillic or Chinese glyphs. */
+:root:lang(ru),
+:root:lang(zh) {
+  --brand-display: var(--brand-font);
+}
+
+body {
+  background: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: var(--brand-font);
+}
+
+/* Uppercase Vietnamese stacks two marks above a capital, so headings keep
+   room above the cap height. */
+h1,
+h2,
+h3 {
+  color: var(--brand-heading);
+  font-family: var(--brand-display);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h1 {
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+/* Small labels above a title read as the site's mono labels. */
+.eyebrow,
+p.brand {
+  color: var(--brand-muted);
+  font-family: var(--brand-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+a {
+  color: var(--brand-accent);
+}
+
+::selection {
+  background: rgb(var(--brand-accent-rgb) / 0.35);
+}

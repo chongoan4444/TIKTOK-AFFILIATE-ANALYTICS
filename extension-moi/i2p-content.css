@@ -1,0 +1,6 @@
+/* i2p-content.css — Ông Chú MMO – Trợ Thủ Video Ngắn: Image → Prompt
+ * Toàn bộ UI của thẻ kết quả nằm trong Shadow DOM (style nhúng trong i2p-content.js),
+ * nên file này cố ý để trống. Giữ lại để khai báo content_scripts.css hợp lệ và
+ * làm chỗ override cấp trang nếu cần sau này.
+ */
+#tpt-i2p-root { all: initial; }

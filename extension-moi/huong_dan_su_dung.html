@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hướng Dẫn Sử Dụng Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày</title>
+  <link rel="stylesheet" href="brand-page.css">
+  <style>
+    /* Brand palette after ongchummo.vn; the shared page sheet adds the
+       heading face when the page is opened from the extension. */
+    :root {
+      color-scheme: dark;
+      --bg: #000;
+      --surface: #0e0e16;
+      --surface-soft: #16161f;
+      --text: #e5e2e1;
+      --heading: #fff;
+      --muted: #a1a1aa;
+      --line: rgba(255, 255, 255, 0.09);
+      --primary: #ff4040;
+      --primary-soft: rgba(255, 64, 64, 0.12);
+      --cta: #dc2626;
+      --accent: #ff4040;
+      --warning: #eab308;
+      --warning-bg: rgba(234, 179, 8, 0.08);
+      --sidebar: 292px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code,
+    kbd {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+
+    code {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.12rem 0.35rem;
+      color: var(--text);
+      font-size: 0.92em;
+    }
+
+    kbd {
+      display: inline-flex;
+      min-width: 2rem;
+      justify-content: center;
+      align-items: center;
+      padding: 0.2rem 0.45rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--heading);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      padding: 1.4rem 1.2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.4rem 0.5rem 1.2rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex: none;
+      border-radius: 8px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.25;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .sidebar nav {
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 0.58rem 0.7rem;
+      border-radius: 8px;
+      color: #d4d4d8;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: var(--surface-soft);
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    main {
+      width: min(100%, 1040px);
+      padding: 3.4rem 2rem 4rem;
+    }
+
+    .hero {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1.8rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.85rem;
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 860px;
+      font-size: clamp(2.15rem, 5vw, 4.4rem);
+      /* Uppercase Vietnamese marks above and below need room between lines. */
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 820px;
+      margin: 1.25rem 0 0;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.45rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--heading);
+      font-weight: 700;
+    }
+
+    .button.primary {
+      background: var(--cta);
+      color: #fff;
+      border-color: var(--cta);
+    }
+
+    .button:hover {
+      text-decoration: none;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .button.primary:hover {
+      border-color: #b91c1c;
+      background: #b91c1c;
+    }
+
+    section {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 1.2rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 1.6rem 0 0.65rem;
+      font-size: 1.16rem;
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 1rem;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin: 0.34rem 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin: 1.2rem 0;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .feature-card strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: var(--heading);
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .goal-card ol {
+      margin: 0.6rem 0;
+      padding-left: 1.2rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .goal-plan {
+      display: inline-block;
+      margin-left: 0.3rem;
+      padding: 0 0.45rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .goal-more {
+      font-weight: 600;
+    }
+
+    .callout {
+      margin: 1.2rem 0;
+      padding: 1rem 1rem 1rem 1.1rem;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-soft);
+      border-radius: 0 8px 8px 0;
+      color: var(--text);
+    }
+
+    .callout.warning {
+      border-left-color: var(--warning);
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 2.1rem minmax(0, 1fr);
+      gap: 0.75rem;
+      align-items: start;
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.85rem;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      width: 2.1rem;
+      height: 2.1rem;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3rem;
+      align-items: start;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    th,
+    td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--heading);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding-top: 2rem;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .sidebar nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      main {
+        padding: 2rem 1rem 3rem;
+      }
+
+      .feature-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .sidebar nav {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2.35rem;
+      }
+
+      table {
+        font-size: 0.92rem;
+      }
+
+      th,
+      td {
+        padding: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-mark" src="icons/logo-w-48.png" alt="" width="38" height="38">
+        <div>
+          <strong>Ông Chú MMO</strong>
+          <span>Hướng dẫn người dùng</span>
+        </div>
+      </div>
+      <nav aria-label="Mục lục">
+        <a href="#bat-dau" class="active">Bắt đầu theo mục tiêu</a>
+        <a href="#tong-quan">Tổng quan</a>
+        <a href="#cai-dat">Cài đặt</a>
+        <a href="#cap-nhat">Cập nhật</a>
+        <a href="#quick">Hiện tại</a>
+        <a href="#insight">Insight</a>
+        <a href="#filter">Bộ lọc</a>
+        <a href="#pro-insight">Kênh, ngách, bình luận (Pro)</a>
+        <a href="#xuong-kich-ban">Xưởng kịch bản AI (Pro)</a>
+        <a href="#affiliate-hub">Affiliate Hub (Pro)</a>
+        <a href="#co-van-kenh">Cố vấn kênh (Pro)</a>
+        <a href="#audio">Âm thanh</a>
+        <a href="#download">Tải nội dung</a>
+        <a href="#library">Thư viện</a>
+        <a href="#collections">Bộ sưu tập</a>
+        <a href="#notes">Ghi chú</a>
+        <a href="#diagnostics">Chẩn đoán</a>
+        <a href="#shortcuts">Phím tắt</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pro">Tài khoản Pro</a>
+        <a href="#privacy">Quyền riêng tư</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <p class="eyebrow" id="guide-version">Phiên bản mới nhất</p>
+        <h1>Hướng dẫn sử dụng Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày</h1>
+        <p class="lead">Bài viết này giúp bạn cài đặt và dùng extension để làm affiliate TikTok: tìm sản phẩm win mỗi ngày, soi kênh đối thủ, kiểm tra ngách trước khi làm và viết kịch bản từ video đang viral. Bên cạnh đó là các công cụ hằng ngày: tải video, lọc feed, lưu tư liệu và phân tích nội dung.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#cai-dat">Bắt đầu cài đặt</a>
+          <a class="button" href="#bat-dau">Bắt đầu theo mục tiêu</a>
+        </div>
+      </header>
+
+      <section id="bat-dau">
+        <h2>Bắt đầu theo mục tiêu</h2>
+        <p>Chọn việc bạn muốn làm hôm nay. Mỗi thẻ có 3 bước ngắn và link tới bài đầy đủ kèm video trên sanphamwin.com. Bảy việc này cũng là thẻ <strong>🗓️ Lộ trình tuần đầu</strong> ở đầu popup; bấm đóng thì thẻ ẩn đến hết ngày và hiện lại hôm sau, cho tới khi bạn làm đủ 7 việc.</p>
+        <div class="feature-grid">
+          <div class="feature-card goal-card" id="muc-tieu-tim-san-pham-win-dau-tien">
+            <strong>Tìm sản phẩm win đầu tiên trong 15 phút <span class="goal-plan">Pro</span></strong>
+            <p>Chọn được một sản phẩm để làm video thử.</p>
+            <ol><li>Trên trang TikTok, bấm nút nổi <strong>🔥 Sản phẩm win</strong> (hoặc mở Affiliate Hub › <strong>Sản phẩm</strong>).</li><li>Chọn ngách bạn muốn làm và xem danh sách <strong>Sản phẩm win hôm nay</strong>.</li><li>Mở một sản phẩm, xem chi tiết rồi bật <strong>Theo dõi sản phẩm</strong> hoặc bấm <strong>✍️ Viết kịch bản cho sản phẩm (AI)</strong>.</li></ol>
+            <a class="goal-more" href="https://sanphamwin.com/huong-dan/tim-san-pham-win-dau-tien" target="_blank" rel="noreferrer">Xem bài đầy đủ kèm video ↗</a>
+          </div>
+          <div class="feature-card goal-card" id="muc-tieu-kiem-tra-ngach-truoc-khi-lam">
+            <strong>Kiểm tra một ngách trước khi làm <span class="goal-plan">Pro</span></strong>
+            <p>Biết ngách đang ra sao trước khi bỏ công làm video.</p>
+            <ol><li>Tìm từ khóa của ngách trên TikTok, ở tab <strong>Top</strong> hoặc <strong>Video</strong>.</li><li>Đọc bảng <strong>Độ bão hòa ngách</strong> phía trên kết quả tìm kiếm.</li><li>Bấm <strong>Chi tiết</strong> để xem các sản phẩm được gắn nhiều trong ngách.</li></ol>
+            <a class="goal-more" href="https://sanphamwin.com/huong-dan/kiem-tra-ngach-truoc-khi-lam" target="_blank" rel="noreferrer">Xem bài đầy đủ kèm video ↗</a>
+          </div>
+          <div class="feature-card goal-card" id="muc-tieu-soi-kenh-doi-thu">
+            <strong>Quét một danh sách kênh đối thủ <span class="goal-plan">Free 5 kênh mỗi danh sách, Pro 30</span></strong>
+            <p>Bấm một lần để soi cả nhóm đối thủ trong ngách: ai vừa đăng gì, clip nào đang tăng view và họ đang gắn sản phẩm nào.</p>
+            <ol><li>Mở popup, bấm <strong>🔎 Soi kênh đối thủ</strong>: nút có ở nhóm <strong>Mở công cụ</strong> đầu tab <strong>Hiện tại</strong>, ở thanh <strong>Công cụ nhanh</strong> dưới cùng và ở tab <strong>Kênh</strong>.</li><li>Ở ô <strong>Danh sách</strong> chọn <strong>+ Danh sách mới</strong>, đặt tên, dán mỗi dòng một @tên hoặc link kênh TikTok rồi bấm <strong>Lưu danh sách</strong>. Kênh đã theo dõi thêm nhanh được bằng nút <strong>➕ Danh sách soi</strong> ở tab <strong>Kênh</strong> của Affiliate Hub › <strong>Theo dõi</strong>.</li><li>Bấm <strong>Bắt đầu quét</strong> và giữ cửa sổ quét mở. Quét xong, xem <strong>Clip</strong> để biết clip nào đang lên hoặc <strong>Sản phẩm</strong> để biết đối thủ gắn sản phẩm nào; vài ngày sau quét lại để xem cột <strong>Tăng</strong> (<a href="#soi-kenh-doi-thu">chi tiết</a>).</li></ol>
+            <a class="goal-more" href="https://sanphamwin.com/huong-dan/soi-kenh-doi-thu" target="_blank" rel="noreferrer">Xem bài đầy đủ kèm video ↗</a>
+          </div>
+          <div class="feature-card goal-card" id="muc-tieu-viet-kich-ban-tu-video-viral">
+            <strong>Viết kịch bản từ video đang viral <span class="goal-plan">Pro</span></strong>
+            <p>Có 3 câu mở đầu, 3 kịch bản để quay theo và 3 caption kèm hashtag.</p>
+            <ol><li>Trong popup, bật công tắc <strong>Tải &amp; công cụ</strong> (mặc định đang tắt), rồi mở video đang viral trên TikTok.</li><li>Đưa chuột vào video, bấm nút <strong>ⓘ</strong> ở cạnh trên khung video (hoặc nhấn phím <strong>I</strong>) để mở bảng thông tin, rồi bấm <strong>✍️ Viết lại kịch bản video này (AI)</strong>; lần đầu, đồng ý dùng tab AI bạn đã đăng nhập. Muốn kịch bản sát người mua hơn, lấy thêm lời thoại và câu hỏi người mua.</li><li>Chọn giọng văn (chọn <strong>🎙️ Giọng Adam</strong> nếu cần lời đọc cho ElevenLabs) rồi bấm <strong>✍️ Viết kịch bản</strong> (<a href="#xuong-kich-ban">chi tiết</a>).</li></ol>
+            <a class="goal-more" href="https://sanphamwin.com/huong-dan/viet-kich-ban-tu-video-viral" target="_blank" rel="noreferrer">Xem bài đầy đủ kèm video ↗</a>
+          </div>
+          <div class="feature-card goal-card" id="muc-tieu-theo-doi-kenh-cua-toi">
+            <strong>Theo dõi tiến độ kênh của tôi <span class="goal-plan">Pro</span></strong>
+            <p>Thấy kênh của bạn tiến tới mục tiêu ra sao.</p>
+            <ol><li>Mở Affiliate Hub › <strong>Kênh của tôi</strong> và thêm kênh của bạn.</li><li>Nhập <strong>Mục tiêu follower</strong> và <strong>Mục tiêu video mỗi tuần</strong>.</li><li>Mỗi lần bạn mở tab <strong>Video</strong> của kênh trên TikTok, tiến độ được cập nhật.</li></ol>
+            <a class="goal-more" href="https://sanphamwin.com/huong-dan/theo-doi-kenh-cua-toi" target="_blank" rel="noreferrer">Xem bài đầy đủ kèm video ↗</a>
+          </div>
+          <div class="feature-card goal-card" id="muc-tieu-tai-va-luu-tu-lieu">
+            <strong>Tải và lưu tư liệu video <span class="goal-plan">Miễn phí</span></strong>
+            <p>Giữ lại video hay để xem lại và làm tư liệu.</p>
+            <ol><li>Mở video, rồi mở popup ở nhóm <strong>Hiện tại</strong>.</li><li>Bấm <strong>Tải video hiện tại</strong> và chọn loại file cần tải.</li><li>Bấm lưu video và chọn bộ sưu tập trong <strong>Thư viện</strong>.</li></ol>
+            <a class="goal-more" href="https://sanphamwin.com/huong-dan/tai-va-luu-tu-lieu" target="_blank" rel="noreferrer">Xem bài đầy đủ kèm video ↗</a>
+          </div>
+          <div class="feature-card goal-card" id="muc-tieu-don-feed-de-nghien-cuu">
+            <strong>Dọn feed để nghiên cứu <span class="goal-plan">Miễn phí</span></strong>
+            <p>Feed chỉ còn nội dung bạn cần xem.</p>
+            <ol><li>Mở popup › <strong>Công cụ › Lọc</strong>.</li><li>Chọn hồ sơ <strong>Nghiên cứu</strong> rồi bấm <strong>Áp dụng</strong>.</li><li>Thêm từ khóa muốn bỏ, chọn <strong>Bỏ qua</strong> hoặc <strong>Ẩn</strong>, và đưa tác giả quan trọng vào <strong>Danh sách tin cậy</strong>.</li></ol>
+            <a class="goal-more" href="https://sanphamwin.com/huong-dan/don-feed-de-nghien-cuu" target="_blank" rel="noreferrer">Xem bài đầy đủ kèm video ↗</a>
+          </div>
+        </div>
+        <p class="callout">Chỉ xem giải trí? Bật <strong>Nền</strong>, <strong>Tự tạm dừng</strong>, <strong>Cân bằng âm lượng</strong> và <strong>Tự cuộn</strong> trong nhóm <strong>Hiện tại</strong>.</p>
+      </section>
+
+      <section id="tong-quan">
+        <h2>Extension này dùng để làm gì?</h2>
+        <p><strong>Ông Chú MMO</strong> là bộ công cụ cho trang web video ngắn. Bạn có thể dùng nó để xem video liền mạch, phát nền, chỉnh âm thanh, tự động cuộn, lọc nội dung không muốn xem, tải media và lưu lại những video đáng phân tích.</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <strong>Xem tiện hơn</strong>
+            <p>Nền, Tự tạm dừng, PiP, Gọn màn hình và Tự cuộn.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Lọc feed</strong>
+            <p>Lọc theo caption, tác giả, hashtag, âm thanh hoặc bình luận.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Tải media</strong>
+            <p>Tải video no watermark, HD, audio, cover, ảnh và tải hàng loạt.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Lưu để nghiên cứu</strong>
+            <p>Bookmark, lịch sử xem, ghi chú, bộ sưu tập, trùng lặp và xuất CSV/JSON.</p>
+          </div>
+        </div>
+        <div class="callout">
+          Popup có 4 nhóm theo việc cần làm: <strong>Hiện tại</strong> (video đang xem và công tắc), <strong>Kênh</strong> (kênh đang xem, hồ sơ đang tư vấn và nút <strong>Mở cố vấn kênh</strong>), <strong>Công cụ</strong> (một hàng nhỏ chọn <strong>Phát</strong>, <strong>Lọc</strong>, <strong>Tải về</strong> hoặc <strong>Tài khoản</strong>) và <strong>Thư viện</strong>. <strong>Cài đặt</strong> và <strong>Trợ giúp</strong> là hai nút trên đầu popup, cạnh nút <strong>Báo lỗi</strong>; bấm lại lần nữa để quay về nhóm đang xem. Mục <strong>Chẩn đoán</strong> nằm trong <strong>Trợ giúp</strong>; <strong>Soi kênh đối thủ</strong>, <strong>Kết quả soi kênh</strong> và <strong>Quét một kênh</strong> nằm ở tab <strong>Kênh</strong>; nhóm <strong>Affiliate Hub</strong> nằm ở tab <strong>Thư viện</strong>; dọn dẹp tài khoản và quyền riêng tư nằm trong <strong>Công cụ › Tài khoản</strong>. Đầu tab <strong>Hiện tại</strong> có nhóm <strong>Mở công cụ</strong>, và thanh <strong>Công cụ nhanh</strong> luôn ở dưới cùng popup: <strong>Tải video</strong>, <strong>Tải ảnh sản phẩm</strong>, <strong>Xóa watermark</strong>, <strong>Soi kênh đối thủ</strong>, <strong>Affiliate Hub</strong> và <strong>Sản phẩm win</strong>. Nếu bạn chỉ xem giải trí, hãy bắt đầu với nhóm <strong>Hiện tại</strong> và <strong>Công cụ › Phát</strong>. Nếu bạn làm content, affiliate hoặc TikTok Shop, hãy dùng thêm <strong>Thư viện</strong>, <strong>Ghi chú</strong> và hồ sơ lọc trong <strong>Công cụ › Lọc</strong>.
+        </div>
+      </section>
+
+      <section id="cai-dat">
+        <h2>Cài đặt lần đầu</h2>
+        <ol class="steps">
+          <li>Mở trang tiện ích trên cửa hàng của trình duyệt bạn dùng: <a href="https://chromewebstore.google.com/detail/knfbcnmlegpoakjaegkmpedalinhjnac" target="_blank" rel="noreferrer">Chrome Web Store</a> (Chrome, Cốc Cốc), <a href="https://microsoftedge.microsoft.com/addons/detail/kkmfighoggldbcnjipocjioehlkpjkcg" target="_blank" rel="noreferrer">Edge Add-ons</a> hoặc <a href="https://addons.mozilla.org/firefox/addon/ong-chu-mmo-ai-de-ec/" target="_blank" rel="noreferrer">Firefox Add-ons</a>.</li>
+          <li>Bấm nút cài trên trang cửa hàng (trên Chrome là <strong>Thêm vào Chrome</strong>) rồi xác nhận trong hộp thoại của trình duyệt.</li>
+          <li>Mở <code>https://www.tiktok.com</code>, sau đó bấm biểu tượng extension trên thanh công cụ trình duyệt.</li>
+        </ol>
+        <div class="callout warning">
+          Nếu popup báo chưa kết nối TikTok, hãy nhấn <kbd>F5</kbd> ở tab TikTok rồi mở lại extension.
+        </div>
+      </section>
+
+      <section id="cap-nhat">
+        <h2>Cập nhật phiên bản mới</h2>
+        <p>Trình duyệt tự cập nhật extension khi cửa hàng có bản mới; bạn không cần gỡ ra hay cài lại, dữ liệu và cài đặt vẫn giữ nguyên. Sau khi có bản mới:</p>
+        <ol class="steps">
+          <li>Quay lại tab TikTok và nhấn <kbd>F5</kbd>.</li>
+          <li>Mở lại popup extension để sử dụng bản mới. Đầu trang hướng dẫn này hiện số phiên bản đang chạy.</li>
+        </ol>
+      </section>
+
+      <section id="quick">
+        <h2>Nhóm Hiện tại - video hiện tại và công tắc tính năng</h2>
+        <p>Đầu nhóm là thẻ <strong>Video hiện tại</strong> với các nút tải, copy link, chụp khung hình và lưu video. Bên dưới là các công tắc, chia thành nhóm <strong>Khi xem video</strong> và <strong>Trên trang TikTok</strong>. Bấm vào bất kỳ chỗ nào trên một ô để bật hoặc tắt tính năng đó.</p>
+        <div class="two-col">
+          <div>
+            <h3>Nền (phát khi đổi tab)</h3>
+            <p>Giữ video tiếp tục phát khi bạn chuyển sang tab khác hoặc thu nhỏ trình duyệt. Phù hợp khi nghe nhạc, podcast hoặc livestream dạng âm thanh.</p>
+
+            <h3>Tự cuộn</h3>
+            <p>Tự lướt sang video tiếp theo. Chỉnh Trễ, Xem tối đa, Bỏ video đã xem, Dừng khi hover và Dừng khi đọc bình luận trong <strong>Công cụ › Phát</strong>.</p>
+
+            <h3>Tự tạm dừng</h3>
+            <p>Tự tạm dừng TikTok khi tab khác phát âm thanh, rồi phát lại khi tab kia dừng.</p>
+          </div>
+          <div>
+            <h3>PiP</h3>
+            <p>Đưa video TikTok ra cửa sổ nhỏ để vừa xem vừa làm việc ở tab khác. Nếu chưa chạy, hãy click video một lần rồi bật lại PiP.</p>
+
+            <h3>Gọn màn hình</h3>
+            <p>Ẩn bớt caption, nút và các lớp giao diện để màn hình sạch hơn.</p>
+
+            <h3>Mở khóa Shop và Cân bằng âm lượng</h3>
+            <p>Mở khóa Shop hỗ trợ mở một số video TikTok Shop bị hạn chế. Cân bằng âm lượng giúp giảm chênh lệch âm lượng giữa các video.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="insight">
+        <h2>Insight - xem nhanh thông tin video</h2>
+        <p>Thẻ <strong>Video hiện tại</strong> trong nhóm Hiện tại hiển thị tác giả, caption, hashtag, âm thanh và một số chỉ số nếu lấy được từ trang TikTok hoặc nguồn metadata hỗ trợ.</p>
+        <ul>
+          <li>Bấm <strong>Làm mới</strong> nếu vừa lướt sang video mới mà thông tin chưa đổi.</li>
+          <li>Bấm <strong>Chú thích</strong> để copy caption.</li>
+          <li>Bấm <strong>#</strong> để copy hashtag.</li>
+          <li>Bấm <strong>@</strong> để copy tác giả.</li>
+          <li>Bấm <strong>♪</strong> để copy thông tin âm thanh.</li>
+        </ul>
+      </section>
+
+      <section id="filter">
+        <h2>Bộ lọc nội dung</h2>
+        <p>Bộ lọc nằm trong <strong>Công cụ › Lọc</strong> và giúp bạn giảm nội dung không muốn xem trong feed TikTok. Tab này cũng chứa <strong>Sắp xếp TikTok</strong> để sắp xếp lưới video theo lượt xem, lượt thích hoặc ngày đăng.</p>
+        <h3>Thêm từ khóa chặn</h3>
+        <ol class="steps">
+          <li>Nhập từ khóa hoặc hashtag vào ô <strong>Từ khóa chặn</strong>.</li>
+          <li>Nhấn <kbd>Enter</kbd> để thêm.</li>
+          <li>Chọn <strong>Hành động</strong>: <strong>Bỏ qua</strong>, <strong>Ẩn</strong>, <strong>Làm mờ</strong> hoặc <strong>Tắt tiếng</strong>.</li>
+          <li>Chọn <strong>Áp dụng cho</strong>: <strong>Chú thích</strong>, <strong>Hashtag</strong>, <strong>Tác giả</strong>, <strong>Âm thanh</strong> hoặc <strong>Bình luận</strong>.</li>
+        </ol>
+        <h3>Hồ sơ có sẵn</h3>
+        <p>Chọn hồ sơ rồi bấm <strong>Áp dụng</strong> để áp dụng nhanh bộ lọc và workflow phù hợp.</p>
+        <ul>
+          <li><strong>Học tập:</strong> giảm nội dung gây xao nhãng.</li>
+          <li><strong>Thư giãn:</strong> xem nhẹ nhàng hơn.</li>
+          <li><strong>Không Shop:</strong> hạn chế nội dung bán hàng.</li>
+          <li><strong>Không Live:</strong> hạn chế nội dung live.</li>
+          <li><strong>Nghiên cứu:</strong> phù hợp khi nghiên cứu hook, sản phẩm và đối thủ.</li>
+        </ul>
+        <h3>Luật tùy chỉnh và Danh sách tin cậy</h3>
+        <p>Mở <strong>Luật nâng cao</strong> và dùng <strong>Luật tùy chỉnh</strong> khi cần lọc chính xác hơn từ khóa thường. Dùng <strong>Danh sách tin cậy</strong> để giữ lại tác giả, hashtag hoặc âm thanh tin cậy, tránh bị lọc nhầm.</p>
+        <h3>Số liệu, nút tải và phân tích trên lưới video</h3>
+        <p>Trên lưới video của hồ sơ (kể cả Đã thích, Yêu thích và Đăng lại), tìm kiếm, hashtag, nhạc, hiệu ứng và Explore, mỗi thẻ hiện lượt lưu, chia sẻ, thích, bình luận kèm tỷ lệ trên lượt xem, cùng lượt xem, ngày giờ đăng và thời lượng. Rê chuột hoặc dùng phím <kbd>Tab</kbd> vào thẻ để hiện nút tải âm thanh (MP3), ảnh bìa hoặc toàn bộ ảnh của bài ảnh, và video. Bật/tắt bằng công tắc <strong>Thống kê trên thẻ video</strong> và <strong>Nút tải nhanh trên thẻ</strong> trong tab <strong>Lọc</strong>.</p>
+        <p>Nút <strong>Phân tích</strong> trên thanh sắp xếp mở bảng các video đã tải: lọc theo caption, ngày và hashtag, sắp xếp theo cột, xem trung bình và xuất CSV các cột số liệu. Phần này miễn phí.</p>
+        <h3 id="phan-tich-affiliate">Phân tích affiliate (Pro)</h3>
+        <p>Với gói Pro, công tắc <strong>Tín hiệu trên thẻ</strong> thêm lên mỗi thẻ nhãn mức nổi bật (<strong>Nổi bật</strong>, <strong>Rất nổi bật</strong>, <strong>Bùng nổ</strong>) cho video nhiều lượt xem hơn hẳn video thường gặp đã tải, tốc độ lượt xem, dấu giỏ hàng Shop, nhãn <strong>QC</strong> khi TikTok gắn cờ quảng cáo, dấu <strong>Tăng mạnh</strong> và <strong>Bất thường</strong>. Công tắc <strong>Tô viền video nổi bật</strong> viền liền cho video tăng mạnh và viền nét đứt cho video quảng cáo. Bấm <strong>Chú thích</strong> để xem ý nghĩa từng dấu hiệu. Các dấu hiệu do máy chủ Pro tính từ số liệu ẩn danh và hiện sau khi lưới ngừng tải khoảng 2 giây.</p>
+        <p>Bảng Phân tích có thêm cột mức nổi bật, tốc độ, tăng mạnh, bất thường, Shop, QC, sản phẩm và âm thanh, các nút lọc nhanh, <strong>CSV sản phẩm</strong>, và thao tác hàng loạt: tick tối đa 50 video để <strong>Tải video</strong>, <strong>Tải âm thanh</strong> hoặc <strong>Lưu vào thư viện</strong>. Các tab <strong>Thời điểm đăng</strong> và <strong>Hashtag &amp; âm thanh</strong> dùng cùng bộ lọc với bảng; đây là tương quan, không phải nhân quả.</p>
+        <p>Khi chưa có Pro, các phần này hiện nút <strong>Mở khóa Pro</strong>. Khi mất mạng hoặc máy chủ bận, số liệu thô vẫn hiện và dấu hiệu Pro quay lại khi kết nối lại. Nếu TikTok yêu cầu xác minh (CAPTCHA), extension dừng tự tải thêm; hãy tự giải rồi bấm <strong>Tiếp tục</strong>. Extension không bao giờ tự giải CAPTCHA.</p>
+        <p>Bảng chỉ gồm video đang có trên trang; muốn quét toàn bộ kênh, bấm <strong>📥 Quét một kênh</strong> ở tab <strong>Kênh</strong> của popup.</p>
+        <h3 id="cong-cu-tai-khoan">Công cụ tài khoản: khoảng ngày, sản phẩm và shop (miễn phí)</h3>
+        <p>Khi quét một kênh, chọn <strong>Từ ngày – Đến ngày</strong> hoặc nút <strong>7/30/90 ngày</strong> để chỉ giữ video đăng trong khoảng đó; dòng trạng thái cho biết đã duyệt bao nhiêu video, bao nhiêu video nằm trong khoảng và đã quét hết khoảng chưa.</p>
+        <p>Chế độ xem <strong>Sản phẩm</strong> cho biết mỗi sản phẩm được kênh làm bao nhiêu video, từ ngày nào đến ngày nào, bao nhiêu video mỗi tuần và các video đó đạt bao nhiêu view, lưu, chia sẻ. Lọc <strong>Từ số video</strong> để tìm sản phẩm được làm nhiều lần; bấm <strong>Xem video</strong> để mở danh sách video của sản phẩm. Chế độ xem <strong>Shop</strong> và tab <strong>Shop đã gặp</strong> trong Affiliate Hub › Theo dõi gom sản phẩm theo mã người bán. Đây là sản phẩm đã tìm thấy trong các video đã quét, không phải toàn bộ sản phẩm của shop.</p>
+        <h3 id="soi-kenh-doi-thu">Soi kênh đối thủ: quét cả danh sách kênh</h3>
+        <p>Phần <strong>Soi kênh đối thủ</strong> nằm trên cùng trang công cụ nhà sáng tạo (popup › tab <strong>Kênh</strong> › nhóm <strong>Soi kênh đối thủ</strong>, nút <strong>🔎 Soi kênh đối thủ</strong>; nút <strong>📊 Kết quả soi kênh</strong> mở thẳng kết quả). Nút <strong>🔎 Soi kênh đối thủ</strong> cũng có ở nhóm <strong>Mở công cụ</strong> đầu tab <strong>Hiện tại</strong> và trên thanh <strong>Công cụ nhanh</strong> dưới cùng. Bạn lưu các nhóm kênh thành danh sách, rồi bấm một lần để quét cả nhóm thay vì mở từng kênh.</p>
+        <ul>
+          <li><strong>Tạo danh sách:</strong> ở ô <strong>Danh sách</strong> chọn <strong>+ Danh sách mới</strong>, đặt <strong>Tên danh sách</strong>, dán mỗi dòng một @tên hoặc link hồ sơ TikTok, chọn <strong>Clip đăng trong</strong> (3, 7, 30, 90 ngày hoặc tự nhập) rồi bấm <strong>Lưu danh sách</strong>. Dòng không phải kênh TikTok được bỏ qua. Mỗi danh sách có tối đa 5 kênh với Free, 30 kênh với Pro và 50 kênh với Super VIP; mỗi máy giữ tối đa 50 danh sách.</li>
+          <li><strong>Thêm kênh từ chỗ khác:</strong> ở tab <strong>Kênh</strong> của Affiliate Hub › <strong>Theo dõi</strong>, bấm <strong>➕ Danh sách soi</strong> ở một kênh hoặc <strong>➕ Thêm tất cả vào danh sách soi</strong> cho các kênh đang lọc; bảng <strong>Tìm KOC</strong> trên trang tìm người dùng của TikTok cũng có nút <strong>➕ Danh sách soi</strong>. Thêm kênh không tự bắt đầu quét.</li>
+          <li><strong>Quét:</strong> bấm <strong>Bắt đầu quét</strong>. Extension mở một cửa sổ riêng ở phía trước và đọc lần lượt từng kênh. Để cửa sổ đó hiện trên màn hình tới khi quét xong: TikTok chỉ tải video vào cửa sổ đang hiện, nên đừng thu nhỏ hay để cửa sổ khác che kín nó. Kéo nó sang màn hình phụ hoặc đặt cạnh chỗ bạn đang làm là tiện nhất. Mỗi lúc chỉ một danh sách được quét. Bảng tiến độ cho biết kênh nào <strong>Xong</strong>, <strong>Đọc được một phần</strong> hay <strong>Bỏ qua</strong>; kênh bỏ qua ghi lý do: không tìm thấy kênh, kênh riêng tư, kênh chưa đăng video hoặc kênh chỉ cho xem video khi đã đăng nhập TikTok. Quét xong, cửa sổ quét hiện bảng kết quả.</li>
+          <li><strong>Khi danh sách dừng:</strong> nếu TikTok từ chối một yêu cầu hoặc hiện xác minh, cửa sổ quét bị đóng hoặc chuyển sang trang khác, cửa sổ quét bị thu nhỏ hay che kín khoảng một phút, hoặc TikTok mở trang kênh mà không gửi danh sách video, cả danh sách dừng lại và bảng tiến độ ghi rõ lý do. Mở cửa sổ quét, tự xử lý xác minh nếu có, đợi ít nhất một phút rồi bấm <strong>Tiếp tục</strong>; cửa sổ quét hiện lên phía trước và lượt quét đi tiếp từ kênh đang dở.</li>
+          <li><strong>Đọc kết quả:</strong> chế độ <strong>Tổng quan</strong> mở sẵn và tóm tắt cả danh sách theo kênh và sản phẩm. Chế độ <strong>Clip</strong> liệt kê clip của cả danh sách với <strong>View lần trước</strong>, <strong>View lần này</strong>, <strong>Tăng</strong> và <strong>Tăng mỗi 24 giờ</strong>; lần quét đầu tiên các clip ghi <strong>Lần đầu</strong>, từ lần sau mới có số tăng. Chế độ <strong>Sản phẩm</strong> gom clip theo sản phẩm được gắn, để thấy cả nhóm đối thủ đang bán gì. Lọc theo caption, kênh, sản phẩm hoặc <strong>Chỉ clip có gắn sản phẩm</strong>, xuất CSV hoặc XLSX, và quét <strong>Mã QR</strong> để mở clip hay sản phẩm trên điện thoại.</li>
+          <li><strong>Theo dõi tiếp từng clip (Pro):</strong> tick các clip đáng chú ý rồi bấm <strong>Theo dõi các clip đã chọn</strong>; view của clip được ghi lại mỗi lần bạn thấy nó trên TikTok.</li>
+        </ul>
+        <p>Mỗi clip giữ bốn lần quét gần nhất. Danh sách kênh, lịch sử view và các lượt quét chỉ lưu trên máy này; nút <strong>Xóa toàn bộ</strong> trong Affiliate Hub xóa luôn phần này. Muốn theo dõi follower và số liệu của một kênh qua thời gian, dùng <a href="#theo-doi-kenh">★ Theo dõi kênh</a> trong Affiliate Hub.</p>
+      </section>
+
+      <section id="pro-insight">
+        <h2>Tóm tắt kênh, độ bão hòa ngách và ý định bình luận (Pro)</h2>
+        <p>Ba công cụ Pro này đọc ngay dữ liệu đang có trên trang bạn xem, không cần theo dõi kênh. Số liệu do máy chủ Pro tính từ con số ẩn danh; tên kênh, caption, link và chữ bình luận không rời trình duyệt.</p>
+        <h3 id="tom-tat-kenh">Tóm tắt kênh</h3>
+        <p>Mở tab Video của một kênh TikTok. Dải <strong>TÓM TẮT KÊNH</strong> phía trên lưới hiện follower, lượt xem thường gặp và trung bình, mức tương tác theo lượt xem và theo follower, lượt xem trên follower, số video mỗi tuần, tỉ lệ video Shop và QC, số video vượt trội, cảnh báo <strong>Bất thường</strong> kèm lý do và <strong>Điểm KOC</strong> tham khảo với bốn thành phần thấp/vừa/cao. Chỉ tính video của chính kênh đã tải trên trang; khi chưa đủ dữ liệu, dải nhắc bạn cuộn thêm. Bật/tắt bằng công tắc <strong>Tóm tắt kênh</strong> trong tab <strong>Lọc</strong>.</p>
+        <h3 id="do-bao-hoa-ngach">Độ bão hòa ngách</h3>
+        <p>Trên trang tìm kiếm TikTok (Top và Video), bảng <strong>Độ bão hòa ngách</strong> phía trên kết quả tóm tắt các video đã tải: video có lượt xem, lượt xem thường gặp, video mới đăng, video Shop, quảng cáo, số tài khoản khác nhau và kết luận <strong>Ngách còn trống</strong>, <strong>Đang cạnh tranh</strong> hoặc <strong>Bão hòa</strong>. Bấm <strong>Chi tiết</strong> để xem sản phẩm gắn nhiều nhất và hashtag phổ biến, hoặc <strong>Mở bảng phân tích</strong>. Kết quả tìm kiếm được TikTok cá nhân hóa, nên đây là bức tranh của phần bạn đã tải. Bật/tắt bằng công tắc <strong>Độ bão hòa ngách trên tìm kiếm</strong> trong tab <strong>Lọc</strong>.</p>
+        <h3 id="y-dinh-binh-luan">Ý định bình luận</h3>
+        <p>Trong nhóm <strong>Hiện tại</strong>, thẻ <strong>Video hiện tại</strong> › <strong>Bình luận</strong>: bấm <strong>Thu thập tất cả</strong>, rồi mở <strong>Phân tích ý định mua</strong> và bấm <strong>Phân tích</strong>. Bình luận được phân loại ngay trên máy theo nhóm (giá, mua ở đâu, còn hàng, ship, liên hệ, phù hợp, đã mua, phản đối), kèm tỉ lệ ý định mua, các câu hỏi nhiều nhất và bình luận mẫu. Phân loại theo từ khóa nên có thể sai. Bạn có thể thêm từ khóa riêng cho từng nhóm trong <strong>Từ khóa tự thêm</strong>. Khi đáng chú ý, máy chủ Pro trả <strong>Lưu ý chất lượng</strong> chỉ từ hai con số đếm. File .JSON/.CSV xuất ra có thêm cột ý định.</p>
+        <h3>Khi chưa có Pro, mất mạng hoặc gặp CAPTCHA</h3>
+        <ul>
+          <li><strong>Free hoặc chưa đăng nhập:</strong> mỗi công cụ chỉ hiện một dòng kèm nút <strong>Mở khóa Pro</strong> và không gửi gì lên máy chủ Pro. Thu thập và xuất bình luận vẫn miễn phí như trước.</li>
+          <li><strong>Mất mạng hoặc máy chủ bận:</strong> công cụ báo rõ trạng thái; số liệu thô cùng các công cụ miễn phí vẫn dùng được. Phân tích bình luận cần kết nối để nhận bộ từ khóa của Pro.</li>
+          <li><strong>CAPTCHA:</strong> khi TikTok yêu cầu xác minh, extension dừng hỏi máy chủ Pro và nhờ bạn tự giải. Extension không bao giờ tự giải CAPTCHA.</li>
+        </ul>
+      </section>
+
+      <section id="xuong-kich-ban">
+        <h2>Xưởng kịch bản AI (Pro)</h2>
+        <p>Xưởng kịch bản viết cho bạn phân tích vì sao video hiệu quả, 3 câu mở đầu, 3 kịch bản có mốc thời gian và 3 caption kèm hashtag. Mở bằng <strong>✍️ Viết lại kịch bản video này (AI)</strong> trong bảng thông tin video (bật <strong>Tải &amp; công cụ</strong> trong popup, rồi bấm nút <strong>ⓘ</strong> trên video hoặc nhấn phím <strong>I</strong>), <strong>✍️ Viết kịch bản cho sản phẩm (AI)</strong> trong panel sản phẩm hoặc thẻ sản phẩm hot, hay <strong>✍️ Viết lại kịch bản (AI)</strong> trong bảng Phân tích. AI chạy trong tab Gemini hoặc ChatGPT bạn đã đăng nhập, không cần API key; lần đầu bạn đồng ý dùng AI trong trang Tài khoản Pro.</p>
+        <h3 id="kich-ban-loi-thoai-cau-hoi">Lời thoại và câu hỏi người mua</h3>
+        <p>Mở từ trang video, xưởng có thêm hai bước tùy chọn trước khi viết:</p>
+        <ol>
+          <li><strong>Lời thoại:</strong> bấm <strong>Lấy lời thoại</strong> để lấy phụ đề của video (ưu tiên lời nói gốc, không lấy bản dịch máy), rồi tick <strong>Dùng lời thoại của video</strong>. Video không có phụ đề thì bỏ qua bước này.</li>
+          <li><strong>Câu hỏi người mua:</strong> bấm <strong>Thu bình luận</strong>, đủ thì bấm <strong>Dừng</strong>, rồi <strong>Lấy câu hỏi</strong> và tick <strong>Dùng câu hỏi của người mua</strong>. Kịch bản sẽ trả lời các câu người mua hỏi nhiều nhất (giá, ship, dùng thế nào…).</li>
+        </ol>
+        <p>Mỗi bước chỉ chạy khi bạn bấm, và chỉ gửi đi khi ô của nó được tick. Gửi sang tab AI tối đa 2.000 ký tự lời thoại và năm nhóm câu hỏi, mỗi nhóm hai bình luận ngắn đã bỏ link, email, @tên và số điện thoại; tên người bình luận và các bình luận khác không bao giờ được gửi. Chuyển sang video khác thì phần đã lấy bị bỏ. Trong cửa sổ ẩn danh, hai bước này không có, xưởng viết từ caption và số liệu video.</p>
+        <h3 id="giong-adam">Giọng Adam: lời đọc cho ElevenLabs</h3>
+        <p>Chọn giọng văn <strong>🎙️ Giọng Adam</strong> thì mỗi kịch bản có thêm khối <strong>Lời đọc Adam (ElevenLabs)</strong>: một đoạn liền mạch, dài vừa với độ dài video, có tag cảm xúc như <code>[excited]</code>, <code>[sighs] haiz</code>, mọi con số viết bằng chữ và điểm bán viết IN HOA. Bấm <strong>Chép</strong>, dán vào ElevenLabs, chọn model <strong>Eleven v3</strong> và giọng <strong>Adam</strong> (tag cảm xúc chỉ chạy trên v3).</p>
+        <h3 id="kich-ban-ket-qua">Dùng kết quả</h3>
+        <p>Mỗi câu mở đầu, kịch bản, caption và lời đọc có nút <strong>Chép</strong>; <strong>Chép tất cả</strong> chép cả báo cáo. Mở từ một video trong Thư viện thì có <strong>Lưu vào Thư viện</strong> để lưu thành ghi chú của video đó, chỉ trên máy bạn. Không ưng thì chọn giọng khác và bấm <strong>🔁 Viết lại giọng khác</strong>. Kịch bản do AI viết: hãy kiểm tra thông tin và giá trước khi quay.</p>
+        <p>Tài khoản Free thấy một kịch bản mẫu làm mờ, có cả caption và lời đọc mẫu, cùng nút mở khóa Pro; không gửi gì sang tab AI.</p>
+      </section>
+
+      <section id="affiliate-hub">
+        <h2>Affiliate Hub - theo dõi kênh đối thủ và sản phẩm (Pro)</h2>
+        <p><strong>Affiliate Hub</strong> là trang lưu các kênh và sản phẩm bạn chọn theo dõi, cùng số liệu của chúng qua mỗi lần bạn mở trên TikTok. Mở bằng nhóm <strong>Affiliate Hub</strong> trong tab <strong>Thư viện</strong>: <strong>Mở Affiliate Hub</strong>, hoặc mở thẳng <strong>Sản phẩm win</strong>, <strong>Sản phẩm đã lưu để thử</strong>, <strong>Nội dung &amp; kịch bản</strong> và <strong>Kênh, video, sản phẩm đang theo dõi</strong> (nút này hiện số đang theo dõi); hoặc nút <strong>Mở cố vấn kênh</strong> trong nhóm <strong>Kênh</strong>. <strong>Affiliate Hub</strong> và <strong>Sản phẩm win</strong> cũng có ở nhóm <strong>Mở công cụ</strong> đầu tab <strong>Hiện tại</strong> và trên thanh <strong>Công cụ nhanh</strong> dưới cùng. Menu của trang có <strong>Tổng quan</strong>, <strong>Kênh của tôi</strong>, <strong>Sản phẩm</strong>, <strong>Nội dung</strong> và <strong>Theo dõi</strong>; bên dưới là <strong>Hướng dẫn chỉ số</strong> và <strong>Dữ liệu theo dõi</strong>. Danh sách kênh, video, sản phẩm và shop đang theo dõi nằm ở <strong>Theo dõi</strong>. Dữ liệu theo dõi chỉ nằm trên máy bạn.</p>
+        <h3 id="co-van-kenh">Cố vấn kênh (Pro)</h3>
+        <p>Mỗi kênh bạn thêm trong <strong>Kênh của tôi</strong> có một hồ sơ lưu trên máy: tên hiển thị, các ngách bạn xác nhận hoặc loại trừ, mục tiêu và cách làm video bạn khai báo. Kênh mới có thể tạo hồ sơ khi chưa có video; kênh đã có video được đọc khi bạn xem kênh trên TikTok và chọn phân tích. Nút <strong>Mở cố vấn kênh</strong> trong nhóm <strong>Kênh</strong> của panel nhanh mở đúng hồ sơ đang tư vấn.</p>
+        <p>Tab <strong>Sản phẩm phù hợp</strong> của hồ sơ gợi ý sản phẩm hợp với các ngách đã xác nhận. Danh sách chỉ được hỏi khi bạn mở tab hoặc bấm <strong>Xem sản phẩm phù hợp</strong>; mở lại trang, bấm Back hay Forward chỉ hiện danh sách đã lưu. Mỗi sản phẩm có nhãn mức phù hợp với kênh, nhãn xu hướng thị trường, độ tin cậy và lý do bằng lời. Gợi ý là danh sách để thử, không phải cam kết ra đơn.</p>
+        <p>Khi bạn xem gợi ý, extension chỉ gửi các ngách đã chọn, dải quy mô kênh đã làm tròn (không có số chính xác) và mã các sản phẩm đã thấy trong ngày. Không gửi tên hay liên kết kênh, handle, caption, bình luận, mã hồ sơ hay mã kênh. Các nút <strong>Chọn để thử</strong> và <strong>Bỏ qua</strong> chỉ lưu lựa chọn trên máy; sản phẩm đã bỏ qua không hiện lại trong danh sách.</p>
+        <p>Giới hạn: số sản phẩm mới mỗi ngày và số lượt hỏi có giới hạn, đặt ở máy chủ. Khi đã xem đủ số gợi ý mới trong ngày, trang nói rõ và hẹn quay lại ngày mai. Khi bấm quá nhanh, nút chờ rồi mới thử lại. Ngách chưa đủ dữ liệu thị trường sẽ báo thiếu dữ liệu, không thay bằng ngách khác. Hồ sơ chưa có số liệu thì không có điểm sức khỏe kênh. Tính năng có thể được tạm dừng; khi đó khối gợi ý ẩn đi, còn hồ sơ và dữ liệu đã lưu vẫn xem, xuất và xóa được.</p>
+        <p>Nút <strong>Vì sao hợp kênh?</strong> trong chi tiết một sản phẩm gửi thông tin của sản phẩm và hồ sơ tới tab AI bạn đã đăng nhập, sau khi bạn đồng ý riêng cho cố vấn; yêu cầu này không đi qua máy chủ Pro.</p>
+        <p>Nút <strong>Viết kịch bản</strong> trong chi tiết mở Script Studio cho đúng sản phẩm đó, giống panel sản phẩm. Script Studio dùng quyền Pro và đồng ý AI riêng của nó; thông tin hồ sơ kênh không đi cùng.</p>
+        <h3 id="hub-dong-y">Đồng ý lưu dữ liệu</h3>
+        <p>Lần đầu, đọc thẻ <strong>Lưu dữ liệu theo dõi trên máy này?</strong> trong Affiliate Hub rồi bấm <strong>Đồng ý và theo dõi</strong>. Các nút trên trang TikTok không bao giờ tự hỏi đồng ý: khi chưa đồng ý, chúng chỉ hiện nút <strong>Mở Affiliate Hub để đồng ý</strong>. Sau khi đồng ý, quay lại trang TikTok và bấm theo dõi lần nữa. Thêm mục mới và ghi số liệu mới cần gói Pro; khi hết Pro, dữ liệu đã lưu vẫn xem, xuất và xóa được.</p>
+        <h3 id="theo-doi-kenh">Theo dõi kênh đối thủ</h3>
+        <p>Trên dải <strong>TÓM TẮT KÊNH</strong> của một kênh, bấm <strong>★ Theo dõi kênh</strong> (nút chuyển thành <strong>Đang theo dõi</strong>; bấm lại để bỏ theo dõi, có hỏi trước). Mỗi lần bạn mở tab Video của kênh đó, extension lưu một lần ghi gồm follower và các chỉ số của dải tóm tắt, ghi kèm thời điểm TikTok báo số liệu. Từ lần xem sau, dải hiện dòng <strong>Từ lần xem trước</strong>: số video mới và thay đổi follower cùng khoảng thời gian, do máy chủ Pro so sánh từ con số và mã ngẫu nhiên. Mở một video rồi quay lại kênh không làm đổi dòng này.</p>
+        <p>Khi bạn quét kênh trong <strong>Công cụ tài khoản</strong> và lượt quét hoàn tất cho một kênh đang theo dõi, các chỉ số của lượt quét được thêm vào lần ghi của kênh đó.</p>
+        <h3 id="tab-kenh">Tab Kênh trong Theo dõi: danh sách và so sánh</h3>
+        <p>Tab <strong>Kênh</strong> liệt kê kênh đang theo dõi: chữ cái đầu và @tên kênh (mở TikTok ở tab mới), follower kèm thay đổi so với lần ghi trước, đồ thị follower qua các lần ghi, lượt xem thường gặp (kèm số video tính), số video mỗi tuần, điểm KOC, lần ghi cuối và số lần ghi. Lọc theo tên kênh, sắp xếp theo từng cột (giá trị chưa biết luôn xếp cuối), bấm <strong>Xóa</strong> để bỏ theo dõi và <strong>Xuất CSV</strong> để lấy toàn bộ cột.</p>
+        <p>Tick 2 đến 4 kênh rồi bấm <strong>So sánh</strong>: bảng hiện mỗi kênh một cột, giá trị tốt nhất của mỗi dòng in đậm, ngày ghi dưới từng ô, công tắc <strong>Chỉ hiện khác biệt</strong>, và cảnh báo khi ngày ghi hoặc cỡ mẫu của các kênh khác nhau nhiều khiến so sánh có thể lệch. Giá trị có nhãn <strong>đã nhập</strong> lấy từ tệp JSON bạn nhập, không phải kết quả máy chủ Pro vừa tính.</p>
+        <h3 id="theo-doi-san-pham">Theo dõi sản phẩm và tính hoa hồng</h3>
+        <p>Mở thẻ sản phẩm TikTok Shop: mục <strong>Công cụ affiliate</strong> trong bảng sản phẩm có công tắc <strong>Theo dõi sản phẩm</strong>, dòng thay đổi đã bán và giá từ lần xem trước, máy tính hoa hồng (giá bán, % hoa hồng, giá mẫu tùy chọn) và nút tìm sản phẩm trên Shopee, Lazada hoặc 1688. Tab <strong>Sản phẩm</strong> trong <strong>Theo dõi</strong> liệt kê giá, đã bán, thay đổi, đơn/ngày và thu nhập/ngày ước tính, đánh giá, kèm CSV. Đơn/ngày tính cho mọi người bán sản phẩm đó nên chỉ là mức tối đa tham khảo.</p>
+        <h3 id="huong-dan-chi-so">Hướng dẫn chỉ số và mẹo lần đầu</h3>
+        <p>Mục <strong>Hướng dẫn chỉ số</strong> trong menu của Affiliate Hub giải thích từng dấu hiệu và công cụ Pro: nó cho bạn biết điều gì, số liệu lấy từ đâu và giới hạn của nó (ví dụ tóm tắt kênh, so sánh kênh, theo dõi sản phẩm, độ bão hòa ngách, ý định mua và lưu ý chất lượng). Hướng dẫn chỉ nói ý nghĩa, không nêu cách tính.</p>
+        <p>Với gói Pro, lần đầu bạn thấy nhãn trên thẻ video, một mẹo nhỏ hiện cạnh thẻ; khi mở bảng <strong>Phân tích</strong>, một dòng <strong>Mới</strong> dưới các tab nhắc các tab thống kê. Bấm <strong>Đã hiểu</strong> (hoặc ×) để ẩn hẳn; nếu bỏ qua, mẹo tự thôi hiện sau vài lần mở trang; phím <kbd>Esc</kbd> chỉ ẩn mẹo trong lần mở trang đó. Mẹo không che hộp thoại của extension hay thanh trên của TikTok và không chặn cú bấm vào video. Muốn xem lại, bấm <strong>Hiện lại hướng dẫn</strong> trong mục Hướng dẫn chỉ số; tab TikTok đang mở sẽ hiện lại mẹo mà không cần tải lại.</p>
+        <h3 id="hub-du-lieu">Dữ liệu theo dõi và khi nào không ghi</h3>
+        <ul>
+          <li><strong>Xuất, nhập, xóa:</strong> mục <strong>Dữ liệu theo dõi</strong> trong menu của Affiliate Hub có Xuất JSON, Nhập JSON, Tắt theo dõi (giữ dữ liệu đã lưu) và Xóa toàn bộ. Bản sao lưu trong nhóm Thư viện cũng kèm dữ liệu theo dõi; nếu khi khôi phục phần theo dõi không nhập được, cài đặt và Thư viện vẫn được khôi phục và bạn có thể nhập lại tệp đó ở mục này.</li>
+          <li><strong>Cột Thay đổi:</strong> trong tab Kênh và Sản phẩm, cột này so lần ghi mới nhất với lần ghi ngay trước nó.</li>
+          <li><strong>Không ghi:</strong> khi tắt công tắc đọc dữ liệu mạng (<strong>Cài đặt › Nâng cao</strong>), trong cửa sổ ẩn danh; lần ghi khi mở kênh cũng dừng khi tắt công tắc <strong>Tóm tắt kênh</strong> (lượt quét kênh bạn tự chạy trong <strong>Công cụ tài khoản</strong> vẫn được thêm vào). Extension không thu thập chạy ngầm và không tự mở trang kênh hay sản phẩm.</li>
+          <li><strong>Gửi lên máy chủ Pro:</strong> chỉ con số (follower, đã bán, giá) và mã ngẫu nhiên thay cho kênh, video và sản phẩm; tên kênh, link và tên sản phẩm không rời trình duyệt.</li>
+        </ul>
+      </section>
+
+      <section id="audio">
+        <h2>Công cụ › Phát - tốc độ, âm thanh và tự cuộn</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <strong>Tốc độ</strong>
+            <p>Chỉnh tốc độ từ 0.25x đến 4x. Dùng 1.5x hoặc 2x khi muốn xem nhanh nhiều video.</p>
+          </div>
+          <div class="feature-card">
+            <strong>EQ</strong>
+            <p>Bình thường, Tăng bass, Tăng treble, Tăng giọng hoặc Nâng cao với Bass/Mid/Treble.</p>
+          </div>
+          <div class="feature-card">
+            <strong>360 Audio</strong>
+            <p>Tạo hiệu ứng âm thanh chuyển trái/phải. Hiệu quả rõ hơn khi dùng tai nghe.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Cân bằng âm lượng</strong>
+            <p>Giảm tình trạng âm lượng thay đổi đột ngột giữa các video. Bật bằng ô <strong>Âm lượng</strong> trong nhóm Hiện tại.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="download">
+        <h2>Công cụ › Tải về - tải video, audio và ảnh</h2>
+        <h3>Tải video đang xem</h3>
+        <ol class="steps">
+          <li>Mở video TikTok muốn tải.</li>
+          <li>Mở popup, ở nhóm <strong>Hiện tại</strong>.</li>
+          <li>Bấm <strong>Tải video hiện tại</strong> trong thẻ Video hiện tại.</li>
+          <li>Chờ danh sách file hiện ra.</li>
+          <li>Chọn Video HD, No Watermark, Audio, Cover hoặc Images nếu có.</li>
+        </ol>
+        <h3>Tải bằng URL hoặc tải hàng loạt</h3>
+        <p>Vào <strong>Công cụ › Tải về</strong>, dán link TikTok vào ô <strong>Tải video/âm thanh</strong> rồi bấm <strong>Lấy</strong>. Khi đang mở một video, ô này tự điền link của video đó. Nếu có nhiều link, dán mỗi link trên một dòng trong ô <strong>Tải hàng loạt</strong>, bấm <strong>Quét hàng loạt</strong>, sau đó bấm nút <strong>Tải hàng loạt</strong>.</p>
+        <h3>Copy link và Screenshot</h3>
+        <p>Trong thẻ Video hiện tại ở nhóm Hiện tại, bấm <strong>Sao chép link hiện tại</strong> để copy URL video. Bấm <strong>Chụp khung hình</strong> hoặc nhấn <kbd>S</kbd> để chụp khung hình video.</p>
+      </section>
+
+      <section id="library">
+        <h2>Nhóm Thư viện - thư viện cá nhân</h2>
+        <p>Thư viện là nơi lưu bookmark, lịch sử xem, collection, ghi chú và dữ liệu tải xuống. Bookmark và video đã xem nằm đầu nhóm; phân tích và sao lưu nằm trong các mục gập phía dưới.</p>
+        <ul>
+          <li><strong>Lưu video hiện tại:</strong> nút trong thẻ Video hiện tại ở nhóm Hiện tại.</li>
+          <li><strong>Lưu từ bảng Phân tích:</strong> video lưu từ lưới vào collection bạn chọn, kèm số liệu tại thời điểm lưu. Lưu lại cùng video giữ nguyên ghi chú.</li>
+          <li><strong>Watched History:</strong> tự ghi lại video bạn đã xem trong một khoảng thời gian ngắn.</li>
+          <li><strong>Search:</strong> tìm theo caption, tác giả, âm thanh, URL, profile hoặc collection.</li>
+          <li><strong>Export CSV/JSON:</strong> trong mục <strong>Xuất, nhập &amp; sao lưu</strong>, xuất dữ liệu để phân tích hoặc lưu trữ.</li>
+          <li><strong>Backup/Restore:</strong> cùng mục trên, sao lưu và khôi phục toàn bộ dữ liệu extension.</li>
+        </ul>
+        <p>Thư viện giữ tối đa 300 bookmark. Bookmark có ghi chú không bao giờ bị xoá để lấy chỗ; khi đầy, extension báo để bạn tự xoá bớt.</p>
+        <div class="callout">
+          Nếu bạn dùng extension cho công việc, hãy bấm <strong>Sao lưu</strong> định kỳ trước khi dọn dữ liệu trình duyệt hoặc chuyển máy.
+        </div>
+      </section>
+
+      <section id="collections">
+        <h2>Bộ sưu tập - phân loại video</h2>
+        <p>Bộ sưu tập giúp gom bookmark theo mục đích như Nghiên cứu, Hook, Sản phẩm hoặc Đối thủ.</p>
+        <ol class="steps">
+          <li>Vào nhóm <strong>Thư viện</strong>.</li>
+          <li>Tại mục <strong>Lưu vào</strong>, nhập tên bộ sưu tập mới.</li>
+          <li>Bấm <strong>Thêm</strong>.</li>
+          <li>Chọn collection đó khi bookmark hoặc khi chỉnh ghi chú.</li>
+        </ol>
+      </section>
+
+      <section id="notes">
+        <h2>Ghi chú cho bookmark</h2>
+        <p>Ghi chú giúp bạn lưu thêm ngữ cảnh để phân tích video sau này.</p>
+        <ul>
+          <li><strong>Hook:</strong> câu mở đầu hoặc điểm kéo người xem.</li>
+          <li><strong>Angle:</strong> góc tiếp cận nội dung.</li>
+          <li><strong>Product:</strong> sản phẩm được nhắc đến.</li>
+          <li><strong>Competitor:</strong> đối thủ hoặc shop liên quan.</li>
+          <li><strong>Note:</strong> ghi chú tự do.</li>
+        </ul>
+        <p>Trong Thư viện, bấm <strong>Ghi chú</strong> cạnh bookmark, điền nội dung rồi bấm <strong>Lưu ghi chú</strong>. Khi export CSV, các ghi chú này sẽ đi kèm.</p>
+      </section>
+
+      <section id="diagnostics">
+        <h2>Chẩn đoán - kiểm tra lỗi và gửi report</h2>
+        <p>Mục Chẩn đoán trong <strong>Trợ giúp</strong> (nút dấu hỏi trên đầu popup) giúp kiểm tra extension có đang kết nối đúng với TikTok không, nguồn tải video có hoạt động không và dữ liệu local hiện có bao nhiêu.</p>
+        <ol class="steps">
+          <li>Bấm nút <strong>Trợ giúp</strong> trên đầu popup, mở mục <strong>Chẩn đoán</strong>.</li>
+          <li>Bấm <strong>Làm mới</strong>.</li>
+          <li>Bấm <strong>Copy báo cáo</strong>.</li>
+          <li>Gửi report kèm mô tả lỗi cho người hỗ trợ, hoặc bấm nút <strong>Báo lỗi</strong> trên đầu popup.</li>
+        </ol>
+      </section>
+
+      <section id="shortcuts">
+        <h2>Bảng phím tắt</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Phím</th>
+              <th>Chức năng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><kbd>K</kbd></td>
+              <td>Phát / tạm dừng</td>
+            </tr>
+            <tr>
+              <td><kbd>M</kbd></td>
+              <td>Tắt / bật tiếng</td>
+            </tr>
+            <tr>
+              <td><kbd>J</kbd></td>
+              <td>Lùi 3 giây</td>
+            </tr>
+            <tr>
+              <td><kbd>L</kbd></td>
+              <td>Tiến 3 giây</td>
+            </tr>
+            <tr>
+              <td><kbd>&lt;</kbd></td>
+              <td>Chậm hơn</td>
+            </tr>
+            <tr>
+              <td><kbd>&gt;</kbd></td>
+              <td>Nhanh hơn</td>
+            </tr>
+            <tr>
+              <td><kbd>0</kbd></td>
+              <td>Về tốc độ 1x</td>
+            </tr>
+            <tr>
+              <td><kbd>Z</kbd></td>
+              <td>Thu phóng video</td>
+            </tr>
+            <tr>
+              <td><kbd>R</kbd></td>
+              <td>Xoay video</td>
+            </tr>
+            <tr>
+              <td><kbd>S</kbd></td>
+              <td>Chụp khung hình</td>
+            </tr>
+            <tr>
+              <td><kbd>D</kbd></td>
+              <td>Mở menu tải</td>
+            </tr>
+            <tr>
+              <td><kbd>I</kbd></td>
+              <td>Thông tin video</td>
+            </tr>
+            <tr>
+              <td><kbd>C</kbd></td>
+              <td>Tải phụ đề</td>
+            </tr>
+            <tr>
+              <td><kbd>P</kbd></td>
+              <td>Thông tin sản phẩm</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Phím tắt chỉ hoạt động khi bạn không đang gõ trong ô nhập liệu, ô tìm kiếm hoặc khung bình luận. Bảng trên là phím mặc định; đổi phím trong <strong>Cài đặt › Phím tắt</strong>. Hai phím tốc độ nhận cả khi bạn không giữ Shift (phím <kbd>,</kbd> và <kbd>.</kbd>).</p>
+      </section>
+
+      <section id="faq">
+        <h2>Khắc phục sự cố thường gặp</h2>
+        <h3>Popup báo chưa kết nối TikTok</h3>
+        <p>Mở một tab TikTok, nhấn <kbd>F5</kbd>, đóng popup rồi mở lại. Nếu vẫn lỗi, vào <code>chrome://extensions/</code> và bấm <strong>Reload</strong> extension.</p>
+
+        <h3>Tải video bị lỗi</h3>
+        <p>Kiểm tra video có public không, thử lại sau vài phút, hoặc copy link rồi dán vào ô tải thủ công. Nếu vẫn lỗi, copy report trong Diagnostics.</p>
+
+        <h3>Tự cuộn không lướt</h3>
+        <p>Kiểm tra công tắc Tự cuộn, đưa chuột ra khỏi vùng video nếu bật Dừng khi hover, đóng khung bình luận nếu bật Dừng khi đọc bình luận, rồi tải lại trang TikTok nếu cần.</p>
+
+        <h3>PiP không hoạt động</h3>
+        <p>Click/play video TikTok một lần, bật lại PiP và kiểm tra gợi ý từ nút <strong>?</strong> cạnh PiP.</p>
+
+        <h3>Dữ liệu bookmark hoặc history bị mất</h3>
+        <p>Dữ liệu được lưu trong trình duyệt. Nếu bạn xóa dữ liệu website, reset profile Chrome hoặc gỡ extension, dữ liệu local có thể mất. Hãy dùng Backup định kỳ.</p>
+      </section>
+
+      <section id="pro">
+        <h2>Tài khoản Pro</h2>
+        <ul>
+          <li><strong>Đăng nhập:</strong> bấm nút tài khoản trên đầu bảng điều khiển (hoặc đầu Affiliate Hub), đọc và đồng ý thông báo, rồi bấm <strong>Đăng nhập bằng Google</strong>.</li>
+          <li><strong>Mua hoặc gia hạn:</strong> bấm <strong>Mua hoặc gia hạn Pro</strong> để mở pro.sanphamwin.com. Gói 30 ngày 149.000₫, 90 ngày 379.000₫, 180 ngày 599.000₫; chuyển khoản theo mã VietQR, gói kích hoạt tự động khi tiền về. Gia hạn cộng thêm ngày vào hạn hiện tại.</li>
+          <li><strong>Một máy:</strong> mỗi tài khoản Google dùng Pro trên một máy tính tại một thời điểm. Đăng nhập ở máy khác sẽ hỏi xác nhận chuyển và đăng xuất máy kia. Chuyển qua lại giữa 2 máy dùng gần nhất (ví dụ máy công ty và máy ở nhà) không tốn lượt, tối đa 3 lần mỗi ngày; máy mới dùng 1 trong 3 lượt đổi máy trong 30 ngày.</li>
+          <li><strong>Cần mạng:</strong> dấu hiệu Pro được tính trên máy chủ Pro. Khi mất mạng, số liệu thô và các công cụ miễn phí vẫn dùng bình thường.</li>
+        </ul>
+      </section>
+
+      <section id="privacy">
+        <h2>Dữ liệu và quyền riêng tư</h2>
+        <ul>
+          <li>Bookmark, lịch sử xem, ghi chú, bộ sưu tập và lịch sử tải được lưu trong trình duyệt.</li>
+          <li>Một số tính năng như Tải về, Insight hoặc Mở khóa Shop có thể gửi URL video đến dịch vụ hỗ trợ để lấy media hoặc metadata.</li>
+          <li>Extension không chủ động gửi cookie, thông tin đăng nhập hoặc dữ liệu tài khoản TikTok.</li>
+          <li>Khi dùng Pro, máy chủ Pro lưu Gmail, khóa công khai của thiết bị và lịch sử thanh toán; số liệu lưới chỉ gửi dạng con số kèm mã ngẫu nhiên thay cho video, tài khoản, hashtag và âm thanh.</li>
+          <li>Kênh và sản phẩm bạn theo dõi trong Affiliate Hub cùng các lần ghi của chúng chỉ lưu trên máy bạn, sau khi bạn đồng ý trong trang đó.</li>
+          <li>Công tắc, bộ lọc, tốc độ phát và phím tắt lưu trong bộ nhớ đồng bộ của Chrome: khi bạn bật Chrome Sync, chính Chrome sao chép chúng sang tài khoản Google của bạn; tắt Chrome Sync thì chúng chỉ ở máy này. Extension không gửi cài đặt cho ai. Trạng thái mẹo lần đầu chỉ lưu trên máy.</li>
+          <li>Nếu dùng cho công việc, hãy sao lưu bằng <strong>Sao lưu</strong> định kỳ.</li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <p>Phát triển bởi <a href="https://ongchummo.vn" target="_blank" rel="noreferrer">ongchummo.vn</a>. Khi cần hỗ trợ, hãy gửi kèm Diagnostics report để việc xử lý nhanh hơn.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="huong_dan_nav.js"></script>
+</body>
+</html>

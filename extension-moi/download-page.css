@@ -1,0 +1,17 @@
+:root { font-family: var(--brand-font); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+main { width: min(620px, 100%); padding: clamp(24px, 5vw, 44px); border: 1px solid var(--brand-line); border-top-color: var(--brand-edge); border-radius: 16px; background: var(--brand-surface); }
+.brand { font-size: 12px; margin-top: 0; }
+h1 { font-size: clamp(24px, 5vw, 32px); margin: 10px 0 20px; }
+.filename { overflow-wrap: anywhere; color: var(--brand-text); }
+progress { width: 100%; height: 14px; accent-color: var(--brand-cta); }
+#download-detail { min-height: 2.8em; color: var(--brand-muted); line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+button { font: inherit; font-weight: 700; padding: 12px 18px; border: 1px solid var(--brand-cta); border-radius: 10px; color: #fff; background: var(--brand-cta); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+button:hover:not(:disabled) { border-color: var(--brand-cta-hover); background: var(--brand-cta-hover); }
+#download-cancel { color: var(--brand-text); border-color: var(--brand-line-strong); background: transparent; }
+#download-cancel:hover:not(:disabled) { border-color: rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .05); }
+button:disabled { cursor: default; opacity: .5; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.help { color: var(--brand-muted); font-size: 14px; line-height: 1.6; margin: 28px 0 0; }

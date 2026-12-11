@@ -1,0 +1,13 @@
+:root { font: 15px/1.5 var(--brand-font); }
+* { box-sizing: border-box; } body { margin: 0; padding: clamp(16px,4vw,40px); } main { max-width: 960px; margin: auto; }
+h1 { font-size: 28px; } h2 { font-size: 20px; } p { color: var(--brand-muted); } section { padding: 20px; margin: 22px 0; border: 1px solid var(--brand-line); border-top-color: var(--brand-edge); border-radius: 14px; background: var(--brand-surface); }
+button,input,select { font: inherit; } button,select,input[type="text"] { color: var(--brand-text); background: var(--brand-bg); border: 1px solid var(--brand-line-strong); border-radius: 8px; padding: 9px 12px; }
+button { cursor: pointer; background: var(--brand-surface-2); transition: border-color .15s ease, background-color .15s ease; } button:hover:not(:disabled) { border-color: rgba(255,255,255,.32); } button:disabled { opacity: .45; cursor: default; }
+#cleanup-scan { border-color: rgb(var(--brand-accent-rgb) / .55); background: rgb(var(--brand-accent-rgb) / .1); color: #fff; font-weight: 700; }
+#cleanup-confirm { color: #fff; background: var(--brand-cta); border-color: var(--brand-cta); font-weight: 700; } #cleanup-confirm:hover:not(:disabled) { background: var(--brand-cta-hover); border-color: var(--brand-cta-hover); }
+label { display: block; } label > span { margin: 0 7px; } .scan-form,.buttons { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; } .scan-form label span { display: block; margin-bottom: 6px; }
+select { max-width: min(600px,80vw); } input[type="checkbox"] { accent-color: var(--brand-cta); } .ack { margin: 18px 0; }
+ul { padding: 0; list-style: none; } li { padding: 9px 0; border-bottom: 1px solid var(--brand-line); overflow-wrap: anywhere; } li a { color: var(--brand-accent); }
+[hidden] { display: none !important; } :focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+#cleanup-status { min-height: 24px; } #cleanup-account,#cleanup-summary { color: var(--brand-heading); font-weight: 600; }
+li.muted { color: var(--brand-muted); border-bottom: 0; }

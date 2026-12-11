@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Audio playlist</title>
+  <link rel="stylesheet" href="brand-page.css">
+  <link rel="stylesheet" href="audio-player.css">
+</head>
+<body>
+  <main>
+    <header><p class="brand">Ông Chú MMO</p><h1 data-t="audioPlaylist">Audio playlist</h1></header>
+    <section aria-labelledby="playlist-current">
+      <h2 id="playlist-current"></h2>
+      <p id="playlist-status" role="status" aria-live="polite"></p>
+      <div class="transport">
+        <button id="playlist-previous" type="button" data-t="previous">Previous</button>
+        <button id="playlist-resume" type="button" data-t="resume">Resume</button>
+        <button id="playlist-pause" type="button" data-t="pause">Pause</button>
+        <button id="playlist-next" type="button" data-t="next">Next</button>
+      </div>
+      <label for="playlist-seek" data-t="playlistSeek">Playback position</label>
+      <input id="playlist-seek" type="range" min="0" max="1" step="0.1" value="0">
+      <output id="playlist-time" for="playlist-seek">0:00 / 0:00</output>
+      <div class="settings">
+        <label><span data-t="volume">Volume</span><input id="playlist-volume" type="range" min="0" max="1" step="0.01" value="1"></label>
+        <label><input id="playlist-shuffle" type="checkbox"><span data-t="shuffle">Shuffle</span></label>
+        <label><span data-t="repeat">Repeat</span><select id="playlist-repeat">
+          <option value="off" data-t="repeatOff">Off</option><option value="one" data-t="repeatOne">One track</option><option value="all" data-t="repeatAll">All tracks</option>
+        </select></label>
+      </div>
+    </section>
+    <form id="playlist-add">
+      <label for="playlist-url" data-t="playlistAdd">Add video URL</label>
+      <div class="add-row"><input id="playlist-url" type="url" required placeholder="https://www.douyin.com/video/…"><button type="submit" data-t="playlistAdd">Add video URL</button></div>
+    </form>
+    <ol id="playlist-queue" aria-label="Playlist"></ol>
+    <p class="help" data-t="playlistHelp">Audio keeps playing when this control page closes. After a browser restart, choose Resume.</p>
+  </main>
+  <audio id="playlist-audio" preload="metadata"></audio>
+  <script src="runtime-i18n.js"></script>
+  <script src="platform-adapters.js"></script>
+  <script src="audio-player.js"></script>
+</body>
+</html>

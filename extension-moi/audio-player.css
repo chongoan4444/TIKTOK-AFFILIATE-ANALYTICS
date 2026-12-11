@@ -1,0 +1,26 @@
+:root { font: 15px/1.5 var(--brand-font); }
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(16px, 4vw, 40px); }
+main { max-width: 850px; margin: auto; }
+.help { color: var(--brand-muted); }
+.brand { font-size: 12px; }
+h1 { font-size: 28px; margin: 8px 0 24px; } h2 { font-size: 20px; overflow-wrap: anywhere; }
+section, form { background: var(--brand-surface); border: 1px solid var(--brand-line); border-top-color: var(--brand-edge); border-radius: 14px; padding: 22px; margin: 20px 0; }
+button, input, select { font: inherit; }
+button, select { border: 1px solid var(--brand-line-strong); border-radius: 8px; color: var(--brand-text); background: var(--brand-surface-2); padding: 8px 13px; }
+button { cursor: pointer; transition: border-color .15s ease, background-color .15s ease; } button:hover:not(:disabled) { border-color: rgba(255, 255, 255, .32); } button:disabled { opacity: .45; cursor: default; }
+/* Resume or Pause, whichever can act now (audio-player.js). */
+.transport .primary { color: #fff; background: var(--brand-cta); border-color: var(--brand-cta); font-weight: 700; }
+.transport .primary:hover:not(:disabled) { background: var(--brand-cta-hover); border-color: var(--brand-cta-hover); }
+.row-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; font-weight: 700; }
+.transport, .settings { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+input[type="range"] { accent-color: var(--brand-cta); } #playlist-seek { display: block; width: 100%; }
+.settings label { display: flex; align-items: center; gap: 9px; }
+.add-row { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+input[type="url"] { flex: 1; min-width: 200px; color: var(--brand-text); background: var(--brand-bg); border: 1px solid var(--brand-line-strong); padding: 10px; border-radius: 8px; }
+ol { padding: 0; list-style-position: inside; }
+li { display: flex; gap: 8px; padding: 12px 0; align-items: center; border-bottom: 1px solid var(--brand-line); }
+li[aria-current="true"] { border-left: 4px solid var(--brand-accent); padding-left: 12px; }
+.track-title { flex: 1; min-width: 100px; overflow-wrap: anywhere; text-align: left; border-color: transparent; background: transparent; }
+:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+@media (max-width: 580px) { li { flex-wrap: wrap; } section, form { padding: 16px; } }

@@ -1,0 +1,5 @@
+Mediabunny and @mediabunny/mp3-encoder 1.60.0 — Vanilagy and contributors, MPL-2.0.
+https://github.com/Vanilagy/mediabunny/tree/v1.60.0
+LAME 3.100 MP3 encoder — LAME project, LGPL. https://lame.sourceforge.io/
+Corresponding LAME source: lame-3.100.tar.gz (official SourceForge release), license: LAME-LGPL.txt, binding: lame-bridge.c, upstream build instructions: BUILD-SOURCE.txt.
+Static-worker adaptation source: mp3-encoder.mjs and prepare-media-codecs.mjs.txt. Reproduce with npm ci then npm run codecs:prepare from the extension source repository. No CDN/runtime code downloads.

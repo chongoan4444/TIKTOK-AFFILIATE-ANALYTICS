@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Profile and Story privacy</title><link rel="stylesheet" href="brand-page.css"><link rel="stylesheet" href="privacy-panel.css"></head>
+<body><main>
+  <header><p class="eyebrow" data-i18n="privacyEyebrow">OWNER-FACING VIEW HISTORY</p><h1 data-i18n="privacyTitle">Profile and Story privacy</h1><p data-i18n="privacyDefaultOff">Off by default. The page you pick opens only after protection is checked and on.</p></header>
+  <section aria-labelledby="capabilities-title"><h2 id="capabilities-title" data-i18n="privacyCapabilities">Verification by platform and view type</h2><div id="capabilities" class="capabilities"></div><p class="muted" data-i18n="privacySeparateEvidence">Turning protection on does not by itself prove the owner cannot see your visit. Each kind of page must be tested for real, from the owner’s side too, before it can be used.</p></section>
+  <section aria-labelledby="open-title"><h2 id="open-title" data-i18n="privacyPreflight">Check protection before opening</h2>
+    <form id="privacy-form"><div class="controls"><label><span data-i18n="privacyPlatform">Platform</span><select id="platform"><option value="tiktok">TikTok</option><option value="douyin">Douyin</option></select></label><label><span data-i18n="privacyViewType">View type</span><select id="kind"><option value="profile" data-i18n="privacyProfile">Profile</option><option value="story" data-i18n="privacyStory">Story</option></select></label></div>
+      <label for="target-url" data-i18n="privacyTargetUrl">Native profile or Story URL</label><input id="target-url" type="url" required placeholder="https://www.tiktok.com/@account" autocomplete="off" aria-describedby="privacy-open-help">
+      <p id="privacy-open-help" class="muted" data-i18n="privacyOpenHelp">A new tab opens only when this kind of page has passed its checks and protection for the tab is on. If it cannot be protected, the page does not open.</p>
+      <button id="preflight" type="submit" data-i18n="privacyCheckOpen">Check and open with verified protection</button>
+    </form><p id="result" role="status" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="tabs-title"><div class="section-title"><h2 id="tabs-title" data-i18n="privacyTabScopes">Protected tabs</h2><div class="controls"><button id="refresh" data-i18n="privacyRefresh">Refresh status</button><button id="disable-all" data-i18n="privacyDisableAll">Turn off all tab protection</button></div></div><div id="scopes"></div></section>
+  <section aria-labelledby="evidence-title"><h2 id="evidence-title" data-i18n="privacyEvidenceRequired">Evidence required before availability</h2><ol><li data-i18n="privacyEvidenceNative">Observe the native receipt request for this exact platform and view type, with its endpoint, method, resource type and initiator.</li><li data-i18n="privacyEvidenceControl">With two controlled accounts, confirm that the unprotected control visit appears in the owner's native view history.</li><li data-i18n="privacyEvidenceProtected">Repeat the visits with protection on, and check from the owner’s account that those visits do not show in Chrome and Coc Coc.</li></ol><p class="muted" data-i18n="privacyNoRetroactive">Protection cannot erase visits that happened before it was enabled.</p></section>
+</main><script src="runtime-i18n.js"></script><script src="privacy-panel.js"></script></body>
+</html>

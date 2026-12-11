@@ -1,0 +1,182 @@
+/* Filter Section Improvements */
+
+.filter-profiles-quick {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: end;
+  padding: 10px;
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgb(var(--accent-rgb) / 0.05), rgb(var(--accent-rgb) / 0.03));
+}
+
+.filter-profiles-quick label {
+  display: grid;
+  gap: 4px;
+}
+
+.filter-profiles-quick span {
+  color: var(--mt);
+  font-size: var(--fs-11);
+  font-weight: 800;
+}
+
+.simple-keywords {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  background: var(--glass);
+}
+
+.simple-keywords label {
+  display: grid;
+  gap: 4px;
+}
+
+.simple-keywords label span {
+  color: var(--mt);
+  font-size: var(--fs-11);
+  font-weight: 800;
+}
+
+.filter-quick-actions {
+  display: grid;
+  gap: 6px;
+}
+
+.filter-action-compact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-action-compact span {
+  color: var(--mt);
+  font-size: var(--fs-11);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.filter-action-compact .tpt-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.filter-scope-compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--bd);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+:root.light-theme .filter-scope-compact {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.scope-label {
+  color: var(--mt);
+  font-size: var(--fs-11);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Advanced Section Collapsible */
+.advanced-section {
+  margin-top: 12px;
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  background: var(--glass);
+  overflow: hidden;
+}
+
+.advanced-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s var(--anim);
+  list-style: none;
+}
+
+.advanced-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.advanced-toggle:hover {
+  background: rgb(var(--accent-rgb) / 0.05);
+}
+
+.advanced-toggle span {
+  color: var(--tx);
+  font-size: var(--fs-12);
+  font-weight: 800;
+}
+
+.advanced-toggle .chevron {
+  flex-shrink: 0;
+  color: var(--mt);
+  transition: transform 0.2s var(--anim);
+}
+
+.advanced-section[open] .advanced-toggle .chevron {
+  transform: rotate(180deg);
+}
+
+.advanced-content {
+  display: grid;
+  gap: 10px;
+  padding: 0 12px 12px;
+  animation: slideDown 0.2s var(--anim);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Compact filter row for mobile */
+@media (max-width: 480px) {
+  .filter-profiles-quick {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-action-compact {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Label on its own row, then the four scopes as a 2x2 grid instead of
+     four full-width rows. */
+  .filter-scope-compact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-scope-compact .scope-label {
+    grid-column: 1 / -1;
+  }
+
+  .scope-chip {
+    width: 100%;
+  }
+
+  .scope-chip span {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pro account</title><link rel="stylesheet" href="brand-page.css"><link rel="stylesheet" href="pro-panel.css"></head>
+<body><main>
+  <header><p class="eyebrow" data-i18n="proEyebrow">PRO PLAN</p><h1 data-i18n="proTitle">Pro account</h1><p class="muted" data-i18n="proIntro">Pro analytics are computed on the Pro server. Sign in with Google. The Pro extension works on one computer at a time; the web app opens in up to 2 browsers at once.</p></header>
+  <p id="reason" class="notice" hidden></p>
+  <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+  <!-- Under the notice when the Pro server cannot be reached: how to turn on secure
+       DNS, step by step in the names this browser uses (pro-panel.js picks the steps). -->
+  <section id="dns-help" class="dns-help" aria-labelledby="dns-help-title" hidden>
+    <h2 id="dns-help-title" data-i18n="proDnsGuideTitle">How to get Pro back: turn on secure DNS (about a minute)</h2>
+    <ol class="dns-steps">
+      <li><span id="dns-step-1"></span><div id="dns-open" class="controls"><button id="dns-settings" type="button" class="primary" data-i18n="proOpenSecureDns">Open secure DNS settings</button></div></li>
+      <li id="dns-step-2"></li>
+      <li id="dns-step-3"></li>
+      <li data-i18n="proDnsRestart">Close the browser completely (every window) and open it again. Pro works again; if you were not signed in, open this page again and press “Sign in with Google”.</li>
+    </ol>
+    <p class="muted" data-i18n="proDnsManaged">If the switch is greyed out (it says the browser is managed), this computer does not allow changing DNS in the browser. Try another network, such as your phone’s hotspot, or ask whoever looks after the computer to set its DNS to 1.1.1.1.</p>
+  </section>
+
+  <!-- The plan's last days: what Pro did on this computer, read from local data only. -->
+  <section id="recap" class="recap" aria-labelledby="recap-title" hidden>
+    <h2 id="recap-title" data-i18n="proRecapTitle">What Pro did for you</h2>
+    <p class="muted" data-i18n="proRecapLead">On this computer, with Pro:</p>
+    <ul id="recap-list" class="recap-list"></ul>
+    <p id="recap-ends" class="muted"></p>
+    <div class="controls"><button id="recap-renew" type="button" class="primary" data-i18n="proRecapRenew">Renew Pro</button></div>
+  </section>
+
+  <!-- The account comes first for a signed-in user. A guest sees the sign-in
+       card right under the header, above the plans (CSS order on body.guest):
+       the notice's summary line stays before its one button, which agrees and
+       opens Google sign-in; the detailed list folds below it. -->
+  <section id="consent" aria-labelledby="consent-title" hidden>
+    <h2 id="consent-title" data-i18n="proConsentTitle">Sign in to use Pro</h2>
+    <p data-i18n="proConsentSummary">The Pro server keeps your Google account, a device key and your IP range; the extension sends numbers only, never your TikTok cookies or login.</p>
+    <button id="consent-accept" type="button" class="primary" data-i18n="proConsentAccept">Agree and sign in with Google</button>
+    <details class="terms">
+    <summary data-i18n="proConsentDetails">What is sent and kept, in detail</summary>
+    <ul>
+      <li data-i18n="proConsentEmail">The Pro server keeps your Google account ID, e-mail address and name to tie your plan, orders and payments to you; your e-mail is used only for payment receipts.</li>
+      <li data-i18n="proConsentDevice">This browser creates a device key that never leaves it; the server keeps only its public part and a label such as “Chrome · Windows” to know which computer is active.</li>
+      <li data-i18n="proConsentNumbers">For Pro marks, the extension sends numbers only (views, likes, comments, shares, saves, followers, upload time, and whether a video is pinned, a Shop video or an ad). Videos, hashtags and sounds are replaced by random codes that change every browser session; links, account names and captions are never sent.</li>
+      <li data-i18n="proConsentLogs">To prevent abuse, the server keeps your IP address range for 30 days, and the hosting provider's access logs keep full IP addresses for 30 days.</li>
+      <li data-i18n="proConsentNoTiktok">The extension never sends your TikTok cookies, login or browsing history, and the server never contacts TikTok.</li>
+    </ul>
+    </details>
+    <p class="muted"><span data-i18n="proConsentPolicy">Details are in the privacy policy.</span> <a href="PRIVACY_POLICY.html" target="_blank" rel="noopener" data-i18n="proPolicyLink">Privacy policy</a></p>
+  </section>
+
+  <section id="signin" aria-labelledby="signin-title" hidden>
+    <h2 id="signin-title" data-i18n="proSignInTitle">Sign in</h2>
+    <p id="signout-reason" class="muted" hidden></p>
+    <button id="signin-button" type="button" class="primary" data-i18n="proSignInGoogle">Sign in with Google</button>
+  </section>
+
+  <section id="switch" aria-labelledby="switch-title" hidden>
+    <h2 id="switch-title" data-i18n="proSwitchTitle">This account is active on another computer</h2>
+    <dl class="facts"><dt data-i18n="proSwitchDevice">Active computer</dt><dd id="switch-device"></dd><dt data-i18n="proSwitchLastSeen">Last used</dt><dd id="switch-seen"></dd><dt data-i18n="proSwitchesLeft">Switches left (30 days)</dt><dd id="switch-left"></dd></dl>
+    <p class="muted" id="switch-help" data-i18n="proSwitchHelp">Moving Pro here signs the other computer out. Each move uses one switch.</p>
+    <p class="muted" id="switch-help-free" data-i18n="proSwitchHelpFree" hidden>This is one of the two computers you used most recently, so moving Pro here uses no switch. The other computer will be signed out.</p>
+    <div class="controls"><button id="switch-confirm" type="button" class="primary" data-i18n="proSwitchConfirm">Use Pro on this computer</button><button id="switch-cancel" type="button" data-i18n="proCancel">Cancel</button></div>
+  </section>
+
+  <section id="account" aria-labelledby="account-title" hidden>
+    <h2 id="account-title" data-i18n="proAccountTitle">Your plan</h2>
+    <dl class="facts"><dt data-i18n="proAccountEmail">Google account</dt><dd id="acc-email"></dd><dt data-i18n="proAccountPlan">Plan</dt><dd id="acc-plan"></dd><dt data-i18n="proAccountExpires">Valid until</dt><dd id="acc-expires"></dd><dt data-i18n="proSwitchesLeft">Switches left (30 days)</dt><dd id="acc-switches"></dd></dl>
+    <p id="acc-warning" class="notice" hidden></p>
+    <div class="controls"><button id="buy" type="button" class="primary" data-i18n="proBuy">Buy or renew Pro</button><button id="manage" type="button" data-i18n="proManage">Manage account on the web</button><button id="newsletter" type="button" data-i18n="proNewsletter">Subscribe to the e-mail newsletter</button><button id="refresh" type="button" data-i18n="proRefresh">Refresh</button><button id="signout" type="button" data-i18n="proSignOut">Sign out on this computer</button></div>
+    <div id="own-key" class="own-key" hidden>
+      <h3 id="own-key-title" data-i18n="proOwnKeyTitle">Your own product data key</h3>
+      <p class="muted" data-i18n="proOwnKeyHelp">Optional. Paste the API key of your product data account to use it for your own lookups and checks. It is sent once to the Pro server, kept encrypted there and never shown again; without it the shared key is used.</p>
+      <p id="own-key-state" class="muted" role="status"></p>
+      <div class="controls"><input id="own-key-input" type="password" autocomplete="off" spellcheck="false" aria-labelledby="own-key-title"><button id="own-key-save" type="button" class="primary" data-i18n="proOwnKeySave">Save key</button><button id="own-key-remove" type="button" data-i18n="proOwnKeyRemove">Remove key</button></div>
+    </div>
+    <div id="ai" class="ai-consent" hidden>
+      <h3 id="ai-title" tabindex="-1" data-i18n="proAiTitle">🤖 AI channel reviews</h3>
+      <p class="muted" data-i18n="proAiLead">The channel summary on TikTok can ask your own Gemini or ChatGPT to review the channel you are viewing and suggest what to improve.</p>
+      <ul>
+        <li data-i18n="proAiWhat">What is sent: the figures of that channel (summary, health, and views, likes, comments, shares, saves, length, Shop and ad marks of up to 40 recent videos) and the captions of up to 10 of its videos, with links, e-mail addresses and phone numbers removed.</li>
+        <li data-i18n="proAiWhere">Where: only to the Gemini or ChatGPT tab you are signed in to, under your own account; never to our server. The conversation stays in your AI account.</li>
+        <li data-i18n="proAiWhen">When: only when you press “Ask AI” in the channel summary; never in the background.</li>
+        <li data-i18n="proAiNever">Never sent: the channel name, links, comments, or your TikTok login and cookies.</li>
+      </ul>
+      <fieldset class="ai-provider">
+        <legend data-i18n="proAiProvider">AI to use</legend>
+        <label><input type="radio" name="ai-provider" value="gemini" checked> Gemini</label>
+        <label><input type="radio" name="ai-provider" value="chatgpt"> ChatGPT</label>
+      </fieldset>
+      <p id="ai-state" class="muted" role="status"></p>
+      <div class="controls"><button id="ai-accept" type="button" class="primary" data-i18n="proAiAccept">Turn on AI reviews</button><button id="ai-revoke" type="button" data-i18n="proAiRevoke" hidden>Turn off AI reviews</button></div>
+      <div id="translate-ai" hidden>
+        <h3 id="translate-ai-title" tabindex="-1" data-i18n="proTranslateAiTitle">🌐 AI translation of Douyin content</h3>
+        <p class="muted" data-i18n="proTranslateAiLead">The scan results and the comments on Douyin can ask your own Gemini or ChatGPT to translate captions and comments into the language you use here.</p>
+        <ul>
+          <li data-i18n="proTranslateAiWhat">What is sent: up to 30 captions or comments per press, after removing the links, @names, e-mail addresses and phone numbers it can recognise.</li>
+          <li data-i18n="proAiWhere">Where: only to the Gemini or ChatGPT tab you are signed in to, under your own account; never to our server. The conversation stays in your AI account.</li>
+          <li data-i18n="proTranslateAiWhen">When: only when you press a Translate button; never in the background, and never in a private window.</li>
+          <li data-i18n="proTranslateAiNever">Never sent: channel names, commenters' account names, video IDs, or your login and cookies.</li>
+        </ul>
+        <fieldset class="ai-provider">
+          <legend data-i18n="proAiProvider">AI to use</legend>
+          <label><input type="radio" name="translate-ai-provider" value="gemini" checked> Gemini</label>
+          <label><input type="radio" name="translate-ai-provider" value="chatgpt"> ChatGPT</label>
+        </fieldset>
+        <p id="translate-ai-state" class="muted" role="status"></p>
+        <div class="controls"><button id="translate-ai-accept" type="button" class="primary" data-i18n="proTranslateAiAccept">Turn on AI translation</button><button id="translate-ai-revoke" type="button" data-i18n="proTranslateAiRevoke" hidden>Turn off AI translation</button></div>
+      </div>
+      <div id="advisor-ai" hidden>
+        <h3 id="advisor-ai-title" tabindex="-1" data-i18n="proAdvisorAiTitle">🧭 Niche suggestions for the channel advisor</h3>
+        <p class="muted" data-i18n="proAdvisorAiLead">On a TikTok channel page, “Suggest niches” asks Gemini or ChatGPT to read the video captions and suggest product niches that fit the channel. Suggestions wait for your review before they enter the channel profile.</p>
+        <ul>
+          <li data-i18n="proAdvisorAiWhat">What is sent: the captions of up to 10 videos of that channel (no view counts or other figures), with links, e-mail addresses, phone numbers and mentioned accounts removed, plus the list of product niches and filming formats to pick from.</li>
+          <li data-i18n="proAdvisorAiWhere">Where: only to the Gemini or ChatGPT tab you are signed in to, under your own account; never to our server. The extension stores no captions; your AI chat keeps its own history in your account.</li>
+          <li data-i18n="proAdvisorAiWhen">When: only when you press “Suggest niches” on the page of a channel linked to a channel profile; never in the background.</li>
+          <li data-i18n="proAdvisorAiNever">Never sent: the channel name, links, comments, your channel profiles or your TikTok login.</li>
+          <li data-i18n="proAdvisorAiFit">“Why does it fit?” on an opened product card sends that same AI tab: the product name, price, commission and units sold, the labels on the card, the chosen niches and the channel health tips. Only when you press it; the answer shows for now and is not saved.</li>
+        </ul>
+        <p class="muted" data-i18n="proAdvisorDataLine">Products that fit (Pro) send the Pro server: the niches you chose or excluded, a follower range and a video-count range (not exact numbers), and the Product IDs with a day code of products already shown, so they are not repeated. The channel name, the profile name and your TikTok login are never sent.</p>
+        <fieldset class="ai-provider">
+          <legend data-i18n="proAiProvider">AI to use</legend>
+          <label><input type="radio" name="advisor-ai-provider" value="gemini" checked> Gemini</label>
+          <label><input type="radio" name="advisor-ai-provider" value="chatgpt"> ChatGPT</label>
+        </fieldset>
+        <p id="advisor-ai-state" class="muted" role="status"></p>
+        <div class="controls"><button id="advisor-ai-accept" type="button" class="primary" data-i18n="proAdvisorAiAccept">Turn on niche suggestions</button><button id="advisor-ai-revoke" type="button" data-i18n="proAdvisorAiRevoke" hidden>Turn off niche suggestions</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" class="plans" aria-labelledby="plans-title" hidden>
+    <h2 id="plans-title" data-i18n="proPlansTitle">Pick the plan that fits you</h2>
+    <div class="tiers">
+      <article class="tier" id="tier-free">
+        <span class="badge current" data-i18n="proTierCurrent">Your plan</span>
+        <h3 data-i18n="proPlanFree">Free</h3>
+        <p class="tier-price">0₫</p>
+        <ul class="ticks">
+          <li data-i18n="proCompareDownload">Download videos, sounds, playlists and account scans</li>
+          <li data-i18n="proCompareRaw">Raw numbers on cards and the basic analytics table</li>
+        </ul>
+      </article>
+      <article class="tier popular" id="tier-pro">
+        <span class="badge popular-badge" data-i18n="proTierPopular">🔥 Most popular</span>
+        <span class="badge current" data-i18n="proTierCurrent">Your plan</span>
+        <h3 data-i18n="proPlanPro">Pro</h3>
+        <p class="tier-price" id="pro-price"></p>
+        <button id="offer-buy" type="button" class="primary block" data-i18n="proOfferCta">Upgrade to Pro now</button>
+        <ul class="ticks">
+          <li data-i18n="proTierEverythingFree">Everything in Free, plus:</li>
+          <li data-i18n="proCompareMarks">Pro marks on the video grid and Pro columns</li>
+          <li data-i18n="proCompareChannel">Channel summary, KOC score and niche saturation</li>
+          <li data-i18n="proCompareHot">Daily hot products by niche</li>
+          <li data-i18n="proCompareCreator">Golden posting hours, AI scripts and AI channel reviews</li>
+          <li data-i18n="proCompareGrowth">KOC finder, one-page channel report and competitor video watchlist</li>
+          <li data-i18n="proCompareTrack">Comment intent, competitor and product tracking</li>
+          <li data-i18n="proFeatureAffiliateTitle">Affiliate tools</li>
+        </ul>
+        <p class="fine" data-i18n="proOfferFine">Paid by bank transfer (VietQR); Pro turns on by itself within seconds. Buying again while Pro is active adds the days to your end date.</p>
+      </article>
+      <!-- Super VIP, or VIP (data-plan="plus") while the server says VIP is on sale: pro-panel.js shows one set. -->
+      <article class="tier vip" id="vip">
+        <span class="badge gold" data-i18n="proTierTop" data-plan="super">👑 Top plan</span>
+        <h3 data-i18n="proPlanSuperVip" data-plan="super">Super VIP</h3>
+        <h3 data-i18n="proPlanPlus" data-plan="plus" hidden>VIP</h3>
+        <p class="tier-price" data-i18n="proTierVipPrice" data-plan="super">Contact us</p>
+        <p class="tier-price" id="plus-price" data-plan="plus" hidden></p>
+        <p class="tagline" id="plus-upgrade" data-i18n="proPlusUpgradeNote" hidden>Have Pro? Pay only the difference for the days you have left.</p>
+        <p class="tagline" data-i18n="proVipLead" data-plan="super">Add Ông Chú MMO as a friend now!</p>
+        <button id="vip-contact" type="button" class="vip-button block" data-i18n="proVipCta" data-plan="super">See the Super VIP plan</button>
+        <button id="plus-buy" type="button" class="vip-button block" data-i18n="proPlusCta" data-plan="plus" hidden>See the VIP plan</button>
+        <ul class="ticks gold-ticks">
+          <li data-i18n="proTierEverythingPro">Everything in Pro, plus:</li>
+          <li data-i18n="proVipPointHot">Extended winning product lists in every niche, not just the top picks</li>
+          <li data-i18n="proVipPoint2">A product check from a link or Product ID: a score out of 100, strengths, warnings and what is still unknown</li>
+          <li data-i18n="proVipPoint1">Product numbers inside the extension: price, estimated commission, total sold, sales speed and stock</li>
+          <li data-i18n="proVipPoint3">Tracked products keep their numbers over time, and everything in Pro is included</li>
+        </ul>
+      </article>
+    </div>
+    <!-- Before sign-in the cards cannot name every plan on sale: the website's price list does. -->
+    <p class="plans-all" id="plans-all" hidden><button id="pricing-all" type="button" class="link-button" data-i18n="proPricingAll">See the full price list</button></p>
+  </section>
+
+  <section id="invite" class="invite" aria-labelledby="invite-title" hidden>
+    <div class="invite-gift" aria-hidden="true">🎁</div>
+    <div class="invite-body">
+      <h2 id="invite-title" tabindex="-1" data-i18n="inviteTitle">Invite a friend — you both get 7 days of Pro free</h2>
+      <div id="invite-reward" class="invite-reward" role="status" hidden><span class="confetti" aria-hidden="true"></span><strong id="invite-reward-text"></strong></div>
+      <div id="invite-signed" hidden>
+        <div class="invite-link"><input id="invite-url" type="text" readonly aria-labelledby="invite-title"><button id="invite-copy" type="button" class="primary" data-i18n="inviteCopy">Copy invite link</button></div>
+        <div class="invite-row">
+          <canvas id="invite-qr" width="132" height="132" role="img" data-i18n-label="inviteQr" aria-label="QR code of your invite link"></canvas>
+          <div class="invite-stats"><p id="invite-days" class="invite-days"></p><p id="invite-counts" class="muted"></p>
+            <button id="invite-partner" type="button" class="secondary" data-i18n="invitePartnerOpen" hidden>See your commission and payouts</button></div>
+        </div>
+      </div>
+      <div id="invite-pending" hidden>
+        <p class="muted" data-i18n="inviteUnavailable">Your invite link has not loaded yet. Press Refresh to try again.</p>
+        <button id="invite-refresh" type="button" class="primary" data-i18n="proRefresh">Refresh</button>
+      </div>
+      <div id="invite-guest" hidden>
+        <p class="muted" data-i18n="inviteGuest">Sign in to get your own invite link.</p>
+        <button id="invite-signin" type="button" class="primary" data-i18n="inviteSignIn">Sign in to get your invite link</button>
+      </div>
+      <p id="invite-rule" class="muted fine" data-i18n="inviteRule">Friends get 7 days when they pay their first plan; you get 7 days at the same time.</p>
+    </div>
+  </section>
+
+  <section id="offer" class="offer" aria-labelledby="offer-title" hidden>
+    <h2 id="offer-title" data-i18n="proOfferTitle">What Pro does for you</h2>
+    <p class="muted" data-i18n="proOfferLead">Free shows the raw numbers. Pro reads them for you on the Pro server and puts the answer right on TikTok.</p>
+    <ul class="features">
+      <li><span class="icon" aria-hidden="true">🔥</span><strong data-i18n="proFeatureHotTitle">Winning products to promote today</strong><span data-i18n="proFeatureHotText">Every day see which products are selling fastest in each niche and which ones just launched, right from TikTok or the Affiliate Hub.</span></li>
+      <li><span class="icon" aria-hidden="true">🚀</span><strong data-i18n="proFeatureGridTitle">Marks on the video grid</strong><span data-i18n="proFeatureGridText">Outlier videos against their channel, view speed, rising videos and unusual engagement, right on each video card.</span></li>
+      <li><span class="icon" aria-hidden="true">📊</span><strong data-i18n="proFeatureChannelTitle">Channel summary and KOC score</strong><span data-i18n="proFeatureChannelText">Reach, engagement by views and by followers, Shop and ad share and a reference KOC score on every channel page.</span></li>
+      <li><span class="icon" aria-hidden="true">🧭</span><strong data-i18n="proFeatureNicheTitle">Niche saturation</strong><span data-i18n="proFeatureNicheText">On TikTok search: is the niche open, competitive or saturated, and which products and hashtags it pushes most.</span></li>
+      <li><span class="icon" aria-hidden="true">💬</span><strong data-i18n="proFeatureCommentsTitle">Purchase intent in comments</strong><span data-i18n="proFeatureCommentsText">Price, where-to-buy and shipping questions, objections and the share of buyers ready to order.</span></li>
+      <li><span class="icon" aria-hidden="true">🎯</span><strong data-i18n="proFeatureTrackTitle">Competitor and product tracking</strong><span data-i18n="proFeatureTrackText">See what changed since your last view, and compare channels side by side in the Affiliate Hub.</span></li>
+      <li><span class="icon" aria-hidden="true">💰</span><strong data-i18n="proFeatureAffiliateTitle">Affiliate tools</strong><span data-i18n="proFeatureAffiliateText">Commission calculator, ad and TikTok Shop labels, product names and links in tables and CSV, and bulk actions.</span></li>
+      <li><span class="icon" aria-hidden="true">⏰</span><strong data-i18n="proFeatureGoldenTitle">Golden posting hours</strong><span data-i18n="proFeatureGoldenText">See the times of the week when a channel’s videos tend to do best, so you post at the right moment.</span></li>
+      <li><span class="icon" aria-hidden="true">✍️</span><strong data-i18n="proFeatureScriptTitle">AI scripts and channel reviews</strong><span data-i18n="proFeatureScriptText">Let your own Gemini or ChatGPT rewrite video scripts, write product scripts and review a channel with tips to improve.</span></li>
+      <li><span class="icon" aria-hidden="true">🔎</span><strong data-i18n="proFeatureKocTitle">KOC finder and channel report</strong><span data-i18n="proFeatureKocText">Shortlist fitting KOCs right in the Users tab of TikTok search and export a one-page A4 channel report as PDF or PNG for partners.</span></li>
+      <li><span class="icon" aria-hidden="true">👀</span><strong data-i18n="proFeatureWatchTitle">Competitor video watchlist</strong><span data-i18n="proFeatureWatchText">Save competitors’ videos and see how they grow each time you come back.</span></li>
+    </ul>
+    <div class="compare-wrap">
+      <table class="compare">
+        <caption class="sr-only" data-i18n="proCompareCaption">What each plan includes</caption>
+        <thead><tr><th scope="col" data-i18n="proCompareFeature">Feature</th><th scope="col" data-i18n="proPlanFree">Free</th><th scope="col" class="pro-col" data-i18n="proPlanPro">Pro</th><th scope="col" class="vip-col"><span data-i18n="proPlanSuperVip" data-plan="super">Super VIP</span><span data-i18n="proPlanPlus" data-plan="plus" hidden>VIP</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="proCompareDownload">Download videos, sounds, playlists and account scans</th><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row" data-i18n="proCompareRaw">Raw numbers on cards and the basic analytics table</th><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row" data-i18n="proCompareMarks">Pro marks on the video grid and Pro columns</th><td class="no">—</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row" data-i18n="proCompareChannel">Channel summary, KOC score and niche saturation</th><td class="no">—</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row" data-i18n="proCompareTrack">Comment intent, competitor and product tracking</th><td class="no">—</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row" data-i18n="proCompareHot">Daily hot products by niche</th><td class="no">—</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row" data-i18n="proCompareCreator">Golden posting hours, AI scripts and AI channel reviews</th><td class="no">—</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row" data-i18n="proCompareGrowth">KOC finder, one-page channel report and competitor video watchlist</th><td class="no">—</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row" data-i18n="proCompareHotFull">Extended hot lists in every niche</th><td class="no">—</td><td class="no">—</td><td>✓</td></tr>
+          <tr><th scope="row" data-i18n="proCompareProduct">Product numbers and the winning product score</th><td class="no">—</td><td class="no">—</td><td>✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main><script src="runtime-i18n.js"></script><script src="qrcode.js"></script><script src="pro-recap.js"></script><script src="pro-panel.js"></script></body>
+</html>
