@@ -1,0 +1,1907 @@
+<!-- Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày - Author: ongchummo.vn -->
+<!DOCTYPE html>
+<!-- Vietnamese is the safe fallback for the product UI. popup.js replaces it
+     with the browser/user preference before rendering translated dynamic text. -->
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="popup-filter-improvements.css">
+  <link rel="stylesheet" href="popup-not-on-tiktok.css">
+</head>
+<body>
+  <!-- Not on TikTok Overlay (shown when active tab is not tiktok.com) -->
+  <!-- Welcome / Notification Overlay -->
+  <div class="not-on-tiktok-overlay" id="not-on-tiktok-overlay" aria-hidden="true">
+    <div class="not-on-tiktok-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-message">
+      <div class="not-on-tiktok-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </div>
+      <h2 class="not-on-tiktok-title" id="welcome-title">Ông Chú MMO – Săn Sản Phẩm Win Mỗi Ngày</h2>
+      <p class="not-on-tiktok-message" id="welcome-message">Chào mừng bạn quay lại! Mở tab TikTok để bắt đầu sử dụng các công cụ.</p>
+      <ul class="not-on-tiktok-items" id="welcome-items" hidden></ul>
+      <div class="not-on-tiktok-actions">
+        <a class="not-on-tiktok-btn" id="btn-welcome-cta" href="https://www.tiktok.com" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+          <span id="welcome-cta-text">Mở TikTok</span>
+        </a>
+        <button class="not-on-tiktok-btn secondary" id="btn-dismiss-overlay" type="button">Để sau</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><img src="icons/logo-w-48.png" alt="" width="36" height="36"></div>
+        <div class="brand-copy">
+          <p class="eyebrow">Ông Chú <span class="eyebrow-accent">MMO</span></p>
+          <h1>Săn Sản Phẩm Win Mỗi Ngày</h1>
+          <div class="status" id="status">
+            <span class="dot"></span>
+            <span id="stext">Đang quét...</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <div class="lang-picker">
+          <button class="header-lang" id="header-lang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="header-lang-menu" aria-label="Language" title="Language">
+            <span class="flag flag-vi" id="header-lang-flag" aria-hidden="true"></span><span id="header-lang-code">VI</span>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div class="lang-menu" id="header-lang-menu" role="menu" aria-label="Language" hidden>
+            <button class="lang-menu-item" type="button" role="menuitemradio" aria-checked="false" data-lang="vi"><span class="flag flag-vi" aria-hidden="true"></span><span class="lang-menu-code">VI</span><span class="lang-menu-name">Tiếng Việt</span></button>
+            <button class="lang-menu-item" type="button" role="menuitemradio" aria-checked="false" data-lang="en"><span class="flag flag-en" aria-hidden="true"></span><span class="lang-menu-code">EN</span><span class="lang-menu-name">English</span></button>
+            <button class="lang-menu-item" type="button" role="menuitemradio" aria-checked="false" data-lang="es"><span class="flag flag-es" aria-hidden="true"></span><span class="lang-menu-code">ES</span><span class="lang-menu-name">Español</span></button>
+            <button class="lang-menu-item" type="button" role="menuitemradio" aria-checked="false" data-lang="zh_CN"><span class="flag flag-zh_CN" aria-hidden="true"></span><span class="lang-menu-code">简中</span><span class="lang-menu-name">简体中文</span></button>
+            <button class="lang-menu-item" type="button" role="menuitemradio" aria-checked="false" data-lang="ru"><span class="flag flag-ru" aria-hidden="true"></span><span class="lang-menu-code">RU</span><span class="lang-menu-name">Русский</span></button>
+            <button class="lang-menu-item" type="button" role="menuitemradio" aria-checked="false" data-lang="auto"><span class="flag flag-auto" aria-hidden="true"></span><span class="lang-menu-code">AUTO</span><span class="lang-menu-name">Auto</span></button>
+          </div>
+        </div>
+        <!-- Bug report: opens bug-report.html; on narrow side panels only the bug icon shows. -->
+        <button class="bug-report-btn" id="bug-report-btn" type="button" data-upgrade-page="bug-report.html"
+          title="Báo lỗi extension cho quản trị viên" aria-label="Báo lỗi extension cho quản trị viên" data-i18n-title="bugReportButtonTitle" data-i18n-aria-label="bugReportButtonTitle"><span class="bug-report-icon" aria-hidden="true">🐞</span><span class="bug-report-label" data-i18n="bugReportButton">Báo lỗi</span></button>
+        <!-- The donation link: one solid red icon on the top row, so the tab bar sits right under the header. -->
+        <a class="icon-btn cafe-hero" href="https://social.ongchummo.vn" target="_blank" rel="noreferrer" aria-label="Mời cafe Ông Chú MMO" title="Mời cafe Ông Chú MMO">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8Z"></path><path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16"></path><path d="M8 3v2"></path><path d="M12 3v2"></path><path d="M3 21h16"></path></svg>
+        </a>
+        <button class="pro-badge is-cta" id="pro-badge" type="button" data-upgrade-page="pro-panel.html" data-upgrade-reason="popup-badge">Đăng nhập Pro</button>
+        <button class="icon-btn view-btn has-label" id="tab-btn-settings" type="button" data-tab="settings" aria-pressed="false" aria-controls="tab-settings" title="Cài đặt" data-i18n-title="tabSettings">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9"></path><path d="M17 6h3"></path><circle cx="15" cy="6" r="2"></circle><path d="M4 12h3"></path><path d="M11 12h9"></path><circle cx="9" cy="12" r="2"></circle><path d="M4 18h11"></path><path d="M19 18h1"></path><circle cx="17" cy="18" r="2"></circle></svg>
+          <span class="view-btn-label" data-i18n="tabSettings">Cài đặt</span>
+        </button>
+        <button class="icon-btn view-btn" id="tab-btn-help" type="button" data-tab="help" aria-pressed="false" aria-controls="tab-help" title="Trợ giúp" data-i18n-title="tabHelp">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"></path><path d="M12 17h.01"></path></svg>
+          <span class="sr-only" data-i18n="tabHelp">Trợ giúp</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.5 6.5 0 0 0 21 12.8Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- A sign-out the account did not choose: why, and the way back in (upgrade-panel.js). -->
+    <div class="site-banner signout-banner" id="signout-banner" role="status" hidden>
+      <p class="site-banner-text" id="signout-banner-text"></p>
+      <div class="site-banner-actions">
+        <button class="site-banner-btn" type="button" data-upgrade-page="pro-panel.html" data-upgrade-reason="popup-badge" data-upgrade-text="proSignInAgain">Đăng nhập lại</button>
+        <button class="site-banner-btn secondary" id="signout-close" type="button" data-upgrade-text="dismissWarning">Đóng</button>
+      </div>
+    </div>
+
+    <!-- Shown while the active tab is neither TikTok nor Douyin; the rest of the panel stays usable. -->
+    <div class="site-banner" id="not-on-tiktok-warning" role="status" hidden>
+      <svg class="site-banner-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path>
+        <path d="M12 9v4"></path>
+        <path d="M12 17h.01"></path>
+      </svg>
+      <p class="site-banner-text"><strong id="warning-title">Tab này không phải TikTok hay Douyin.</strong> <span id="warning-message">Công cụ video cần tab TikTok hoặc Douyin; Thư viện, Tải bằng link và Cài đặt vẫn dùng được.</span></p>
+      <div class="site-banner-actions">
+        <button class="site-banner-btn" id="btn-navigate-tiktok" type="button"><span id="navigate-tiktok-text">Mở TikTok</span></button>
+        <label class="site-banner-skip" for="chk-hide-not-tiktok">
+          <input type="checkbox" id="chk-hide-not-tiktok">
+          <span data-i18n="notOnTikTokHide">Không hiện lại</span>
+        </label>
+        <button class="site-banner-btn secondary" id="btn-dismiss-warning" type="button">Đóng</button>
+      </div>
+    </div>
+
+    <main class="content">
+      <div class="reload-warning" style="display:none" id="reload-warning">
+        <div class="reload-warning-content">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path>
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+          </svg>
+          <span>Tải lại tab TikTok để kết nối extension</span>
+        </div>
+        <button id="btn-reload-tiktok" class="reload-btn" type="button">Reload Tab</button>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-orientation="horizontal" aria-label="Các mục trong popup" data-i18n-aria-label="popupSections">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-quick" id="tab-btn-quick" data-tab="quick" title="Hiện tại" aria-label="Hiện tại">
+          <svg viewBox="0 0 24 24"><path d="M4 5h7v7H4V5Zm9 0h7v7h-7V5ZM4 14h7v5H4v-5Zm9 3v-3h7v7h-7v-4Z"></path></svg>
+          <span>Hiện tại</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-channel" id="tab-btn-channel" data-tab="channel" title="Kênh" aria-label="Kênh">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+          <span>Kênh</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-audio" id="tab-btn-tools" data-tab="tools" title="Công cụ" aria-label="Công cụ">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"></path></svg>
+          <span>Công cụ</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-library" id="tab-btn-library" data-tab="library" title="Thư viện" aria-label="Thư viện">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-1.5Z"></path><path d="M8 7h7"></path><path d="M8 11h7"></path></svg>
+          <span>Thư viện</span>
+        </button>
+      </nav>
+      <!-- Tools keep their own panels; this second row picks one while the Tools group is open. -->
+      <div class="tool-bar" id="tool-bar" role="tablist" aria-orientation="horizontal" aria-label="Công cụ" data-i18n-aria-label="toolBarLabel" hidden>
+        <button class="tool-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-audio" id="tab-btn-audio" data-tab="audio" title="Phát" aria-label="Phát"><span>Phát</span></button>
+        <button class="tool-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-filter" id="tab-btn-filter" data-tab="filter" title="Lọc" aria-label="Lọc"><span>Lọc</span></button>
+        <button class="tool-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-download" id="tab-btn-download" data-tab="download" title="Tải về" aria-label="Tải về"><span>Tải về</span></button>
+        <button class="tool-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-account" id="tab-btn-account" data-tab="account" title="Tài khoản" aria-label="Tài khoản"><span>Tài khoản</span></button>
+      </div>
+
+      <!-- UPDATE NOTIFICATION (shown when new version available) -->
+      <div class="update-banner" id="update-banner" style="display:none">
+        <div class="update-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 4-4 4 4"></path><path d="M12 8v8"></path></svg></div>
+        <div class="update-text">
+          <strong id="update-title">Có bản cập nhật mới!</strong>
+          <span id="update-desc"></span>
+        </div>
+        <a class="update-btn" id="update-link" href="https://social.ongchummo.vn/" target="_blank" rel="noreferrer">Cập nhật</a>
+      </div>
+
+      <section class="tab-panel" id="tab-quick" role="tabpanel" aria-labelledby="tab-btn-quick" data-panel="quick">
+        <!-- What the newest updates brought, until it is put away (growth-panel.js). -->
+        <section id="whats-new" class="growth-card" aria-labelledby="whats-new-title" hidden>
+          <div class="growth-head">
+            <strong id="whats-new-title" data-i18n="whatsNewTitle">✨ Có gì mới</strong>
+            <span id="whats-new-version" class="growth-count"></span>
+            <button id="whats-new-hide" class="growth-close" type="button" title="Ẩn" aria-label="Ẩn" data-i18n-title="firstStepsHide" data-i18n-aria-label="firstStepsHide">×</button>
+          </div>
+          <ul id="whats-new-list" class="whats-new-list"></ul>
+        </section>
+        <!-- First steps after a fresh install, then the store rating ask (growth-panel.js); never both at once. -->
+        <section id="first-steps" class="growth-card" aria-labelledby="first-steps-title" hidden>
+          <div class="growth-head">
+            <strong id="first-steps-title" data-i18n="firstStepsTitle">🚀 Bắt đầu nhanh</strong>
+            <span id="first-steps-count" class="growth-count"></span>
+            <button id="first-steps-hide" class="growth-close" type="button" title="Ẩn" aria-label="Ẩn" data-i18n-title="firstStepsHide" data-i18n-aria-label="firstStepsHide">×</button>
+          </div>
+          <ol class="growth-steps">
+            <li data-step="stats"><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="firstStepStats">Mở một kênh TikTok: số liệu hiện ngay trên từng video</span></li>
+            <li data-step="analytics"><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="firstStepAnalytics">Bấm Phân tích trên lưới video để lọc, sắp xếp, xuất CSV</span></li>
+            <li data-step="download"><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="firstStepDownload">Tải một video, âm thanh hoặc phụ đề</span></li>
+            <li data-step="library"><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="firstStepLibrary">Lưu một video vào Thư viện (phím B)</span></li>
+            <li data-step="scan"><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="firstStepScan">Quét một kênh theo ngày đăng</span><button class="growth-link" type="button" data-upgrade-page="creator-panel.html" data-upgrade-hash="collect" data-i18n="firstStepScanOpen">Mở công cụ ›</button></li>
+          </ol>
+          <p id="first-steps-done" class="growth-done" data-i18n="firstStepsDone" hidden>🎉 Xong! Bạn đã thử đủ công cụ chính.</p>
+        </section>
+        <!-- The first-week plan once the first steps are done or put away (growth-panel.js). -->
+        <section id="week-plan" class="growth-card" aria-labelledby="week-plan-title" hidden>
+          <div class="growth-head">
+            <strong id="week-plan-title" data-i18n="weekTitle">🗓️ Lộ trình tuần đầu</strong>
+            <span id="week-plan-count" class="growth-count"></span>
+            <button id="week-plan-hide" class="growth-close" type="button" title="Ẩn" aria-label="Ẩn" data-i18n-title="firstStepsHide" data-i18n-aria-label="firstStepsHide">×</button>
+          </div>
+          <ol class="growth-steps week-steps">
+            <li data-task="find-product" data-pro><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="weekFindProduct">Tìm sản phẩm win đầu tiên</span><span class="week-actions"><a class="growth-link" href="huong_dan_su_dung.html#muc-tieu-tim-san-pham-win-dau-tien" target="_blank" rel="noreferrer" data-i18n="weekHowTo">Cách làm</a><button class="growth-link week-lock" type="button" data-upgrade-page="pro-panel.html" data-upgrade-reason="week-plan" data-i18n="weekUnlock" hidden>🔒 Mở khóa Pro</button><button class="growth-link week-tick" type="button" data-i18n="weekTick">Đã làm</button></span></li>
+            <li data-task="check-niche" data-pro><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="weekCheckNiche">Kiểm tra một ngách trước khi làm</span><span class="week-actions"><a class="growth-link" href="huong_dan_su_dung.html#muc-tieu-kiem-tra-ngach-truoc-khi-lam" target="_blank" rel="noreferrer" data-i18n="weekHowTo">Cách làm</a><button class="growth-link week-lock" type="button" data-upgrade-page="pro-panel.html" data-upgrade-reason="week-plan" data-i18n="weekUnlock" hidden>🔒 Mở khóa Pro</button><button class="growth-link week-tick" type="button" data-i18n="weekTick">Đã làm</button></span></li>
+            <li data-task="spy-channel"><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="weekSpyChannel">Quét một danh sách kênh đối thủ</span><span class="week-actions"><a class="growth-link" href="huong_dan_su_dung.html#muc-tieu-soi-kenh-doi-thu" target="_blank" rel="noreferrer" data-i18n="weekHowTo">Cách làm</a></span></li>
+            <li data-task="write-script" data-pro><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="weekWriteScript">Viết kịch bản từ một video đang viral</span><span class="week-actions"><a class="growth-link" href="huong_dan_su_dung.html#muc-tieu-viet-kich-ban-tu-video-viral" target="_blank" rel="noreferrer" data-i18n="weekHowTo">Cách làm</a><button class="growth-link week-lock" type="button" data-upgrade-page="pro-panel.html" data-upgrade-reason="week-plan" data-i18n="weekUnlock" hidden>🔒 Mở khóa Pro</button></span></li>
+            <li data-task="my-channel" data-pro><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="weekMyChannel">Đặt mục tiêu cho Kênh của tôi</span><span class="week-actions"><a class="growth-link" href="huong_dan_su_dung.html#muc-tieu-theo-doi-kenh-cua-toi" target="_blank" rel="noreferrer" data-i18n="weekHowTo">Cách làm</a><button class="growth-link week-lock" type="button" data-upgrade-page="pro-panel.html" data-upgrade-reason="week-plan" data-i18n="weekUnlock" hidden>🔒 Mở khóa Pro</button></span></li>
+            <li data-task="download-save"><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="weekDownloadSave">Tải hoặc lưu một video làm tư liệu</span><span class="week-actions"><a class="growth-link" href="huong_dan_su_dung.html#muc-tieu-tai-va-luu-tu-lieu" target="_blank" rel="noreferrer" data-i18n="weekHowTo">Cách làm</a></span></li>
+            <li data-task="clean-feed"><span class="growth-mark" aria-hidden="true"></span><span class="growth-step-text" data-i18n="weekCleanFeed">Dọn feed bằng hồ sơ Nghiên cứu</span><span class="week-actions"><a class="growth-link" href="huong_dan_su_dung.html#muc-tieu-don-feed-de-nghien-cuu" target="_blank" rel="noreferrer" data-i18n="weekHowTo">Cách làm</a><button class="growth-link week-tick" type="button" data-i18n="weekTick">Đã làm</button></span></li>
+          </ol>
+          <p id="week-plan-done" class="growth-done" data-i18n="weekDone" hidden>🎉 Bạn đã làm đủ 7 việc của tuần đầu.</p>
+        </section>
+        <section id="rate-ask" class="growth-card" aria-labelledby="rate-ask-title" hidden>
+          <div class="growth-head">
+            <strong id="rate-ask-title" data-i18n="rateTitle">Tiện ích có giúp ích cho bạn không?</strong>
+          </div>
+          <p class="growth-body" data-i18n="rateBody">Một đánh giá trên cửa hàng tiện ích của trình duyệt giúp nhiều người làm video ngắn tìm thấy tiện ích. Không bắt buộc.</p>
+          <div class="growth-actions">
+            <button id="rate-now" class="btn-action primary" type="button" data-i18n="rateNow">⭐ Đánh giá</button>
+            <button id="rate-later" class="text-button" type="button" data-i18n="rateLater">Để sau</button>
+            <button id="rate-never" class="text-button" type="button" data-i18n="rateNever">Không, cảm ơn</button>
+          </div>
+        </section>
+        <!-- The extension's own pages, one press from the landing tab whatever site is open. -->
+        <section class="panel main-launchers" aria-labelledby="main-launchers-title">
+          <h2 class="group-title" id="main-launchers-title" data-i18n="popMainTitle">Mở công cụ</h2>
+          <div class="tool-launchers">
+            <button class="btn-action primary" type="button" data-upgrade-page="creator-panel.html" data-upgrade-hash="watch" data-i18n="creatorTabWatch">🔎 Soi kênh đối thủ</button>
+            <button class="btn-action primary" type="button" data-upgrade-page="affiliate-panel.html" data-upgrade-tab="overview" data-upgrade-text="openAffiliateHub">Mở Affiliate Hub</button>
+            <button class="btn-action" type="button" data-upgrade-page="creator-panel.html" data-upgrade-hash="results" data-i18n="creatorTabResults">📊 Kết quả soi kênh</button>
+            <button class="btn-action" type="button" data-upgrade-page="affiliate-panel.html" data-upgrade-tab="hot" data-i18n="popHubMarket">🔥 Sản phẩm win</button>
+          </div>
+          <p class="setting-copy"><small data-i18n="popMainMore">Thêm nút ở tab Kênh (soi kênh, cố vấn kênh) và Thư viện (Affiliate Hub, theo dõi).</small></p>
+        </section>
+        <!-- Daily hot products, top 3, first thing on the landing tab (filled by upgrade-panel.js); "See all" opens the hub's hot tab. -->
+        <section id="hot-mini" class="hot-mini" aria-labelledby="hot-mini-title" hidden>
+          <div class="hot-mini-head">
+            <div class="hot-mini-copy"><strong id="hot-mini-title">🔥 Sản phẩm win hôm nay</strong><span class="hot-mini-sub" data-i18n="hotSubNoTime">Nên làm affiliate: bán tăng mạnh nhất mỗi ngách</span></div>
+            <button id="hot-mini-open" class="hot-mini-open" type="button">Xem tất cả ›</button>
+          </div>
+          <p id="hot-mini-live" class="hot-mini-live" hidden></p>
+          <ol id="hot-mini-list" class="hot-mini-list"></ol>
+          <p id="hot-mini-note" class="hot-mini-note" hidden></p>
+          <button id="hot-mini-unlock" class="hot-mini-unlock" type="button" data-upgrade-page="pro-panel.html" data-upgrade-reason="hot-products" data-i18n="hotLocked" hidden>🔒 Mở khóa danh sách sản phẩm win mỗi ngày</button>
+        </section>
+        <!-- Current video first: the per-visit actions sit above the set-and-forget toggles. -->
+        <section class="panel now-card" aria-labelledby="now-title">
+          <div class="insight-dock">
+            <div class="dock-label insight-head">
+              <span class="tile-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="M7 15l3-3 3 2 5-7"></path><circle cx="7" cy="15" r="1"></circle><circle cx="10" cy="12" r="1"></circle><circle cx="13" cy="14" r="1"></circle><circle cx="18" cy="7" r="1"></circle></svg>
+              </span>
+              <div>
+                <h3 id="now-title">Video hiện tại</h3>
+                <p id="insight-state" aria-live="polite" aria-atomic="true">Current video</p>
+              </div>
+              <button id="btn-insight-refresh" class="text-button" type="button">Refresh</button>
+            </div>
+            <div class="now-actions">
+              <button class="btn-action primary" id="btn-dl-current" type="button">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Download Current Video
+              </button>
+
+              <button class="btn-action" id="btn-copy-current" type="button">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy Current Link
+              </button>
+
+              <button class="btn-action primary" id="btn-screenshot" type="button">
+                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                Capture Frame
+              </button>
+              <button class="btn-action" id="btn-bookmark-current" type="button">
+                <svg viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"></path></svg>
+                Bookmark Current (B)
+              </button>
+            </div>
+            <div class="insight-profile">
+              <div>
+                <span>Author</span>
+                <strong id="insight-author">-</strong>
+              </div>
+              <div>
+                <span>Sound</span>
+                <strong id="insight-sound">-</strong>
+              </div>
+            </div>
+            <div class="insight-stats" aria-label="Video stats" data-i18n-aria-label="videoStats">
+              <div><span>Views</span><strong id="insight-views">-</strong></div>
+              <div><span>Likes</span><strong id="insight-likes">-</strong></div>
+              <div><span>Comments</span><strong id="insight-comments">-</strong></div>
+              <div><span>Shares</span><strong id="insight-shares">-</strong></div>
+            </div>
+            <p id="insight-caption" class="insight-caption">Open a TikTok video to read insight.</p>
+            <div id="insight-tags" class="tag-cloud insight-tags"></div>
+            <div class="insight-copy-row" aria-label="Copy insight fields" data-i18n-aria-label="copyInsightFields">
+              <button class="icon-chip" id="btn-copy-caption" type="button" title="Copy caption" aria-label="Copy caption" data-i18n-title="copyCaption" data-i18n-aria-label="copyCaption" data-i18n="cap">Caption</button>
+              <button class="icon-chip" id="btn-copy-tags" type="button" title="Copy hashtags" aria-label="Copy hashtags" data-i18n-title="copyHashtags" data-i18n-aria-label="copyHashtags">#</button>
+              <button class="icon-chip" id="btn-copy-author" type="button" title="Copy author" aria-label="Copy author" data-i18n-title="copyAuthor" data-i18n-aria-label="copyAuthor">@</button>
+              <button class="icon-chip" id="btn-copy-sound" type="button" title="Copy sound" aria-label="Copy sound" data-i18n-title="copySound" data-i18n-aria-label="copySound">♪</button>
+            </div>
+
+            <div class="subtitle-dock" id="subtitle-dock">
+              <div class="subtitle-head">
+                <span class="subtitle-title">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 15h4"></path><path d="M15 15h2"></path><path d="M7 11h2"></path><path d="M11 11h6"></path></svg>
+                  <span id="subtitle-label" data-i18n="subtitleTranscript">Phụ đề / Bản ghi lời</span>
+                </span>
+                <button id="btn-subtitle-load" class="text-button chip-button" type="button">Tải phụ đề</button>
+              </div>
+              <div class="subtitle-controls" id="subtitle-controls" hidden>
+                <select id="subtitle-lang" class="tpt-select" aria-label="Subtitle language" data-i18n-aria-label="subtitleLanguage"></select>
+                <div class="subtitle-actions">
+                  <button id="btn-subtitle-srt" class="go-btn" type="button">.SRT</button>
+                  <button id="btn-subtitle-txt" class="go-btn" type="button">.TXT</button>
+                  <button id="btn-subtitle-copy" class="text-button chip-button" type="button">Copy</button>
+                </div>
+              </div>
+              <p id="subtitle-status" class="subtitle-status" role="status" aria-live="polite"></p>
+              <div id="subtitle-preview" class="subtitle-preview" hidden></div>
+            </div>
+            <div class="subtitle-dock" id="comments-dock">
+              <div class="subtitle-head">
+                <span class="subtitle-title" id="comments-label" data-i18n="comments">Bình luận</span>
+                <button id="btn-comments-start" class="text-button chip-button" type="button">Thu thập tất cả</button>
+              </div>
+              <p id="comments-help" class="subtitle-status" data-i18n="commentsHelp">Gồm câu trả lời. Giữ tab video mở; TikTok có thể yêu cầu đăng nhập hoặc giới hạn dữ liệu.</p>
+              <div class="subtitle-actions">
+                <button id="btn-comments-cancel" class="text-button chip-button" type="button" hidden data-i18n="stop">Dừng</button>
+                <button id="btn-comments-json" class="go-btn" type="button" disabled>.JSON</button>
+                <button id="btn-comments-csv" class="go-btn" type="button" disabled>.CSV</button>
+              </div>
+              <p id="comments-status" class="subtitle-status" role="status" aria-live="polite"></p>
+              <details class="intent-fold" id="comment-intent" data-fold="comment-intent">
+                <summary class="intent-summary" data-i18n="commentIntentTitle">Phân tích ý định mua</summary>
+                <p id="comment-intent-locked" class="intent-locked">
+                  <span data-i18n="commentIntentLocked">Phân tích ý định mua trong bình luận là tính năng Pro.</span>
+                  <button id="btn-comment-intent-unlock" class="text-button chip-button" type="button" data-i18n="proUnlock">Mở khóa Pro</button>
+                </p>
+                <div id="comment-intent-pro" class="intent-body" hidden>
+                  <div class="intent-run">
+                    <button id="btn-comment-intent-run" class="go-btn" type="button" disabled data-i18n="commentIntentRun">Phân tích</button>
+                    <p id="comment-intent-status" class="subtitle-status" role="status" aria-live="polite" data-i18n="commentIntentHint">Thu thập bình luận trước, rồi bấm Phân tích.</p>
+                  </div>
+                  <div id="comment-intent-result" class="intent-result" hidden></div>
+                  <details class="intent-keywords" id="comment-intent-keywords">
+                    <summary data-i18n="commentIntentKeywords">Từ khóa tự thêm</summary>
+                    <div class="intent-editor">
+                      <select id="comment-intent-category" class="tpt-select" aria-label="Nhóm" data-i18n-aria-label="commentIntentCategory"></select>
+                      <input id="comment-intent-words" type="text" maxlength="2600" placeholder="săn sale, deal sốc" data-i18n-placeholder="commentIntentWordsPlaceholder" aria-label="Từ khóa, cách nhau bằng dấu phẩy" data-i18n-aria-label="commentIntentWords">
+                      <button id="btn-comment-intent-save" class="go-btn" type="button" data-i18n="commentIntentSave">Lưu</button>
+                    </div>
+                    <label class="intent-switch"><input type="checkbox" id="comment-intent-suitability" checked> <span data-i18n="commentIntentSuitabilitySwitch">Tính nhóm "Phù hợp" (hỏi sản phẩm có hợp với mình không)</span></label>
+                    <p id="comment-intent-keywords-status" class="subtitle-status" role="status" aria-live="polite"></p>
+                  </details>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3 class="group-title">Khi xem video</h3>
+          <div class="feature-board" id="features-grid-content">
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M5 3v18l14-9L5 3Z"></path></svg>
+                </span>
+                <div>
+                  <h3>Background</h3>
+                  <p>Play across tabs</p>
+                </div>
+              </div>
+              <label class="sw" title="Background Play" data-i18n-title="backgroundPlay"><input type="checkbox" id="c-bg" data-i18n-aria-label="backgroundPlayAria" aria-label="Background Play — phát khi chuyển tab"><span class="st"><span class="sk"></span></span></label>
+            </article>
+
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path><path d="M5 5h14"></path></svg>
+                </span>
+                <div>
+                  <h3>Auto Scroll</h3>
+                  <p>Next after video ends</p>
+                </div>
+              </div>
+              <label class="sw" title="Auto Scroll" data-i18n-title="autoScroll"><input type="checkbox" id="c-autoscroll" data-i18n-aria-label="autoScrollAria" aria-label="Auto Scroll — tự cuộn sang video tiếp theo"><span class="st"><span class="sk"></span></span></label>
+            </article>
+
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m19 9-4 4"></path><path d="m15 9 4 4"></path></svg>
+                </span>
+                <div>
+                  <h3>Auto Pause</h3>
+                  <p>Fade on other audio</p>
+                </div>
+              </div>
+              <label class="sw" title="Auto Pause" data-i18n-title="autoPause"><input type="checkbox" id="c-autopause" data-i18n-aria-label="autoPauseAria" aria-label="Auto Pause — tạm dừng khi có audio khác"><span class="st"><span class="sk"></span></span></label>
+            </article>
+
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><rect x="12" y="13" width="6" height="4" rx="1"></rect></svg>
+                </span>
+                <div>
+                  <h3>PiP</h3>
+                  <p>Mini player</p>
+                </div>
+              </div>
+              <div class="tile-actions">
+                <button id="btn-pip-help" class="help-dot" type="button" title="PiP setup" data-i18n-title="pipSetup" data-i18n-aria-label="pipSetup">?</button>
+                <label class="sw" title="Auto PiP" data-i18n-title="autoPip"><input type="checkbox" id="c-pip" data-i18n-aria-label="autoPipAria" aria-label="Auto PiP — tự bật cửa sổ nổi"><span class="st"><span class="sk"></span></span></label>
+              </div>
+              <div id="pip-help-box" class="pip-help" style="display:none" data-i18n="pipHelp">
+                Enable Chrome auto picture-in-picture in chrome://flags/#auto-picture-in-picture, then relaunch Chrome.
+              </div>
+            </article>
+
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M16 8a5 5 0 0 1 0 8"></path><path d="M19 5a9 9 0 0 1 0 14"></path></svg>
+                </span>
+                <div>
+                  <h3>Volume</h3>
+                  <p>Normalize sound</p>
+                </div>
+              </div>
+              <label class="sw" title="Volume Guard" data-i18n-title="volumeGuard"><input type="checkbox" id="c-volnorm" data-i18n-aria-label="volumeGuardAria" aria-label="Volume Guard — cân bằng âm lượng"><span class="st"><span class="sk"></span></span></label>
+            </article>
+          </div>
+          <h3 class="group-title">Trên trang TikTok</h3>
+          <div class="feature-board">
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </span>
+                <div>
+                  <h3>Clean</h3>
+                  <p>Hide overlays</p>
+                </div>
+              </div>
+              <label class="sw" title="Clean Mode" data-i18n-title="cleanMode"><input type="checkbox" id="c-clean" data-i18n-aria-label="cleanModeAria" aria-label="Clean Mode — ẩn bớt giao diện"><span class="st"><span class="sk"></span></span></label>
+            </article>
+
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+                </span>
+                <div>
+                  <h3>Shop</h3>
+                  <p>Unlock + price</p>
+                </div>
+              </div>
+              <label class="sw" title="Shop Unlock" data-i18n-title="shopUnlock"><input type="checkbox" id="c-shop" data-i18n-aria-label="shopUnlockAria" aria-label="Shop Unlock — mở video bị giới hạn"><span class="st"><span class="sk"></span></span></label>
+            </article>
+
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" fill="currentColor" stroke="none"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="launcherTitle">Nút nổi</h3>
+                  <p data-i18n="launcherDesc">Mở nhanh trên trang</p>
+                </div>
+              </div>
+              <label class="sw" title="Nút nổi mở nhanh" data-i18n-title="launcherAria"><input type="checkbox" id="c-launcher" data-i18n-aria-label="launcherAria" aria-label="Nút nổi mở nhanh"><span class="st"><span class="sk"></span></span></label>
+            </article>
+
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="videoToolsTitle">Tải &amp; công cụ</h3>
+                  <p data-i18n="videoToolsDesc">Tải video, phụ đề, ghi live, thông tin</p>
+                </div>
+              </div>
+              <label class="sw" title="Nút tải + phụ đề + thông tin + ghi live" data-i18n-title="videoToolsAria"><input type="checkbox" id="c-videotools" data-i18n-aria-label="videoToolsAria" aria-label="Nút tải, phụ đề, thông tin và ghi live"><span class="st"><span class="sk"></span></span></label>
+            </article>
+
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon" aria-hidden="true">ST</span>
+                <div><h3 data-i18n="commentStickers">Sticker bình luận</h3><p data-i18n="commentStickersDesc">Hiện, sao chép và lưu sticker</p></div>
+              </div>
+              <label class="sw" title="Comment Stickers" data-i18n-title="commentStickers"><input type="checkbox" id="c-comment-stickers" data-i18n-aria-label="commentStickersAria" aria-label="Hiện sticker trong bình luận"><span class="st"><span class="sk"></span></span></label>
+            </article>
+          </div>
+          <h3 class="group-title" data-i18n="liveHideGroup">Trong phòng LIVE</h3>
+          <div class="feature-board">
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9"></path><path d="M2 7h20v5H2z"></path><path d="M12 21V7"></path><path d="M12 7c-2-4-6-4-6-1.5S9 7 12 7c3 0 6-1 6-1.5S14 3 12 7Z"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="liveHideGifts">Ẩn quà</h3>
+                  <p data-i18n="liveHideGiftsDesc">Khay và nút tặng quà</p>
+                </div>
+              </div>
+              <label class="sw" title="Ẩn quà" data-i18n-title="liveHideGifts"><input type="checkbox" id="c-live-gifts" data-i18n-aria-label="liveHideGifts" aria-label="Ẩn quà"><span class="st"><span class="sk"></span></span></label>
+            </article>
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="liveHideChat">Ẩn chat</h3>
+                  <p data-i18n="liveHideChatDesc">Cả cột chat, video rộng ra</p>
+                </div>
+              </div>
+              <label class="sw" title="Ẩn chat" data-i18n-title="liveHideChat"><input type="checkbox" id="c-live-chat" data-i18n-aria-label="liveHideChat" aria-label="Ẩn chat"><span class="st"><span class="sk"></span></span></label>
+            </article>
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="liveHideViewers">Ẩn người xem</h3>
+                  <p data-i18n="liveHideViewersDesc">Số người xem và thông báo ai vừa vào</p>
+                </div>
+              </div>
+              <label class="sw" title="Ẩn người xem" data-i18n-title="liveHideViewers"><input type="checkbox" id="c-live-viewers" data-i18n-aria-label="liveHideViewers" aria-label="Ẩn người xem"><span class="st"><span class="sk"></span></span></label>
+            </article>
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="liveHideSuggestions">Ẩn gợi ý</h3>
+                  <p data-i18n="liveHideSuggestionsDesc">Kênh LIVE gợi ý bên cạnh và dưới video</p>
+                </div>
+              </div>
+              <label class="sw" title="Ẩn gợi ý" data-i18n-title="liveHideSuggestions"><input type="checkbox" id="c-live-suggestions" data-i18n-aria-label="liveHideSuggestions" aria-label="Ẩn gợi ý"><span class="st"><span class="sk"></span></span></label>
+            </article>
+          </div>
+          <h3 class="group-title" data-i18n="douyinPageGroup">Trên trang Douyin</h3>
+          <div class="feature-board">
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M4 5h9"></path><path d="M8 3v2"></path><path d="M11 5c-1 4-3 7-7 9"></path><path d="M6 9c1 2 3 4 6 5"></path><path d="M13 21l4-9 4 9"></path><path d="M14.5 18h5"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="douyinUiLabelsTitle">Dịch nhãn Douyin</h3>
+                  <p data-i18n="douyinUiLabelsDesc">Nút và menu, dịch ngay trên máy</p>
+                </div>
+              </div>
+              <label class="sw" title="Dịch nhãn Douyin" data-i18n-title="douyinUiLabelsTitle"><input type="checkbox" id="c-douyin-labels" data-i18n-aria-label="douyinUiLabelsTitle" aria-label="Dịch nhãn Douyin"><span class="st"><span class="sk"></span></span></label>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="tab-channel" role="tabpanel" aria-labelledby="tab-btn-channel" data-panel="channel" hidden>
+        <section class="panel channel-panel" aria-labelledby="channel-panel-title">
+          <h2 class="group-title" id="channel-panel-title" data-i18n="channelPanelTitle">Kênh của bạn</h2>
+          <dl class="channel-facts">
+            <div><dt data-i18n="channelViewing">Đang xem</dt><dd id="channel-viewing"></dd></div>
+            <div><dt data-i18n="channelAdvised">Đang tư vấn</dt><dd id="channel-advised"></dd></div>
+          </dl>
+          <!-- The advised channel's numbers, goals and saved product picks (upgrade-panel.js), from this device only. -->
+          <div class="channel-stats" id="channel-stats" hidden></div>
+          <div class="channel-picks" id="channel-picks" hidden></div>
+          <p class="setting-copy" id="channel-bind-hint" hidden><small data-i18n="channelBindHint">Kênh này chưa có hồ sơ. Bấm “🧭 Cố vấn kênh” trên trang kênh để tạo hoặc gắn hồ sơ.</small></p>
+          <div class="tool-launchers">
+            <button class="btn-action" id="channel-advise-this" type="button" hidden data-i18n="channelAdviseThis">Tư vấn kênh này</button>
+            <button class="btn-action primary" id="channel-open" type="button" data-upgrade-page="affiliate-panel.html" data-upgrade-tab="advisor" data-i18n="channelOpenAdvisor">Mở cố vấn kênh</button>
+          </div>
+          <p class="setting-copy"><small data-i18n="channelLocalNote">Hồ sơ kênh chỉ lưu trên máy này.</small></p>
+          <p class="setting-copy" id="channel-picks-pro" hidden><small data-i18n="channelPicksPro">Hồ sơ kênh và mục tiêu dùng miễn phí. Phần “Sản phẩm win cho kênh” cần gói Pro.</small></p>
+        </section>
+        <section class="panel watch-launchers" aria-labelledby="watch-launchers-title">
+          <div class="help-row"><h2 class="group-title" id="watch-launchers-title" data-i18n="creatorBatchTitle">Soi kênh đối thủ</h2><a class="help-dot" href="huong_dan_su_dung.html#soi-kenh-doi-thu" target="_blank" rel="noreferrer" title="Hướng dẫn mục này" aria-label="Hướng dẫn mục này" data-i18n-title="sectionGuideHelp" data-i18n-aria-label="sectionGuideHelp">?</a></div>
+          <p class="setting-copy"><small data-i18n="wsWatchBody">Lưu danh sách kênh đối thủ, quét cả danh sách một lần và xem clip, sản phẩm, giỏ hàng, shop đang tăng view.</small></p>
+          <div class="tool-launchers">
+            <button class="btn-action primary" type="button" data-upgrade-page="creator-panel.html" data-upgrade-hash="watch" data-i18n="creatorTabWatch">🔎 Soi kênh đối thủ</button>
+            <button class="btn-action" type="button" data-upgrade-page="creator-panel.html" data-upgrade-hash="results" data-i18n="creatorTabResults">📊 Kết quả soi kênh</button>
+            <button class="btn-action" type="button" data-upgrade-page="creator-panel.html" data-upgrade-hash="collect" data-i18n="creatorTabCollect">📥 Quét một kênh</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="tab-audio" role="tabpanel" aria-labelledby="tab-btn-audio" data-panel="audio" hidden>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Playback</p>
+              <h2>Audio</h2>
+            </div>
+            <span class="readout" id="d-speed">1x</span>
+          </div>
+
+          <div class="control-block">
+            <div class="control-top">
+              <span class="control-title">
+                <svg viewBox="0 0 24 24"><path d="m13 2-9 12h8l-1 8 9-12h-8l1-8Z"></path></svg>
+                Speed
+              </span>
+            </div>
+            <input type="range" class="mslider" id="s-speed" aria-label="Tốc độ phát" data-i18n-aria-label="playbackSpeed" min="0.25" max="4" step="0.05" value="1">
+            <div class="ps-row" aria-label="Speed presets" data-i18n-aria-label="speedPresets">
+              <button class="ps-btn" type="button" data-v="0.5" aria-pressed="false">0.5</button>
+              <button class="ps-btn" type="button" data-v="1" aria-pressed="false">1</button>
+              <button class="ps-btn" type="button" data-v="1.5" aria-pressed="false">1.5</button>
+              <button class="ps-btn" type="button" data-v="2" aria-pressed="false">2</button>
+              <button class="ps-btn" type="button" data-v="3" aria-pressed="false">3</button>
+              <button class="ps-btn" type="button" data-v="4" aria-pressed="false">4</button>
+            </div>
+          </div>
+
+          <div class="split-row">
+            <div class="select-wrap">
+              <span class="control-title">
+                <svg viewBox="0 0 24 24"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
+                EQ Mode
+              </span>
+              <select id="s-eq" aria-label="EQ Mode" data-i18n-aria-label="eqMode" class="tpt-select">
+                <option value="normal">Normal</option>
+                <option value="bass">Bass Boost</option>
+                <option value="treble">Treble Boost</option>
+                <option value="vocal">Vocal Boost</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+
+            <div class="audio360">
+              <span class="control-title">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                360 Audio
+              </span>
+              <label class="sw" title="360 Audio" data-i18n-title="audio360"><input type="checkbox" id="c-audio360" data-i18n-aria-label="audio360Aria" aria-label="360 Audio — âm thanh vòng"><span class="st"><span class="sk"></span></span></label>
+            </div>
+          </div>
+
+          <div id="adv-eq-panel" class="eq-panel" style="display:none">
+            <label>
+              <span>Bass <b id="d-bass">0</b></span>
+              <input type="range" class="mslider" id="s-bass" min="-10" max="10" step="1" value="0">
+            </label>
+            <label>
+              <span>Mid <b id="d-mid">0</b></span>
+              <input type="range" class="mslider" id="s-mid" min="-10" max="10" step="1" value="0">
+            </label>
+            <label>
+              <span>Treble <b id="d-treble">0</b></span>
+              <input type="range" class="mslider" id="s-treble" min="-10" max="10" step="1" value="0">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="scroll-dock">
+            <div class="dock-label">
+              <span class="tile-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path><path d="M5 5h14"></path></svg>
+              </span>
+              <div>
+                <h3>Auto Scroll</h3>
+                <p>Delay, limits, seen videos</p>
+              </div>
+            </div>
+            <div class="scroll-controls">
+              <label>
+                <span>Delay <b id="d-scroll-delay">0.8s</b></span>
+                <input type="range" class="mslider" id="s-scroll-delay" min="0" max="8" step="0.2" value="0.8">
+              </label>
+              <label>
+                <span>Max watch <b id="d-scroll-max">Off</b></span>
+                <input type="range" class="mslider" id="s-scroll-max" min="0" max="120" step="5" value="0">
+              </label>
+            </div>
+            <div class="scroll-options">
+              <label class="scope-chip"><input type="checkbox" id="c-skip-seen"><span>Skip seen</span></label>
+              <label class="scope-chip"><input type="checkbox" id="c-pause-hover"><span>Pause hover</span></label>
+              <label class="scope-chip"><input type="checkbox" id="c-pause-comments"><span>Pause comments</span></label>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="tab-filter" role="tabpanel" aria-labelledby="tab-btn-filter" data-panel="filter" hidden>
+        <section class="panel">
+          <div class="keyword-dock">
+            <div class="dock-label">
+              <span class="tile-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 12h16"></path><path d="M12 4v16"></path><path d="M7 7l10 10"></path><path d="M17 7 7 17"></path></svg>
+              </span>
+              <div>
+                <h3>Filters</h3>
+                <p>Block unwanted content</p>
+              </div>
+              <a class="help-dot" href="huong_dan_su_dung.html#filter" target="_blank" rel="noreferrer" title="Hướng dẫn mục này" aria-label="Hướng dẫn mục này" data-i18n-title="sectionGuideHelp" data-i18n-aria-label="sectionGuideHelp">?</a>
+            </div>
+
+            <!-- Quick Filter Profiles -->
+            <div class="filter-profiles-quick">
+              <label for="s-filter-profile">
+                <span>Quick Profile</span>
+                <select id="s-filter-profile" class="tpt-select">
+                  <option value="custom">Custom</option>
+                  <option value="study" data-i18n="study">Study</option>
+                  <option value="relax" data-i18n="relax">Relax</option>
+                  <option value="no_shop" data-i18n="noShop">No Shop</option>
+                  <option value="no_live" data-i18n="noLive">No Live</option>
+                  <option value="research" data-i18n="research">Research</option>
+                </select>
+              </label>
+              <button id="btn-apply-profile" class="text-button chip-button" type="button">Apply</button>
+            </div>
+            <p id="profile-workflow-hint" class="workflow-hint">Custom workflow</p>
+
+            <!-- Simple Keywords Input -->
+            <div class="simple-keywords">
+              <label for="i-keywords">
+                <span>Block Keywords</span>
+              </label>
+              <input type="text" id="i-keywords" placeholder="Type keyword and press Enter" autocomplete="off" spellcheck="false">
+              <div class="filter-quick-actions">
+                <label class="filter-action-compact" for="s-filter-action">
+                  <span>Action:</span>
+                  <select id="s-filter-action" class="tpt-select">
+                    <option value="skip" data-i18n="skip">Skip</option>
+                    <option value="hide" data-i18n="hide">Hide</option>
+                    <option value="blur" data-i18n="blur">Blur</option>
+                    <option value="mute" data-i18n="mute">Mute</option>
+                  </select>
+                </label>
+              </div>
+              <div class="filter-scope-compact" aria-label="Filter scope" data-i18n-aria-label="filterScope">
+                <span class="scope-label">Apply to:</span>
+                <label class="scope-chip"><input type="checkbox" id="f-caption" checked><span>Caption</span></label>
+                <label class="scope-chip"><input type="checkbox" id="f-hashtag" checked><span data-i18n="hashtags">Hashtags</span></label>
+                <label class="scope-chip"><input type="checkbox" id="f-author"><span>Author</span></label>
+                <label class="scope-chip"><input type="checkbox" id="f-sound"><span>Sound</span></label>
+                <label class="scope-chip"><input type="checkbox" id="f-comments" checked><span data-i18n="comments">Comments</span></label>
+              </div>
+            </div>
+
+            <div id="kw-tags-container" class="tag-cloud"></div>
+            <button id="kw-tags-more" class="text-button" type="button" style="display:none">See more</button>
+
+            <!-- Collapsible Advanced Section -->
+            <details class="advanced-section">
+              <summary class="advanced-toggle">
+                <span>Luật nâng cao</span>
+                <svg class="chevron" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </summary>
+
+              <div class="advanced-content">
+                <div class="rule-dock">
+                  <div class="compact-title">
+                    <strong>Custom Rules</strong>
+                    <span>Exact match, regex, author, sound</span>
+                  </div>
+                  <div class="rule-builder">
+                    <select id="s-rule-type" class="tpt-select" title="Rule type" data-i18n-title="ruleType" data-i18n-aria-label="ruleType">
+                      <option value="contains">Contains</option>
+                      <option value="exact_hashtag" data-i18n="ruleExactTag">Exact #tag</option>
+                      <option value="author" data-i18n="ruleAuthor">Author @</option>
+                      <option value="sound" data-i18n="ruleSound">Sound ♪</option>
+                      <option value="regex">Regex</option>
+                    </select>
+                    <select id="s-rule-action" class="tpt-select" title="Rule action" data-i18n-title="ruleAction" data-i18n-aria-label="ruleAction">
+                      <option value="skip">Skip</option>
+                      <option value="hide">Hide</option>
+                      <option value="blur">Blur</option>
+                      <option value="mute">Mute</option>
+                    </select>
+                    <input type="text" id="i-rule-value" aria-label="Rule value" data-i18n-aria-label="ruleValue" placeholder="Value" autocomplete="off" spellcheck="false">
+                    <button id="btn-add-rule" class="go-btn" type="button">Add</button>
+                  </div>
+                  <div id="filter-rules-list" class="rule-list"></div>
+                </div>
+
+                <div class="rule-dock">
+                  <div class="compact-title">
+                    <strong>Whitelist</strong>
+                    <span>Never filter these</span>
+                  </div>
+                  <div class="whitelist-builder">
+                    <select id="s-whitelist-type" aria-label="Whitelist" data-i18n-aria-label="whitelist" class="tpt-select">
+                      <option value="authors">Author</option>
+                      <option value="hashtags" data-i18n="hashtag">Hashtag</option>
+                      <option value="sounds">Sound</option>
+                    </select>
+                    <input type="text" id="i-whitelist-value" aria-label="@creator, #tag or sound" data-i18n-aria-label="whitelistPlaceholder" placeholder="@creator, #tag or sound" autocomplete="off" spellcheck="false">
+                    <button id="btn-add-whitelist" class="go-btn" type="button">Add</button>
+                  </div>
+                  <div id="whitelist-tags-container" class="tag-cloud"></div>
+                </div>
+
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="feature-board feature-board-single">
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M4 7h12"></path><path d="m13 4 3 3-3 3"></path><path d="M20 17H8"></path><path d="m11 14-3 3 3 3"></path></svg>
+                </span>
+                <div>
+                  <h3>TikTok Sorter</h3>
+                  <p data-i18n="sorterDesc">Sort loaded video grids; the page toolbar adds Load more and Analytics</p>
+                </div>
+              </div>
+              <label class="sw" title="TikTok Sorter" data-i18n-title="sorterTitle"><input type="checkbox" id="c-tiktok-sorter" aria-label="TikTok Sorter"><span class="st"><span class="sk"></span></span></label>
+            </article>
+          </div>
+          <div class="sorter-settings-dock" id="sorter-settings-dock">
+            <div class="dock-label">
+              <span class="tile-icon">↕</span>
+              <div>
+                <h3>Sorter defaults</h3>
+                <p>Profile, search, hashtag, music and Explore</p>
+              </div>
+            </div>
+            <div class="sorter-settings-grid">
+              <label for="s-tiktok-sort-key"><span>Sort by</span>
+                <select id="s-tiktok-sort-key" class="tpt-select">
+                  <option value="none">Disabled</option>
+                  <option value="createTime">Upload date</option>
+                  <option value="play">Views</option>
+                  <option value="digg">Likes</option>
+                  <option value="comment">Comments</option>
+                  <option value="share">Shares</option>
+                  <option value="collect">Saves</option>
+                </select>
+              </label>
+              <label for="s-tiktok-sort-order"><span>Order</span>
+                <select id="s-tiktok-sort-order" class="tpt-select">
+                  <option value="desc">Descending</option>
+                  <option value="asc">Ascending</option>
+                </select>
+              </label>
+              <label for="s-tiktok-sort-delay"><span>Load delay</span>
+                <select id="s-tiktok-sort-delay" class="tpt-select">
+                  <option value="0.6">0.6s</option>
+                  <option value="1.2">1.2s</option>
+                  <option value="2">2s</option>
+                  <option value="3">3s</option>
+                </select>
+              </label>
+            </div>
+            <p class="sorter-settings-note">The page toolbar sorts loaded cards and can scroll separately to load more.</p>
+          </div>
+          <div class="feature-board feature-board-single">
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M21 20H3"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="cardStatsTitle">Card stats</h3>
+                  <p data-i18n="cardStatsDesc">Views, engagement and upload time on video grids</p>
+                </div>
+              </div>
+              <label class="sw" title="Card stats" data-i18n-title="cardStatsTitle"><input type="checkbox" id="c-tiktok-card-stats" aria-label="Card stats"><span class="st"><span class="sk"></span></span></label>
+              <div class="card-stat-rows" role="group" aria-labelledby="card-stat-rows-label">
+                <span class="scope-label" id="card-stat-rows-label" data-i18n="cardStatsRows">Show on cards</span>
+                <label class="scope-chip"><input type="checkbox" id="c-card-stat-views"><span data-i18n="views">Views</span></label>
+                <label class="scope-chip"><input type="checkbox" id="c-card-stat-likes"><span data-i18n="likes">Likes</span></label>
+                <label class="scope-chip"><input type="checkbox" id="c-card-stat-comments"><span data-i18n="comments">Comments</span></label>
+                <label class="scope-chip"><input type="checkbox" id="c-card-stat-shares"><span data-i18n="shares">Shares</span></label>
+                <label class="scope-chip"><input type="checkbox" id="c-card-stat-saves"><span data-i18n="sorterSaves">Saves</span></label>
+                <label class="scope-chip"><input type="checkbox" id="c-card-stat-age"><span data-i18n="cardStatsAge">Time since posting</span></label>
+                <label class="scope-chip"><input type="checkbox" id="c-card-stat-posted"><span data-i18n="cardStatsUploadTime">Upload time</span></label>
+                <label class="scope-chip"><input type="checkbox" id="c-card-stat-duration"><span data-i18n="cardStatsDuration">Duration</span></label>
+              </div>
+            </article>
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 4v11"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M5 20h14"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="cardDownloadsTitle">Quick download buttons</h3>
+                  <p data-i18n="cardDownloadsDesc">Download sound, cover or video from the grid</p>
+                </div>
+              </div>
+              <label class="sw" title="Quick download buttons" data-i18n-title="cardDownloadsTitle"><input type="checkbox" id="c-tiktok-card-downloads" aria-label="Quick download buttons"><span class="st"><span class="sk"></span></span></label>
+            </article>
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M3.5 17.5l5.5-5.5 4 3.5 7.5-8"></path><path d="M15.5 7.5h5v5"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="cardSignalsTitle">Card signals</h3>
+                  <span class="tag-chip" data-pro-mark data-i18n="proPlanPro" title="This feature needs a Pro plan." data-i18n-title="proReasonLocked">Pro</span>
+                  <p data-i18n="cardSignalsDesc">Standout level, view speed, Shop, ad and unusual engagement</p>
+                </div>
+              </div>
+              <label class="sw" title="Card signals" data-i18n-title="cardSignalsTitle"><input type="checkbox" id="c-tiktok-card-signals" aria-label="Card signals"><span class="st"><span class="sk"></span></span></label>
+            </article>
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M4.5 4.5h15v15h-15z"></path><path d="M8.5 8.5h7v7h-7z"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="cardHighlightTitle">Highlight frames</h3>
+                  <span class="tag-chip" data-pro-mark data-i18n="proPlanPro" title="This feature needs a Pro plan." data-i18n-title="proReasonLocked">Pro</span>
+                  <p data-i18n="cardHighlightDesc">Solid frame for fast-rising videos, dashed frame for ads</p>
+                </div>
+              </div>
+              <label class="sw" title="Highlight frames" data-i18n-title="cardHighlightTitle"><input type="checkbox" id="c-tiktok-card-highlight" aria-label="Highlight frames"><span class="st"><span class="sk"></span></span></label>
+            </article>
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M4.5 4.5h15v15h-15z"></path><path d="M8 15.5l3-4 2.5 2.5 3-5"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="channelSummaryTitle">Channel summary</h3>
+                  <span class="tag-chip" data-pro-mark data-i18n="proPlanPro" title="This feature needs a Pro plan." data-i18n-title="proReasonLocked">Pro</span>
+                  <p data-i18n="channelSummaryDesc">Channel numbers and a KOC score from the videos loaded on a channel page</p>
+                </div>
+              </div>
+              <label class="sw" title="Channel summary" data-i18n-title="channelSummaryTitle"><input type="checkbox" id="c-tiktok-channel-summary" aria-label="Channel summary"><span class="st"><span class="sk"></span></span></label>
+            </article>
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l4.5 4.5"></path><path d="M8 12.5v-2M10.5 12.5v-4M13 12.5v-3"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="searchInsightsTitle">Niche saturation on search</h3>
+                  <span class="tag-chip" data-pro-mark data-i18n="proPlanPro" title="This feature needs a Pro plan." data-i18n-title="proReasonLocked">Pro</span>
+                  <p data-i18n="searchInsightsDesc">Summary of the loaded search results: views, recent videos, Shop and ads</p>
+                </div>
+              </div>
+              <label class="sw" title="Niche saturation on search" data-i18n-title="searchInsightsTitle"><input type="checkbox" id="c-tiktok-search-insights" aria-label="Niche saturation on search"><span class="st"><span class="sk"></span></span></label>
+            </article>
+            <article class="feature-tile">
+              <div class="tile-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"></path><circle cx="17" cy="15" r="3"></circle><path d="M19.2 17.2l2.3 2.3"></path></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="kocFinderTitle">KOC finder</h3>
+                  <span class="tag-chip" data-pro-mark data-i18n="proPlanPro" title="This feature needs a Pro plan." data-i18n-title="proReasonLocked">Pro</span>
+                  <p data-i18n="kocFinderDesc">Follower tiers, KOC scores and filters for the accounts on the search Users tab</p>
+                </div>
+              </div>
+              <label class="sw" title="KOC finder" data-i18n-title="kocFinderTitle"><input type="checkbox" id="c-tiktok-koc-finder" aria-label="KOC finder"><span class="st"><span class="sk"></span></span></label>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="tab-download" role="tabpanel" aria-labelledby="tab-btn-download" data-panel="download" hidden>
+        <section class="panel action-panel">
+          <div class="download-dock" id="video-downloader">
+            <div class="help-row"><label for="f-url">Download Video/Audio</label><a class="help-dot" href="huong_dan_su_dung.html#download" target="_blank" rel="noreferrer" title="Hướng dẫn mục này" aria-label="Hướng dẫn mục này" data-i18n-title="sectionGuideHelp" data-i18n-aria-label="sectionGuideHelp">?</a></div>
+            <div class="url-row">
+              <input type="text" id="f-url" autocomplete="off" spellcheck="false" placeholder="Paste TikTok URL">
+              <button id="f-url-go" class="go-btn" type="button" title="Fetch media" data-i18n-title="fetchMedia">Go</button>
+            </div>
+            <p id="dl-status"></p>
+            <button id="btn-dl-all" class="dl-all-btn" type="button" hidden>Download All</button>
+            <div id="dl-result" class="dl-result"></div>
+          </div>
+
+          <div class="download-dock">
+            <label for="batch-urls">Batch Download</label>
+            <textarea id="batch-urls" class="tpt-textarea" rows="3" autocomplete="off" spellcheck="false" placeholder="Paste one TikTok URL per line"></textarea>
+            <div class="batch-actions">
+              <button id="btn-batch-resolve" class="go-btn" type="button">Resolve Batch</button>
+              <button id="btn-batch-download" class="dl-all-btn" type="button" hidden>Download Batch</button>
+            </div>
+            <p id="batch-status"></p>
+            <div id="batch-result" class="dl-result"></div>
+          </div>
+
+          <div class="bulk-dock" id="bulk-dock">
+            <div class="bulk-hero">
+              <div class="bulk-hero-copy">
+                <span class="tile-icon">
+                  <svg viewBox="0 0 24 24"><path d="M4 5h7v7H4V5Zm9 0h7v7h-7V5ZM4 14h7v5H4v-5Zm9 3v-3h7v7h-7v-4Z"></path></svg>
+                </span>
+                <div>
+                  <h3 id="bulk-title" data-i18n="bulkChannelTitle">Tải nguyên kênh</h3>
+                  <p id="bulk-sub" data-i18n="bulkChannelHint">Mở một profile bất kỳ rồi quét toàn bộ video</p>
+                </div>
+              </div>
+              <button id="btn-bulk-scan" class="btn-action primary" type="button" data-upgrade-page="creator-panel.html" data-upgrade-hash="collect">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <span data-i18n="scanChannelVideos">Quét video kênh</span>
+              </button>
+            </div>
+            <p id="bulk-status" class="bulk-status"></p>
+            <div class="bulk-selectbar" id="bulk-selectbar" hidden>
+              <label class="scope-chip"><input type="checkbox" id="bulk-select-all" checked><span data-i18n="selectAll">Chọn tất cả</span></label>
+              <span id="bulk-selcount" class="bulk-selcount">0 / 0</span>
+            </div>
+            <div id="bulk-list" class="bulk-list" hidden></div>
+            <div class="bulk-actionbar" id="bulk-actionbar" hidden>
+              <label class="bulk-mode"><span data-i18n="mode">Chế độ</span><select id="bulk-mode" class="tpt-select"><option value="download" data-i18n="download">Tải về</option><option value="links" data-i18n="exportIdmTxt">Xuất .txt cho IDM</option></select></label>
+              <button id="btn-bulk-download" class="btn-action primary" type="button">
+                <svg viewBox="0 0 24 24"><path d="M12 3v10"></path><path d="m7 10 5 5 5-5"></path><path d="M5 19h14"></path></svg>
+                <span data-i18n="downloadSelected">Tải mục đã chọn</span>
+              </button>
+              <button id="btn-bulk-pause" class="btn-action" type="button" hidden>Tạm dừng</button>
+              <button id="btn-bulk-stop" class="btn-action danger" type="button" hidden data-i18n="stop">Dừng</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel action-panel">
+          <div class="product-image-dock" id="product-image-downloader">
+            <div class="product-image-head">
+              <span class="product-image-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+              </span>
+              <span>
+                <strong data-i18n="productImagesTitle">Tải ảnh sản phẩm TikTok Shop</strong>
+                <small data-i18n="productImagesHint">Dán link video gắn giỏ hàng hoặc link sản phẩm</small>
+              </span>
+            </div>
+            <label class="product-image-label" for="product-image-url" data-i18n="productImagesLink">Link video / sản phẩm</label>
+            <div class="product-image-url-row">
+              <input id="product-image-url" type="url" autocomplete="off" spellcheck="false" placeholder="https://www.tiktok.com/@user/video/…">
+              <button id="btn-product-image-scan" class="go-btn" type="button" data-i18n="scanImages">Quét ảnh</button>
+            </div>
+            <p id="product-image-status" class="product-image-status" role="status" aria-live="polite" data-i18n="productImagesIdle">Dán link để bắt đầu.</p>
+            <div id="product-image-result" class="product-image-result" hidden>
+              <div class="product-image-summary">
+                <span>
+                  <strong id="product-image-name">Sản phẩm TikTok Shop</strong>
+                  <small id="product-image-count"></small>
+                </span>
+                <a id="product-image-open" href="https://www.tiktok.com/shop" target="_blank" rel="noopener noreferrer" data-i18n="openProduct">Mở sản phẩm</a>
+              </div>
+              <div id="product-image-grid" class="product-image-grid" aria-label="Ảnh sản phẩm" data-i18n-aria-label="productImages"></div>
+              <button id="btn-product-image-download" class="btn-action primary" type="button">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span data-i18n="downloadAllImages">Tải tất cả ảnh</span>
+              </button>
+              <button id="btn-product-image-folder" class="btn-action" type="button" hidden title="Chọn thư mục một lần, mọi ảnh lưu vào đó" data-i18n-title="saveImagesToFolderHint">
+                <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                <span data-i18n="saveImagesToFolder">Lưu vào thư mục…</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="watermark-dock" id="watermark-cleaner">
+            <div class="watermark-head">
+              <span class="watermark-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M24 2c0 12.15 9.85 22 22 22-12.15 0-22 9.85-22 22C24 33.85 14.15 24 2 24 14.15 24 24 14.15 24 2Z"></path></svg>
+              </span>
+              <span>
+                <strong data-i18n="wmImageTitle">Xóa watermark ảnh</strong>
+                <small data-i18n="wmImageHint">Gemini / Flow · tối đa 50 ảnh · xử lý hoàn toàn trên thiết bị</small>
+              </span>
+            </div>
+
+            <div class="watermark-video-external">
+              <span>
+                <strong data-i18n="wmVideoTitle">Xóa logo watermark video</strong>
+                <small data-i18n="wmVideoHint">Mở công cụ video riêng trên tienich.ongchummo.vn</small>
+              </span>
+              <a id="wm-video-external" class="go-btn" href="https://tienich.ongchummo.vn/" target="_blank" rel="noopener noreferrer" data-i18n="openVideoTool">Mở công cụ video</a>
+            </div>
+
+            <div class="watermark-drop" id="wm-drop" role="button" tabindex="0" aria-label="Chọn ảnh có watermark" data-i18n-aria-label="wmPickAria">
+              <input id="wm-file" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2.5M8 8l4-4 4 4M12 4v11"></path></svg>
+              <span id="wm-drop-copy" data-i18n="wmDropHint">Thả nhiều ảnh vào đây hoặc chọn từ máy</span>
+              <button class="go-btn" id="wm-pick" type="button" data-i18n="chooseImages">Chọn ảnh</button>
+            </div>
+
+            <div class="watermark-preview" id="wm-preview" hidden>
+              <div class="watermark-fileline">
+                <strong id="wm-filename"></strong>
+                <button class="text-button" id="wm-reset" type="button" data-i18n="reset">Đặt lại</button>
+              </div>
+              <div class="watermark-queue" id="wm-queue" aria-label="Hàng đợi ảnh" data-i18n-aria-label="imageQueue" hidden></div>
+              <div class="watermark-compare" id="wm-compare">
+                <figure>
+                  <img id="wm-original" class="watermark-openable" alt="Ảnh gốc có watermark" role="button" tabindex="0" aria-label="Mở ảnh gốc kích thước lớn" data-i18n-alt="wmOriginalAlt" data-i18n-aria-label="wmOpenOriginal">
+                  <figcaption data-i18n="wmOriginal">Bản gốc</figcaption>
+                </figure>
+                <figure>
+                  <img id="wm-clean" class="is-empty watermark-openable" alt="Ảnh sau khi xóa watermark" role="button" tabindex="-1" aria-label="Mở ảnh kết quả kích thước lớn" data-i18n-alt="wmCleanAlt" data-i18n-aria-label="wmOpenClean">
+                  <figcaption data-i18n="wmClean">Bản sạch</figcaption>
+                </figure>
+              </div>
+              <div class="watermark-metrics" id="wm-metrics" hidden></div>
+              <div class="watermark-actions">
+                <button class="btn-action primary" id="wm-run" type="button">Xóa watermark (0)</button>
+                <button class="btn-action" id="wm-download" type="button" hidden>Tải tất cả (0)</button>
+              </div>
+            </div>
+            <p class="watermark-status" id="wm-status" role="status" aria-live="polite"></p>
+            <div class="watermark-lightbox" id="wm-lightbox" hidden>
+              <div class="watermark-lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="wm-lightbox-title">
+                <div class="watermark-lightbox-head">
+                  <strong id="wm-lightbox-title" data-i18n="wmViewResult">Xem ảnh kết quả</strong>
+                  <button id="wm-lightbox-close" type="button" aria-label="Đóng ảnh" data-i18n-aria-label="closeImage">✕</button>
+                </div>
+                <div class="watermark-lightbox-stage">
+                  <img id="wm-lightbox-image" alt="Ảnh kích thước lớn" data-i18n-alt="largeImageAlt">
+                </div>
+                <div class="watermark-lightbox-actions">
+                  <a id="wm-lightbox-tab" class="btn-action" target="_blank" rel="noopener" data-i18n="openInNewTab">Mở trong tab mới</a>
+                  <a id="wm-lightbox-download" class="btn-action primary" download data-i18n="downloadThisImage">Tải ảnh này</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel action-panel">
+          <div class="download-history">
+            <div class="history-head">
+              <div>
+                <strong>Download Progress</strong>
+                <span id="download-progress-count">No active downloads</span>
+              </div>
+              <button id="btn-clear-download-jobs" class="text-button" type="button">Clear done</button>
+            </div>
+            <div id="download-progress-list" class="history-list"></div>
+          </div>
+
+          <div class="download-history">
+            <div class="history-head">
+              <div>
+                <strong>Recent Downloads</strong>
+                <span>Saved locally</span>
+              </div>
+              <button id="btn-clear-history" class="text-button" type="button">Clear</button>
+            </div>
+            <div id="dl-history-list" class="history-list"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="tab-account" role="tabpanel" aria-labelledby="tab-btn-account" data-panel="account" hidden>
+        <section class="panel account-tools" aria-labelledby="account-tools-heading">
+          <div class="help-row"><h2 class="group-title" id="account-tools-heading" data-i18n="tabAccount">Tài khoản</h2><a class="help-dot" href="huong_dan_su_dung.html#cong-cu-tai-khoan" target="_blank" rel="noreferrer" title="Hướng dẫn mục này" aria-label="Hướng dẫn mục này" data-i18n-title="sectionGuideHelp" data-i18n-aria-label="sectionGuideHelp">?</a></div>
+          <div class="tool-launchers">
+            <button class="btn-action" type="button" data-upgrade-page="cleanup-panel.html" data-upgrade-text="openCleanup">Open account cleanup</button>
+            <!-- Hidden until a profile/Story privacy capability has verified evidence (privacy-receipts.js); the page cannot turn any protection on yet. -->
+            <button class="btn-action" type="button" data-upgrade-page="privacy-panel.html" data-upgrade-text="openPrivacy" hidden>Open privacy settings</button>
+          </div>
+          <p class="experimental-note" hidden><strong data-upgrade-text="privacyTitle">Profile and Story privacy</strong>: <span data-upgrade-text="privacySeparateEvidence">Each capability requires a controlled owner-side check.</span></p>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="tab-library" role="tabpanel" aria-labelledby="tab-btn-library" data-panel="library" hidden>
+        <section class="panel library-panel">
+          <div class="library-actions">
+            <div class="help-row"><input type="text" id="library-search" aria-label="Search watched or bookmarks" data-i18n-aria-label="searchLibrary" autocomplete="off" spellcheck="false" placeholder="Search watched or bookmarks"><a class="help-dot" href="huong_dan_su_dung.html#library" target="_blank" rel="noreferrer" title="Hướng dẫn mục này" aria-label="Hướng dẫn mục này" data-i18n-title="sectionGuideHelp" data-i18n-aria-label="sectionGuideHelp">?</a></div>
+            <div class="library-sort-row">
+              <label>
+                <span>Profile</span>
+                <select id="library-profile-filter" class="tpt-select">
+                  <option value="all">All profiles</option>
+                  <option value="custom">Custom</option>
+                  <option value="study">Study</option>
+                  <option value="relax">Relax</option>
+                  <option value="no_shop">No Shop</option>
+                  <option value="no_live">No Live</option>
+                  <option value="research">Research</option>
+                </select>
+              </label>
+              <label>
+                <span>Collection</span>
+                <select id="library-collection-filter" class="tpt-select">
+                  <option value="all">All collections</option>
+                </select>
+              </label>
+              <label>
+                <span>Sort</span>
+                <select id="library-sort" class="tpt-select">
+                  <option value="newest">Newest</option>
+                  <option value="oldest">Oldest</option>
+                  <option value="author">Author</option>
+                  <option value="profile">Profile</option>
+                  <option value="collection">Collection</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="compare-actionbar" id="compare-actionbar" hidden>
+            <span class="compare-count" id="compare-count">Chọn 2–4 video để so sánh</span>
+            <button id="btn-clear-compare" class="text-button" type="button" data-i18n="clearSelection">Bỏ chọn</button>
+            <button id="btn-open-compare" class="go-btn" type="button" disabled data-i18n="compare">So sánh</button>
+          </div>
+
+          <div class="library-section">
+            <div class="history-head">
+              <div>
+                <strong>Bookmarks</strong>
+                <span id="bookmark-count">0 saved</span>
+              </div>
+            </div>
+            <div id="bookmark-list" class="history-list"></div>
+          </div>
+
+          <div class="library-section note-editor" id="note-editor" hidden>
+            <div class="history-head">
+              <div>
+                <strong>Bookmark Notes</strong>
+                <span id="note-target">Select a bookmark</span>
+              </div>
+              <button id="btn-close-note" class="text-button" type="button">Close</button>
+            </div>
+            <div class="note-grid">
+              <label><span>Collection</span><select id="note-collection" class="tpt-select"></select></label>
+              <label><span>Hook</span><input type="text" id="note-hook" autocomplete="off" spellcheck="false" placeholder="Hook"></label>
+              <label><span>Angle</span><input type="text" id="note-angle" autocomplete="off" spellcheck="false" placeholder="Angle"></label>
+              <label><span>Product</span><input type="text" id="note-product" autocomplete="off" spellcheck="false" placeholder="Product"></label>
+              <label><span>Competitor</span><input type="text" id="note-competitor" autocomplete="off" spellcheck="false" placeholder="Competitor"></label>
+              <label class="note-wide"><span>Note</span><textarea id="note-body" class="tpt-textarea compact-textarea" rows="3" autocomplete="off" spellcheck="false" placeholder="Ideas, niche, test result..."></textarea></label>
+            </div>
+            <button id="btn-save-note" class="dl-all-btn" type="button">Save Note</button>
+          </div>
+
+          <div class="library-section">
+            <div class="history-head">
+              <div>
+                <strong>Watched</strong>
+                <span id="watch-count">0 videos</span>
+              </div>
+            </div>
+            <div id="watch-list" class="history-list"></div>
+          </div>
+
+          <div class="compare-overlay" id="compare-modal">
+            <div class="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+              <div class="compare-modal-head">
+                <strong id="compare-modal-title" data-i18n="compareVideos">So sánh video</strong>
+                <button class="compare-close" id="btn-close-compare" type="button" aria-label="Đóng" data-i18n-aria-label="close">✕</button>
+              </div>
+              <div class="compare-cols" id="compare-cols"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel library-panel">
+          <div class="library-actions">
+            <div class="collection-row">
+              <label>
+                <span>Save to</span>
+                <select id="bookmark-collection" class="tpt-select"></select>
+              </label>
+              <input type="text" id="collection-name" aria-label="New collection" data-i18n-aria-label="newCollection" autocomplete="off" spellcheck="false" placeholder="New collection">
+              <button id="btn-add-collection" class="go-btn" type="button">Add</button>
+            </div>
+          </div>
+          <div class="library-section collection-player" id="collection-player">
+            <div class="history-head">
+              <div><strong data-i18n="collectionPlayer">Phát bộ sưu tập</strong><span id="collection-player-status" data-i18n="collectionPlayerIdle">Chọn bộ sưu tập để tạo hàng đợi</span></div>
+              <button id="btn-collection-stop" class="text-button danger" type="button" data-i18n="stop">Dừng</button>
+            </div>
+            <div class="collection-player-start">
+              <select id="collection-player-select" class="tpt-select" aria-label="Collection cần phát" data-i18n-aria-label="collectionToPlay"></select>
+              <button id="btn-collection-start" class="go-btn" type="button">Phát</button>
+            </div>
+            <div class="collection-player-controls">
+              <button id="btn-collection-prev" class="text-button" type="button">Previous</button>
+              <button id="btn-collection-play" class="go-btn" type="button">Play</button>
+              <button id="btn-collection-pause" class="text-button" type="button">Pause</button>
+              <button id="btn-collection-next" class="text-button" type="button">Next</button>
+              <label class="scope-chip"><input id="collection-shuffle" type="checkbox"><span>Shuffle</span></label>
+              <select id="collection-repeat" class="tpt-select" aria-label="Repeat" data-i18n-aria-label="repeat">
+                <option value="off" data-i18n="repeatOffOption">Repeat off</option>
+                <option value="all" data-i18n="repeatAllOption">Repeat all</option>
+                <option value="one" data-i18n="repeatOneOption">Repeat one</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel hub-launchers" aria-labelledby="hub-launchers-title">
+          <h2 class="group-title" id="hub-launchers-title">Affiliate Hub</h2>
+          <div class="tool-launchers">
+            <button class="btn-action primary" type="button" data-upgrade-page="affiliate-panel.html" data-upgrade-tab="overview" data-upgrade-text="openAffiliateHub">Mở Affiliate Hub</button>
+            <button class="btn-action" type="button" data-upgrade-page="affiliate-panel.html" data-upgrade-tab="hot" data-i18n="popHubMarket">🔥 Sản phẩm win</button>
+            <button class="btn-action" type="button" data-upgrade-page="affiliate-panel.html" data-upgrade-tab="picks" data-upgrade-scope="saved" data-i18n="popHubSaved">⭐ Sản phẩm đã lưu để thử</button>
+            <button class="btn-action" type="button" data-upgrade-page="affiliate-panel.html" data-upgrade-tab="content" data-i18n="popHubContent">✍️ Nội dung &amp; kịch bản</button>
+            <button class="btn-action" type="button" data-upgrade-page="affiliate-panel.html" data-upgrade-tab="channels"><span data-i18n="popHubTracking">📈 Kênh, video, sản phẩm đang theo dõi</span><small id="upgrade-affiliate-counts"></small></button>
+          </div>
+        </section>
+
+        <section class="panel upgrade-workspace" aria-labelledby="upgrade-heading">
+          <h2 id="upgrade-heading" data-upgrade-text="playlist">Playlist</h2>
+          <div class="tool-launchers">
+              <button class="btn-action" type="button" data-upgrade-page="audio-player.html" data-upgrade-text="openPlaylist">Open audio playlist</button>
+              <button class="btn-action" type="button" id="upgrade-playlist-add" data-upgrade-text="addCurrentToPlaylist">Add current video to playlist</button>
+          </div>
+          <p id="upgrade-background-video"></p>
+          <p id="upgrade-background-audio"></p>
+          <details>
+            <summary data-upgrade-text="downloadJobs">Download jobs</summary>
+            <button class="text-button" type="button" id="upgrade-refresh-jobs" data-upgrade-text="refresh">Refresh</button>
+            <ul id="upgrade-download-jobs" class="history-list"></ul>
+            <button class="text-button" type="button" id="upgrade-load-more-jobs" hidden></button>
+          </details>
+          <p id="upgrade-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <details class="panel fold" data-fold="library-insights">
+          <summary class="fold-summary">
+            <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="M7 15l3-3 3 2 5-7"></path></svg></span>
+            <span class="fold-copy">
+              <strong>Phân tích &amp; thống kê</strong>
+              <small>Hook, thời gian xem, nhà sáng tạo, trùng lặp</small>
+            </span>
+            <svg class="fold-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="fold-body library-panel">
+            <div id="hook-analysis" class="library-section">
+              <div class="history-head">
+                <div>
+                  <strong data-i18n="hookAnalysis">Phân tích hook</strong>
+                  <span id="hook-summary" data-i18n="noCaptionsToAnalyze">Chưa có caption để phân tích</span>
+                </div>
+                <button id="btn-export-hooks" class="text-button" type="button">Xuất CSV</button>
+              </div>
+              <label class="hook-scope-label">
+                <span data-i18n="scope">Phạm vi</span>
+                <select id="hook-scope" class="tpt-select">
+                  <option value="all" data-i18n="allBookmarks">Tất cả bookmark</option>
+                </select>
+              </label>
+              <div id="hook-dist" class="hook-dist"></div>
+              <div class="analytics-grid hook-grid">
+                <div>
+                  <strong data-i18n="repeatedOpeners">Câu mở đầu lặp lại</strong>
+                  <div id="hook-openers" class="mini-list"></div>
+                </div>
+                <div>
+                  <strong>Top hashtags</strong>
+                  <div id="hook-tags" class="mini-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="library-section">
+              <div class="history-head">
+                <div>
+                  <strong>Local Analytics</strong>
+                  <span id="analytics-summary">No watched data yet</span>
+                </div>
+                <button id="btn-stats-reset" class="text-button danger" type="button" data-i18n="reset">Reset</button>
+              </div>
+              <div class="usage-kpis" id="usage-kpis">
+                <div><span data-i18n="today">Hôm nay</span><strong id="stats-today">—</strong></div>
+                <div><span data-i18n="last7Days">7 ngày</span><strong id="stats-week">—</strong></div>
+                <div><span data-i18n="last30Days">30 ngày</span><strong id="stats-month">—</strong></div>
+                <div><span data-i18n="allTime">Toàn thời gian</span><strong id="stats-lifetime">—</strong></div>
+              </div>
+              <div id="usage-chart" class="usage-chart" aria-label="Biểu đồ thời gian xem 7 ngày" data-i18n-aria-label="watchChart7d"></div>
+              <div class="daily-limit-grid">
+                <label><span data-i18n="videosPerDay">Video/ngày</span><input id="limit-videos" type="number" min="0" max="100000" placeholder="Tắt" data-i18n-placeholder="off"></label>
+                <label><span data-i18n="minutesPerDay">Phút/ngày</span><input id="limit-minutes" type="number" min="0" max="100000" placeholder="Tắt" data-i18n-placeholder="off"></label>
+                <label><span data-i18n="limitAction">Hành động</span><select id="limit-action" class="tpt-select"><option value="remind" data-i18n="remind">Nhắc</option><option value="block" data-i18n="block">Chặn</option></select></label>
+                <button id="btn-limit-save" class="go-btn" type="button" data-i18n="saveLimits">Lưu giới hạn</button>
+              </div>
+              <div class="analytics-grid">
+                <div>
+                  <strong>Top authors</strong>
+                  <div id="analytics-authors" class="mini-list"></div>
+                </div>
+                <div>
+                  <strong>Top hashtags</strong>
+                  <div id="analytics-tags" class="mini-list"></div>
+                </div>
+                <div>
+                  <strong>Watched by day</strong>
+                  <div id="analytics-days" class="mini-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="library-section creator-analytics">
+              <div class="history-head">
+                <div><strong>Creator Analytics</strong><span id="creator-status" data-i18n="creatorNoAutoScan">Không tự quét. Mở profile rồi bấm Quét.</span></div>
+                <div class="creator-head-actions">
+                  <button id="btn-creator-scan" class="go-btn" type="button" data-upgrade-page="creator-panel.html" data-upgrade-hash="collect" data-i18n="scanProfile">Quét profile</button>
+                </div>
+              </div>
+              <div id="creator-profile" class="creator-profile" hidden></div>
+              <div id="creator-kpis" class="creator-kpis" hidden></div>
+              <a id="creator-top-video" class="creator-top-video" href="#" target="_blank" rel="noreferrer" hidden></a>
+              <div class="creator-toolbar">
+                <div class="creator-tabs">
+                  <button class="text-button active" id="creator-tab-videos" type="button">Videos</button>
+                  <button class="text-button" id="creator-tab-products" type="button">Products</button>
+                </div>
+                <select id="creator-sort" aria-label="Sort" data-i18n-aria-label="creatorSort" class="tpt-select">
+                  <option value="newest">Mới nhất</option><option value="oldest">Cũ nhất</option>
+                  <option value="views">Views</option><option value="likes">Likes</option>
+                  <option value="comments">Comments</option><option value="engagement" data-i18n="engagement">Engagement</option>
+                </select>
+                <button id="btn-creator-products" class="text-button" type="button" data-upgrade-page="creator-panel.html" data-upgrade-hash="collect" data-i18n="findProducts">Tìm sản phẩm</button>
+                <select id="creator-export" aria-label="Export filtered analytics" data-i18n-aria-label="creatorExport" class="tpt-select">
+                  <option value="">Export</option><option value="txt">TXT</option><option value="json">JSON</option>
+                  <option value="csv">CSV</option><option value="xlsx">XLSX</option>
+                </select>
+              </div>
+              <div id="creator-list" class="creator-list"><p class="empty-state" data-i18n="noProfileData">Chưa có dữ liệu profile.</p></div>
+            </div>
+
+            <div class="library-section">
+              <div class="history-head">
+                <div>
+                  <strong>Smart Duplicates</strong>
+                  <span id="duplicate-summary">No duplicates detected</span>
+                </div>
+                <button id="btn-dedupe-bookmarks" class="text-button" type="button">Dedupe</button>
+              </div>
+              <div id="duplicate-list" class="mini-list"></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="panel fold" data-fold="library-data">
+          <summary class="fold-summary">
+            <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><path d="M10 13h4"></path></svg></span>
+            <span class="fold-copy">
+              <strong>Xuất, nhập &amp; sao lưu</strong>
+              <small>JSON, CSV và bản sao lưu đầy đủ</small>
+            </span>
+            <svg class="fold-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="fold-body">
+            <div class="export-row">
+              <button id="btn-export-json" class="text-button" type="button">Export JSON</button>
+              <button id="btn-export-csv" class="text-button" type="button">Export CSV</button>
+              <button id="btn-export-analytics" class="text-button" type="button">Analytics CSV</button>
+              <button id="btn-import-json" class="text-button" type="button">Import JSON</button>
+              <button id="btn-backup-all" class="text-button" type="button">Backup</button>
+              <button id="btn-restore-all" class="text-button" type="button">Restore</button>
+              <button id="btn-clear-watch" class="text-button danger" type="button">Clear watched</button>
+              <input type="file" id="backup-file" accept="application/json,.json" hidden>
+              <input type="file" id="import-library-file" accept="application/json,.json" hidden>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="tab-panel" id="tab-settings" role="region" aria-labelledby="tab-btn-settings" data-panel="settings" hidden>
+        <!-- The Pro account has one entry, the header chip; the invite offer stays here. -->
+        <section class="panel">
+          <button class="invite-ribbon" type="button" data-upgrade-page="pro-panel.html" data-upgrade-reason="invite" data-upgrade-text="inviteRibbon">🎁 Invite a friend — you both get 7 days of Pro</button>
+        </section>
+        <section class="panel">
+          <h3 class="group-title" data-i18n="settingsAppearance">Giao diện</h3>
+          <div class="setting-list">
+            <label class="setting-row" for="theme-select">
+              <span class="setting-copy">
+                <strong>Màu chủ đề</strong>
+                <small>Áp dụng cho panel, nút nổi và lớp phủ</small>
+              </span>
+              <select id="theme-select" class="tpt-select">
+                <option value="default" data-i18n="themeDefault">Default</option>
+                <option value="cute" data-i18n="themeCute">Cute Pink</option>
+                <option value="ocean" data-i18n="themeOcean">Ocean Blue</option>
+                <option value="sunny" data-i18n="themeSunny">Sunny Yellow</option>
+              </select>
+            </label>
+            <label class="setting-row">
+              <span class="setting-copy">
+                <strong data-i18n="hotButtonSetting">Hiện nút Sản phẩm win trên TikTok</strong>
+                <small data-i18n="hotButtonSettingDesc">Nút 🔥 nổi trên trang TikTok mở danh sách sản phẩm win trong Affiliate Hub. Tắt để ẩn hẳn.</small>
+              </span>
+              <span class="sw"><input type="checkbox" id="c-hot-button" checked aria-label="Hiện nút Sản phẩm win trên TikTok" data-i18n-aria-label="hotButtonSetting"><span class="st"><span class="sk"></span></span></span>
+            </label>
+            <label class="setting-row">
+              <span class="setting-copy">
+                <strong data-i18n="hotBadgeSetting">Báo sản phẩm win mới trên biểu tượng tiện ích</strong>
+                <small data-i18n="hotBadgeSettingDesc">Pro: chữ HOT hiện trên biểu tượng khi có danh sách sản phẩm win mới trong ngày. Mở tiện ích là chữ HOT tắt.</small>
+              </span>
+              <span class="sw"><input type="checkbox" id="c-hot-badge" checked aria-label="Báo sản phẩm win mới trên biểu tượng tiện ích" data-i18n-aria-label="hotBadgeSetting"><span class="st"><span class="sk"></span></span></span>
+            </label>
+            <label class="setting-row">
+              <span class="setting-copy">
+                <strong data-i18n="notOnTikTokSetting">Nhắc khi tab đang mở không phải TikTok</strong>
+                <small data-i18n="notOnTikTokSettingDesc">Hộp “Bạn chưa ở trang TikTok” khi mở tiện ích. Bật lại nếu trước đó bạn đã chọn Không hiện lại.</small>
+              </span>
+              <span class="sw"><input type="checkbox" id="c-not-tiktok-warning" checked aria-label="Nhắc khi tab đang mở không phải TikTok" data-i18n-aria-label="notOnTikTokSetting"><span class="st"><span class="sk"></span></span></span>
+            </label>
+          </div>
+        </section>
+
+        <details class="panel fold" data-fold="shortcuts">
+          <summary class="fold-summary">
+            <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"></path></svg></span>
+            <span class="fold-copy">
+              <strong id="sc-title">Phím tắt</strong>
+              <small id="sc-sub" data-i18n="shortcutsHint">Bấm vào ô phím rồi gõ phím mới</small>
+            </span>
+            <svg class="fold-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="fold-body">
+            <div class="scroll-options" id="sc-list" style="flex-direction:column;align-items:stretch;gap:6px;"></div>
+            <div class="scroll-options" style="margin-top:8px;">
+              <button class="btn-action" type="button" id="btn-sc-reset" style="flex:1;" data-i18n="resetToDefaults">Đặt lại mặc định</button>
+            </div>
+            <p id="sc-note" style="margin:8px 2px 0;font-size:var(--fs-12);line-height:1.45;opacity:.68;" data-i18n="shortcutsNote">Phím tắt áp dụng cho video đang xem và được bỏ qua khi bạn đang gõ trong ô tìm kiếm hay bình luận. Phím mũi tên vẫn do TikTok dùng để chuyển video.</p>
+          </div>
+        </details>
+
+        <details class="panel fold" data-fold="ai">
+          <summary class="fold-summary">
+            <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z"></path><path d="M5 17l.8 2 2 .8-2 .8L5 23l-.8-2-2-.8 2-.8L5 17Z"></path></svg></span>
+            <span class="fold-copy">
+              <strong>AI · Prompt từ ảnh</strong>
+              <small>Chuột phải vào ảnh để tạo prompt</small>
+            </span>
+            <svg class="fold-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="fold-body ai-fold">
+            <div class="ai-intro">
+              <p data-i18n="aiIntro">Chuột phải vào ảnh bất kỳ trên trình duyệt, chọn Ông Chú MMO → Phân tích ảnh → Prompt để biến ảnh thành prompt bằng Gemini hoặc ChatGPT.</p>
+            </div>
+
+            <p class="ai-help-link" style="cursor:default" data-i18n="aiTabHint">Mở và điều khiển tab ChatGPT/Gemini bạn đã đăng nhập để lấy prompt (có thể lỗi khi nhà cung cấp đổi giao diện).</p>
+
+            <div class="ai-field">
+              <label for="ai-provider" data-i18n="aiDefaultProvider">Nhà cung cấp mặc định</label>
+              <select id="ai-provider" class="tpt-select">
+                <option value="gemini">Google Gemini</option>
+                <option value="chatgpt">OpenAI (ChatGPT)</option>
+              </select>
+            </div>
+
+            <div class="ai-field">
+              <label for="ai-lang" data-i18n="aiPromptLanguage">Ngôn ngữ prompt mặc định</label>
+              <select id="ai-lang" class="tpt-select">
+                <option value="en">English</option>
+                <option value="json">JSON</option>
+                <option value="vi">Tiếng Việt</option>
+              </select>
+            </div>
+
+            <div id="ai-chattab-fields">
+              <label class="ai-check" for="ai-reuse-tab">
+                <input type="checkbox" id="ai-reuse-tab" checked>
+                <span data-i18n="aiReuseTab">Dùng lại tab ChatGPT/Gemini đang mở (nếu có)</span>
+              </label>
+              <label class="ai-check" for="ai-delete-after">
+                <input type="checkbox" id="ai-delete-after">
+                <span data-i18n="aiDeleteAfter">Tự xóa đoạn chat sau khi lấy prompt (thử nghiệm)</span>
+              </label>
+            </div>
+
+            <button class="btn-action primary" id="btn-save-ai" type="button">
+              <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"></path><path d="M17 21v-8H7v8"></path><path d="M7 3v5h8"></path></svg>
+              <span data-i18n="saveAiSettings">Lưu cài đặt AI</span>
+            </button>
+            <p id="ai-save-status" class="ai-save-status"></p>
+          </div>
+        </details>
+
+        <details class="panel fold" data-fold="advanced">
+          <summary class="fold-summary">
+            <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"></path></svg></span>
+            <span class="fold-copy">
+              <strong>Nâng cao</strong>
+              <small>Hook mạng, log gỡ lỗi — chỉ khi cần chẩn đoán</small>
+            </span>
+            <svg class="fold-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="fold-body">
+            <label class="diag-row">
+              <span class="diag-copy">
+                <strong data-i18n="feedNetworkHook">Feed network hook</strong>
+                <small data-i18n="feedNetworkHookDesc">Đọc feed, bình luận và danh sách hồ sơ TikTok đã tải để hiện dữ liệu sản phẩm, sticker bình luận và chỉ số video. Tắt nếu nghi ngờ ảnh hưởng phiên đăng nhập. Cần tải lại trang TikTok để áp dụng.</small>
+              </span>
+              <span class="sw"><input type="checkbox" id="c-net-hook" aria-label="Hook mạng của feed: đọc feed, bình luận và danh sách hồ sơ để lấy dữ liệu sản phẩm, sticker bình luận và chỉ số video" data-i18n-aria-label="feedNetworkHookAria"><span class="st"><span class="sk"></span></span></span>
+            </label>
+            <label class="diag-row">
+              <span class="diag-copy">
+                <strong data-i18n="debugLogging">Debug logging</strong>
+                <small data-i18n="debugLoggingDesc">In log [TDE] ra console để chẩn đoán. Mặc định tắt.</small>
+              </span>
+              <span class="sw"><input type="checkbox" id="c-debug-log" aria-label="Debug logging — in log ra console" data-i18n-aria-label="debugLoggingAria"><span class="st"><span class="sk"></span></span></span>
+            </label>
+            <div class="diag-actions">
+              <button id="btn-reset-diagnostics" class="text-button chip-button" type="button" data-i18n="resetToDefaults">Reset defaults</button>
+            </div>
+          </div>
+        </details>
+
+      </section>
+
+      <section class="tab-panel" id="tab-help" role="region" aria-labelledby="help-heading" data-panel="help" hidden>
+        <h2 class="sr-only" id="help-heading" data-i18n="tabHelp">Trợ giúp</h2>
+        <details class="panel fold" data-fold="diagnostics" id="diagnostics-fold">
+          <summary class="fold-summary">
+            <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16"></path><path d="M6 16V8"></path><path d="M12 16V5"></path><path d="M18 16v-4"></path></svg></span>
+            <span class="fold-copy">
+              <strong>Chẩn đoán</strong>
+              <small>Kết nối, nguồn tải và dữ liệu lưu</small>
+            </span>
+            <svg class="fold-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="fold-body library-panel">
+            <div class="panel-actions">
+              <button id="btn-export-diagnostics" class="text-button chip-button" type="button" data-i18n="exportTxt">Export .txt</button>
+              <button id="btn-copy-diagnostics" class="text-button chip-button" type="button">Copy report</button>
+              <button id="btn-refresh-diagnostics" class="text-button chip-button" type="button">Refresh</button>
+            </div>
+            <div class="library-section">
+              <div class="history-head">
+                <div>
+                  <strong>Connection</strong>
+                  <span id="diag-summary">Waiting for scan</span>
+                </div>
+              </div>
+              <div id="diag-connection" class="diag-grid"></div>
+              <p id="diag-network-reliability" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="library-section">
+              <div class="history-head">
+                <div>
+                  <strong>Providers</strong>
+                  <span>TikWM status</span>
+                </div>
+              </div>
+              <div id="diag-providers" class="diag-grid"></div>
+            </div>
+
+            <div class="library-section">
+              <div class="history-head">
+                <div>
+                  <strong>Storage</strong>
+                  <span>Local library and rules</span>
+                </div>
+              </div>
+              <div id="diag-storage" class="diag-grid"></div>
+            </div>
+          </div>
+        </details>
+
+        <section class="panel library-panel guide-panel">
+          <h3 class="group-title">Hướng dẫn &amp; hỗ trợ</h3>
+          <a class="promo-banner guide-link-banner" id="guide-detail-link" href="huong_dan_su_dung.html" target="_blank" rel="noreferrer">
+            <div class="promo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-1.5Z"></path><path d="M8 7h7"></path><path d="M8 11h7"></path></svg></div>
+            <div class="promo-text">
+              <strong data-i18n="guideDetail">Hướng dẫn chi tiết</strong>
+              <span data-i18n="guideDetailDesc">Xem bài viết hướng dẫn sử dụng đầy đủ</span>
+            </div>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+
+          <a class="promo-banner" href="https://ongchummo.vn" target="_blank" rel="noreferrer">
+            <div class="promo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18"></path><path d="M12 3a14 14 0 0 0 0 18"></path></svg></div>
+            <div class="promo-text">
+              <strong>ongchummo.vn</strong>
+              <span>Công cụ AI & Kiếm tiền Online</span>
+            </div>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+
+          <a class="guide-btn cafe-card" href="https://social.ongchummo.vn" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8Z"></path><path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16"></path><path d="M8 3v2"></path><path d="M12 3v2"></path><path d="M3 21h16"></path></svg>
+            <span data-i18n="cafeButton">Mời cafe Ông Chú MMO</span>
+          </a>
+
+          <footer class="support">
+            <div class="support-top">
+              <span>Phát triển bởi <a href="https://ongchummo.vn" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:none">Ông Chú MMO</a></span>
+              <div class="support-links">
+                <a href="https://ongchummo.vn" target="_blank" rel="noreferrer">Website</a>
+                <a href="mailto:toanhvan90@gmail.com">Email</a>
+                <a href="PRIVACY_POLICY.html" target="_blank" rel="noreferrer" data-i18n="popPrivacyPolicy">Chính sách quyền riêng tư</a>
+              </div>
+            </div>
+          </footer>
+        </section>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <footer class="quick-action-footer" aria-label="Truy cập nhanh công cụ">
+      <span class="quick-action-label" aria-hidden="true">Công cụ nhanh</span>
+      <div class="quick-action-list">
+        <button class="quick-action-button" type="button" data-quick-target="video-downloader">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v10"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 19h14"></path>
+          </svg>
+          <span>Tải video</span>
+        </button>
+        <button class="quick-action-button" type="button" data-quick-target="product-image-downloader">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <path d="m21 15-5-5L5 21"></path>
+          </svg>
+          <span>Tải ảnh sản phẩm</span>
+        </button>
+        <button class="quick-action-button" type="button" data-quick-target="watermark-cleaner">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2c0 5.52 4.48 10 10 10-5.52 0-10 4.48-10 10 0-5.52-4.48-10-10-10 5.52 0 10-4.48 10-10Z"></path>
+          </svg>
+          <span>Xóa watermark</span>
+        </button>
+        <button class="quick-action-button" type="button" data-upgrade-page="creator-panel.html" data-upgrade-hash="watch">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+          <span data-i18n="creatorBatchTitle">Soi kênh đối thủ</span>
+        </button>
+        <button class="quick-action-button" type="button" data-upgrade-page="affiliate-panel.html" data-upgrade-tab="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span data-i18n="bugReportAreaHub">Affiliate Hub</span>
+        </button>
+        <button class="quick-action-button" type="button" data-upgrade-page="affiliate-panel.html" data-upgrade-tab="hot">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22c4 0 7-2.7 7-6.6 0-3.9-2.6-6.2-4.4-8.4-.4 2-1.4 3.2-2.6 3.9C12.2 7.5 10.6 4.6 8 2.5 8 6 5 8.6 5 13.5 5 18.6 8 22 12 22Z"></path>
+          </svg>
+          <span data-i18n="popQuickPotential">Sản phẩm win</span>
+        </button>
+      </div>
+      <!-- Urgent contact, as on ongchummo.vn: a pill above the footer's right end.
+           The popover attribute opens the sheet without popup.js, so it still works
+           when the panel's script fails. -->
+      <button class="contact-fab" id="contact-fab" type="button" popovertarget="contact-sheet"
+        title="Extension lỗi? Liên hệ khẩn cấp với Ông Chú MMO" data-i18n-title="emergencyContactButtonTitle">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#contact-ic-chat"></use></svg>
+        <span data-i18n="emergencyContactButton">Liên hệ gấp</span>
+        <span class="contact-fab-dot" aria-hidden="true"></span>
+      </button>
+    </footer>
+
+    <!-- The urgent contact sheet: the owner's direct contacts, Zalo groups,
+         communities and channels, the same list as ongchummo.vn. -->
+    <div class="contact-sheet" id="contact-sheet" popover role="dialog" aria-labelledby="contact-sheet-title">
+      <div class="contact-sheet-head">
+        <h2 class="contact-sheet-title" id="contact-sheet-title" data-i18n="emergencyContactTitle">Liên hệ khẩn cấp</h2>
+        <button class="contact-sheet-close" type="button" popovertarget="contact-sheet" popovertargetaction="hide" aria-label="Đóng" data-i18n-aria-label="close">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#contact-ic-x"></use></svg>
+        </button>
+      </div>
+      <p class="contact-sheet-intro" data-i18n="emergencyContactIntro">Extension bị lỗi? Nhắn ngay cho Ông Chú MMO, gửi kèm ảnh chụp màn hình lỗi để được xử lý nhanh.</p>
+      <p class="contact-sheet-version"><span data-i18n="emergencyContactVersion">Phiên bản đang dùng</span> <strong id="contact-sheet-version"></strong></p>
+
+      <h3 class="contact-sheet-group" data-i18n="emergencyContactDirect">Liên hệ trực tiếp</h3>
+      <ul class="contact-list">
+        <li><a class="contact-item is-primary" href="https://zalo.me/0977896644" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-phone"></use></svg>
+          <span class="contact-text"><strong data-i18n="emergencyContactZalo">Zalo cá nhân</strong><small><span data-i18n="emergencyContactZaloDesc">Hỗ trợ 1:1, nhanh nhất</span> · 0977896644</small></span>
+          <svg class="contact-out" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-out"></use></svg>
+        </a></li>
+        <li><a class="contact-item" href="mailto:toanhvan90@gmail.com">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-mail"></use></svg>
+          <span class="contact-text"><strong data-i18n="email">Email</strong><small>toanhvan90@gmail.com</small></span>
+        </a></li>
+      </ul>
+
+      <h3 class="contact-sheet-group" data-i18n="emergencyContactZaloGroups">Nhóm Zalo</h3>
+      <ul class="contact-list contact-grid">
+        <li><a class="contact-item is-compact" href="https://zalo.me/g/jfzxae653" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-users"></use></svg>
+          <span class="contact-text"><strong>Zalo Group #1</strong><small data-i18n="emergencyContactGroupTech">Hỏi đáp kỹ thuật MMO</small></span>
+        </a></li>
+        <li><a class="contact-item is-compact" href="https://zalo.me/g/juttvf623" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-users"></use></svg>
+          <span class="contact-text"><strong>Zalo Group #2</strong><small data-i18n="emergencyContactGroupTools">Thảo luận công cụ tự động hóa</small></span>
+        </a></li>
+        <li><a class="contact-item is-compact" href="https://zalo.me/g/0g1zjac7aooipzwchsly" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-users"></use></svg>
+          <span class="contact-text"><strong>Zalo Group #3</strong><small data-i18n="emergencyContactGroupShare">Nhóm thảo luận và chia sẻ</small></span>
+        </a></li>
+        <li><a class="contact-item is-compact" href="https://zalo.me/g/fibbrjqkz2syum82wfey" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-users"></use></svg>
+          <span class="contact-text"><strong>Zalo Group #4</strong><small data-i18n="emergencyContactGroupCommunity">Cộng đồng Ông Chú MMO</small></span>
+        </a></li>
+        <li><a class="contact-item is-compact" href="https://zalo.me/g/phwapbwpkxhcyduz5ukp" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-users"></use></svg>
+          <span class="contact-text"><strong>Zalo Group #5</strong><small data-i18n="emergencyContactGroupCommunity">Cộng đồng Ông Chú MMO</small></span>
+        </a></li>
+      </ul>
+
+      <h3 class="contact-sheet-group" data-i18n="emergencyContactCommunity">Cộng đồng</h3>
+      <ul class="contact-list">
+        <li><a class="contact-item" href="https://t.me/ongchummo" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-send"></use></svg>
+          <span class="contact-text"><strong data-i18n="emergencyContactTelegram">Telegram Hội Kín</strong><small data-i18n="emergencyContactTelegramDesc">Tut, tip và trick</small></span>
+          <svg class="contact-out" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-out"></use></svg>
+        </a></li>
+        <li><a class="contact-item" href="https://www.facebook.com/groups/3428054237359750/" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-users"></use></svg>
+          <span class="contact-text"><strong data-i18n="emergencyContactFacebookGroup">Group Facebook</strong><small data-i18n="emergencyContactFacebookGroupDesc">Thực chiến xây kênh và kiếm tiền bằng AI</small></span>
+          <svg class="contact-out" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-out"></use></svg>
+        </a></li>
+        <li><a class="contact-item" href="https://discord.gg/rEGChE3YAk" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-discord"></use></svg>
+          <span class="contact-text"><strong>Discord MMO</strong><small data-i18n="emergencyContactDiscordDesc">Tut và tool miễn phí, VIP có tài nguyên riêng</small></span>
+          <svg class="contact-out" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-out"></use></svg>
+        </a></li>
+      </ul>
+
+      <h3 class="contact-sheet-group" data-i18n="emergencyContactSocial">Mạng xã hội</h3>
+      <ul class="contact-list">
+        <li><a class="contact-item" href="https://www.youtube.com/@ongchummoai/" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-play"></use></svg>
+          <span class="contact-text"><strong>YouTube</strong><small data-i18n="emergencyContactYoutubeDesc">Hướng dẫn AI và tự động hóa</small></span>
+          <svg class="contact-out" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-out"></use></svg>
+        </a></li>
+        <li><a class="contact-item" href="https://www.tiktok.com/@ongchummo.vn" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-music"></use></svg>
+          <span class="contact-text"><strong>TikTok</strong><small data-i18n="emergencyContactTiktokDesc">Chia sẻ hệ thống AI tự động hóa</small></span>
+          <svg class="contact-out" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-out"></use></svg>
+        </a></li>
+        <li><a class="contact-item" href="https://www.facebook.com/ongchummo/" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-flag"></use></svg>
+          <span class="contact-text"><strong data-i18n="emergencyContactFanpage">Fanpage</strong><small data-i18n="emergencyContactFanpageDesc">Cập nhật công cụ và khóa học</small></span>
+          <svg class="contact-out" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-out"></use></svg>
+        </a></li>
+        <li><a class="contact-item" href="https://www.facebook.com/aitingheo/" target="_blank" rel="noopener noreferrer">
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-user"></use></svg>
+          <span class="contact-text"><strong data-i18n="emergencyContactFacebook">Facebook cá nhân</strong><small data-i18n="emergencyContactFacebookDesc">Giao lưu và tư vấn trực tiếp</small></span>
+          <svg class="contact-out" viewBox="0 0 24 24" aria-hidden="true"><use href="#contact-ic-out"></use></svg>
+        </a></li>
+      </ul>
+      <a class="contact-sheet-page" href="https://ongchummo.vn/contact" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="emergencyContactPage">Trang liên hệ và mời cafe</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#contact-ic-out"></use></svg>
+      </a>
+    </div>
+
+    <!-- Icons of the urgent contact pill and sheet, drawn with <use>. -->
+    <svg class="contact-sprite" aria-hidden="true" focusable="false">
+      <symbol id="contact-ic-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></symbol>
+      <symbol id="contact-ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+      <symbol id="contact-ic-out" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></symbol>
+      <symbol id="contact-ic-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></symbol>
+      <symbol id="contact-ic-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></symbol>
+      <symbol id="contact-ic-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9"></path><path d="M16 3.1a4 4 0 0 1 0 7.8"></path></symbol>
+      <symbol id="contact-ic-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></symbol>
+      <symbol id="contact-ic-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></symbol>
+      <symbol id="contact-ic-discord" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path></symbol>
+      <symbol id="contact-ic-play" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="m10 9 5 3-5 3Z"></path></symbol>
+      <symbol id="contact-ic-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></symbol>
+      <symbol id="contact-ic-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1Z"></path><path d="M4 22v-7"></path></symbol>
+    </svg>
+  </div>
+    <!-- Order matters: runtime-i18n.js writes the script tag of the table for the
+         language in use (window.TPTI18N), so it runs before the scripts below.
+         Classic scripts, so each finishes before the next runs. -->
+    <script src="feature-flags.js"></script>
+    <script src="runtime-i18n.js"></script>
+    <script src="content-i18n/popup-text-keys.js"></script>
+    <script src="platform-adapters.js"></script>
+    <!-- Order matters: shortcuts-def.js defines window.TPTShortcuts, which popup.js
+         reads to render the remap rows. -->
+    <script src="shortcuts-def.js"></script>
+    <script src="watermark-remover.js"></script>
+    <script src="popup-watermark.js"></script>
+  <script src="creator-export.js"></script>
+  <script src="tpt-comment-intent.js"></script>
+  <script src="tpt-advisor-profiles.js"></script>
+  <script src="tpt-my-channel.js"></script>
+  <script src="tpt-shop-links.js"></script>
+  <script src="tpt-product-folder.js"></script>
+  <script src="tpt-advisor-recommendations.js"></script>
+  <script src="tpt-workspace-routes.js"></script><script src="tab-recovery.js"></script><script src="popup.js"></script>
+    <script src="growth-panel.js"></script>
+    <script src="pro-recap.js"></script>
+    <script src="account-chip.js"></script>
+    <script src="upgrade-panel.js"></script>
+</body>
+</html>
