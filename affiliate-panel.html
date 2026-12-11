@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Affiliate Hub</title><link rel="stylesheet" href="brand-page.css"><link rel="stylesheet" href="affiliate-ui.css"><link rel="stylesheet" href="affiliate-panel.css"><link rel="stylesheet" href="tpt-script-studio.css"><link rel="stylesheet" href="share-card.css"></head>
+<body>
+  <header class="hub-header">
+    <h1 data-i18n="wsTitle">Affiliate Hub</h1>
+    <div class="hub-header-actions"><button id="ws-menu" class="ws-menu" type="button" aria-expanded="false" aria-controls="ws-nav" data-i18n="wsMenu">Menu</button><div id="ws-channel" class="ws-channel" hidden></div><button id="ws-account" class="ws-account" type="button" hidden></button><a class="ws-tools" href="popup.html" data-i18n="trackingBack">Công cụ</a></div>
+  </header>
+  <div class="ws-shell">
+    <nav id="ws-nav" class="ws-nav" aria-label="Điều hướng Affiliate Hub">
+      <ul class="ws-nav-main">
+        <li><a href="?tab=overview" data-nav="overview" data-i18n="wsNavOverview">Tổng quan</a></li>
+        <li><a href="?tab=advisor" data-nav="advisor" data-i18n="wsNavAdvisor">Kênh của tôi</a></li>
+        <li><a href="?tab=hot" data-nav="products" data-i18n="wsNavProducts">Sản phẩm</a></li>
+        <li><a href="?tab=content" data-nav="content" data-i18n="wsNavContent">Nội dung</a></li>
+        <li><a href="?tab=channels" data-nav="tracking" data-i18n="wsNavTracking">Theo dõi</a></li>
+      </ul>
+      <p id="ws-nav-help" class="ws-nav-label" data-i18n="wsNavHelp">Trợ giúp</p>
+      <ul class="ws-nav-extra" aria-labelledby="ws-nav-help">
+        <li><a href="?tab=glossary" data-nav="help" data-i18n="trackingTabGlossary">Hướng dẫn chỉ số</a></li>
+        <li><a id="ws-data-link" href="?tab=channels" data-i18n="trackingDataTitle">Dữ liệu theo dõi</a></li>
+      </ul>
+    </nav>
+    <main id="ws-main">
+      <p id="signout-line" class="notice signout-line" role="status" hidden><span id="signout-text"></span> <button id="signout-signin" type="button" class="primary" data-i18n="proSignInAgain">Đăng nhập lại</button> <button id="signout-close" type="button" data-i18n="dismissWarning">Đóng</button></p>
+      <p id="pro-line" class="notice" hidden><span id="pro-text"></span> <button id="pro-upgrade" type="button" class="primary" data-i18n="trackingProUpgrade" hidden>Nâng cấp Pro</button></p>
+      <p id="network-line" class="notice" data-i18n="trackingNetworkOff" hidden>Đang tắt đọc dữ liệu mạng — không ghi lần theo dõi mới</p>
+      <p id="ws-notice" class="notice" role="status" hidden></p>
+      <p id="status" role="status" aria-live="polite"></p>
+
+      <section data-view="overview" aria-labelledby="ws-overview-title" hidden>
+        <h2 id="ws-overview-title" tabindex="-1" data-i18n="wsNavOverview">Tổng quan</h2>
+        <a class="ws-help-dot" href="huong_dan_su_dung.html#affiliate-hub" target="_blank" rel="noreferrer" title="Hướng dẫn mục này" aria-label="Hướng dẫn mục này">?</a>
+        <div id="ws-overview"></div>
+        <div class="ws-overview-grid">
+          <section id="ws-fit" class="card ws-fit" aria-labelledby="ws-fit-title" hidden></section>
+          <section id="hot-teaser" class="card hot-teaser" aria-labelledby="hot-teaser-title" hidden></section>
+        </div>
+        <section id="ws-today" class="card ws-today" aria-labelledby="ws-today-title" hidden></section>
+      </section>
+
+      <section data-view="advisor" aria-labelledby="ws-advisor-title" hidden>
+        <h2 id="ws-advisor-title" tabindex="-1" data-i18n="wsNavAdvisor">Kênh của tôi</h2>
+        <a class="ws-help-dot" href="huong_dan_su_dung.html#co-van-kenh" target="_blank" rel="noreferrer" title="Hướng dẫn mục này" aria-label="Hướng dẫn mục này">?</a>
+        <div id="ws-advisor"></div>
+      </section>
+
+      <section data-view="products" aria-labelledby="ws-products-title" hidden>
+        <h2 id="ws-products-title" tabindex="-1" data-i18n="wsNavProducts">Sản phẩm</h2>
+        <a class="ws-help-dot" href="huong_dan_su_dung.html#theo-doi-san-pham" target="_blank" rel="noreferrer" title="Hướng dẫn mục này" aria-label="Hướng dẫn mục này">?</a>
+        <section id="win-check" class="card" aria-labelledby="win-check-title" hidden>
+          <h3 id="win-check-title" data-i18n="winTitle">Đánh giá sản phẩm</h3>
+          <form id="win-check-form" class="controls">
+            <label for="win-check-input" data-i18n="winInputLabel">Link sản phẩm hoặc Product ID</label>
+            <input id="win-check-input" type="text" autocomplete="off" spellcheck="false">
+            <button type="submit" class="primary" data-i18n="winCheck">Đánh giá</button>
+          </form>
+          <p id="win-check-status" class="muted" role="status" aria-live="polite"></p>
+          <div id="win-check-result"></div>
+        </section>
+        <div id="products-tabs-host" class="card ws-tabs-card"></div>
+      </section>
+
+      <section data-view="content" aria-labelledby="ws-content-title" hidden>
+        <h2 id="ws-content-title" tabindex="-1" data-i18n="wsNavContent">Nội dung</h2>
+        <a class="ws-help-dot" href="huong_dan_su_dung.html#affiliate-hub" target="_blank" rel="noreferrer" title="Hướng dẫn mục này" aria-label="Hướng dẫn mục này">?</a>
+        <div id="ws-content"></div>
+      </section>
+
+      <section data-view="tracking" aria-labelledby="ws-tracking-title" hidden>
+        <h2 id="ws-tracking-title" tabindex="-1" data-i18n="wsNavTracking">Theo dõi</h2>
+        <a class="ws-help-dot" href="huong_dan_su_dung.html#theo-doi-kenh" target="_blank" rel="noreferrer" title="Hướng dẫn mục này" aria-label="Hướng dẫn mục này">?</a>
+        <section id="consent" class="card" aria-labelledby="consent-title">
+          <h3 id="consent-title" tabindex="-1" data-i18n="trackingConsentTitle">Lưu dữ liệu theo dõi trên máy này?</h3>
+          <ul id="consent-points">
+            <li data-i18n="trackingConsentWhat">Lưu gì: các kênh, video và sản phẩm bạn chọn theo dõi, cùng số liệu của chúng mỗi lần trang TikTok hiện, ghi kèm thời điểm TikTok báo số đó.</li>
+            <li data-i18n="trackingConsentWhere">Ở đâu: chỉ trong trình duyệt này; không gửi cho chúng tôi hay bất kỳ ai.</li>
+            <li data-i18n="trackingConsentHowLong">Bao lâu: đến khi bạn xóa; mỗi mục giữ tối đa 365 lần ghi, lần cũ nhất bị xóa trước.</li>
+            <li data-i18n="trackingConsentWhenNot">Khi nào không ghi: không thu thập chạy ngầm, không tự mở trang; không ghi khi tắt đọc dữ liệu mạng hoặc trong cửa sổ ẩn danh.</li>
+            <li data-i18n="trackingConsentControls">Xuất hoặc xóa: Affiliate Hub › Dữ liệu theo dõi.</li>
+          </ul>
+          <p id="consent-state" class="muted" data-i18n="trackingConsentOff">Đang tắt — chưa lưu gì mới</p>
+          <div class="controls">
+            <button id="consent-accept" type="button" class="primary" data-i18n="trackingConsentAccept">Đồng ý và theo dõi</button>
+            <button id="consent-revoke" type="button" data-i18n="trackingTurnOff" hidden>Tắt theo dõi</button>
+          </div>
+        </section>
+
+        <section class="card hub-lists" aria-labelledby="ws-tracking-title">
+          <div class="lists-head">
+            <p class="muted" data-i18n="trackingTabsLabel">Danh sách theo dõi</p>
+            <div class="controls"><button id="refresh" type="button" data-i18n="trackingRefresh">Làm mới</button><button id="csv" type="button" data-i18n="trackingCsv" hidden>Xuất CSV</button></div>
+          </div>
+          <div id="tabs-host"></div>
+        </section>
+
+        <section id="saved-sync" class="card saved-sync" aria-labelledby="saved-sync-title" hidden>
+          <h3 id="saved-sync-title" tabindex="-1" data-i18n="savedSyncTitle">Đồng bộ với Sản Phẩm Win (website)</h3>
+          <div id="saved-sync-body"></div>
+        </section>
+
+        <details id="data" class="card">
+          <summary data-i18n="trackingDataTitle">Dữ liệu theo dõi</summary>
+          <p class="muted" data-i18n="trackingDataHelp">Dữ liệu này chỉ nằm trên máy bạn. Xuất JSON để giữ một bản, nhập lại khi cần.</p>
+          <div class="controls">
+            <button id="export-json" type="button" data-i18n="trackingExportJson">Xuất JSON</button>
+            <button id="import-json" type="button" data-i18n="trackingImportJson">Nhập JSON</button>
+            <input id="import-file" type="file" accept="application/json,.json" hidden>
+            <button id="data-revoke" type="button" data-i18n="trackingTurnOff">Tắt theo dõi</button>
+            <button id="delete-all" type="button" class="danger" data-i18n="trackingDeleteAll">Xóa toàn bộ</button>
+          </div>
+        </details>
+      </section>
+
+      <section data-view="help" aria-labelledby="ws-help-title" hidden>
+        <h2 id="ws-help-title" tabindex="-1" data-i18n="trackingTabGlossary">Hướng dẫn chỉ số</h2>
+        <div id="ws-help" class="card"></div>
+      </section>
+      <p class="muted ws-footnote" data-i18n="trackingNotAffiliated">Không liên kết với TikTok. Số liệu chỉ từ trang bạn đã mở.</p>
+    </main>
+  </div>
+  <script src="runtime-i18n.js"></script><script src="platform-adapters.js"></script><script src="tpt-metrics.js"></script><script src="tpt-ui.js"></script><script src="tpt-tracking.js"></script><script src="tpt-pro.js"></script><script src="pro-recap.js"></script><script src="account-chip.js"></script><script src="tpt-product-numbers.js"></script><script src="tpt-insights-card.js"></script><script src="tpt-win-check.js"></script><script src="qrcode.js"></script><script src="tpt-shop-links.js"></script><script src="tpt-hot-products.js"></script><script src="tpt-watch-videos.js"></script><script src="share-card-model.js"></script><script src="share-card.js"></script><script src="tpt-my-channel.js"></script><script src="tpt-script-studio.js"></script><script src="creator-export.js"></script><script src="tpt-advisor-profiles.js"></script><script src="tpt-advisor-analysis.js"></script><script src="tpt-advisor-recommendations.js"></script><script src="tpt-workspace-routes.js"></script><script src="tpt-channel-ai.js"></script><script src="tpt-own-stats.js"></script><script src="tpt-own-channel-card.js"></script><script src="tpt-audience-fit.js"></script><script src="tpt-trends-card.js"></script><script src="affiliate-panel.js"></script>
+</body>
+</html>

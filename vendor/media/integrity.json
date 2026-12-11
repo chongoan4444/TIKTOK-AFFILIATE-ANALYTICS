@@ -1,0 +1,10 @@
+{
+  "version": "1.60.0",
+  "files": {
+    "mediabunny.mjs": "ea3f1a537e64aa99e1e5af7d066977d4fac90bc6d71617200b4ab8147fb17f5a",
+    "mp3-encoder.mjs": "a27fa85c9bed5ee309ce206edf7da13e584fb26e0660140fcd61e51350e067d9",
+    "mp3-encode-worker.js": "e2bbee8b3734ff82a79f701381a9224e6641b7df7022f6454ddc703efd6d3b71",
+    "lame-3.100.tar.gz": "ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e",
+    "lame-bridge.c": "94cc6b7ae703bd9b30f9af9afdf82c7f7c184a2dcf0c2eec0052ebdc91eb3d95"
+  }
+}
