@@ -4,7 +4,7 @@
 
 ## Các luồng cục bộ đã điều chỉnh
 
-- Theo dõi kênh, video, sản phẩm: `tpt-tracking.js` và các thông điệp `TPT_TRACK_*` trong `affiliate-worker.js`. Vẫn yêu cầu đồng ý lưu dữ liệu, không ghi trong cửa sổ ẩn danh và tôn trọng cài đặt đọc mạng.
+- Theo dõi kênh, video, sản phẩm: `tpt-tracking.js` và các thông điệp `TPT_TRACK_*` trong `affiliate-worker.js`. Vẫn yêu cầu đồng ý lưu dữ liệu, không ghi trong cửa sổ ẩn danh và tôn trọng cài đặt đọc mạng. Phần so sánh các snapshot kênh đã lưu trong Affiliate Hub được hiển thị không cần Pro; các chỉ số biến động do máy chủ tính vẫn yêu cầu Pro.
 - Nút theo dõi trên phần tóm tắt kênh: `tpt-channel-summary.js`. Phần thống kê tóm tắt có thể vẫn yêu cầu Pro vì dữ liệu phân tích đến từ máy chủ.
 - Danh sách video đã theo dõi, thêm URL và tăng trưởng tính từ snapshot đã lưu: `tpt-watch-videos.js`. Nhãn video nổi bật do máy chủ tính chỉ hoạt động khi máy chủ cấp quyền.
 - Danh sách quét kênh: `creator-batch-worker.js` cho phép tối đa 50 kênh/danh sách, giữ logic dừng khi bị từ chối/xác minh.
